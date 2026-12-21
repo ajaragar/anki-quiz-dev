@@ -301,7 +301,12 @@ let shownLessons = new Set(), sessionHide = false, isRetrySession = false;
 let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
-function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();}
+function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();
+// 画面切替時のスクロール対策: 実際にスクロールする window を即時＋切替直後の2回リセットする
+window.scrollTo(0, 0);
+requestAnimationFrame(()=>window.scrollTo(0, 0));
+setTimeout(()=>window.scrollTo(0, 0), 50);
+}
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
