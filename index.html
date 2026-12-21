@@ -44,6 +44,13 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 .tag{display:inline-block;font-size:13px;border:2px solid var(--ink);padding:2px 9px;border-radius:9px;background:var(--bg);margin:0 0 10px;font-weight:700}
 .ink{background:linear-gradient(transparent 64%,var(--bg) 64%)}
 .unit-row{margin-top:10px}
+.ztext{font-size:17px;line-height:2.1;white-space:pre-wrap}
+.zblank{display:inline-block;width:auto;min-height:38px;padding:2px 14px;margin:0 2px;border:2.6px solid var(--ink);border-radius:10px;background:#fff;font-weight:800;font-size:16px;box-shadow:1px 2px var(--ink);vertical-align:middle}
+.zblank.sheet{background:var(--accent);color:transparent;text-shadow:none}
+.zshown{font-weight:800;background:linear-gradient(transparent 62%,var(--bg) 62%);padding:0 2px}
+.zshown.covered{background:var(--accent);color:transparent;border-radius:6px}
+.zjudge{display:flex;gap:8px;margin-top:10px}
+.zjudge button{margin:0}
 </style>
 </head>
 <body>
@@ -66,6 +73,7 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <div id="g-today" style="font-size:14px;margin-top:10px"></div>
 <div id="g-counts" style="font-size:14px;margin-top:6px"></div>
 <div id="g-status" style="font-size:13px;color:#333;margin-top:4px"></div>
+<div id="g-modes" style="font-size:13px;color:#333;margin-top:2px"></div>
 </div>
 <div class="card">
 <label>科目</label><select id="sel-subject"></select>
@@ -82,7 +90,10 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <select id="sel-count"><option>5</option><option selected>10</option><option>15</option></select>
 <label><input type="checkbox" id="chk-hide" style="width:auto"> 選択肢を隠して思い出す練習</label>
 <button class="primary" id="btn-start">クイズ開始</button>
-<button id="btn-cards">暗記カード</button>
+<button id="btn-cards">一問一答</button>
+<label>穴埋めレベル</label>
+<select id="sel-cloze-level"><option value="1">レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3" selected>レベル3（全箇所隠す）</option></select>
+<button id="btn-cloze">長文穴埋め</button>
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
@@ -132,10 +143,27 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <button id="q-quit">やめてホームへ</button>
 </div>
 
+<div id="cloze" class="hidden">
+<div class="card">
+<div class="b1-cat small" id="z-cat" data-cat="white" data-pose="think"></div>
+<div class="meta"><span id="z-meta"></span><span id="z-count"></span></div>
+<div style="font-weight:800;font-size:17px" id="z-title"></div>
+<div style="font-size:13px;color:#333">空欄タップ1回で頭文字ヒント、もう1回で答え表示。そのあと自己判定してね</div>
+<button id="z-sheet" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px">赤シート: OFF</button>
+<div class="ztext" id="z-text"></div>
+<div class="zjudge hidden" id="z-judge">
+<button id="z-known">覚えた</button>
+<button id="z-again">もう一度</button>
+</div>
+<button class="primary hidden" id="z-finish">結果を見る</button>
+</div>
+<button id="z-quit">やめてホームへ</button>
+</div>
+
 <div id="cards" class="hidden">
 <div class="card">
 <div class="b1-cat small" id="c-cat" data-cat="white" data-pose="think"></div>
-<div class="meta"><span>暗記カード</span><span id="c-count"></span></div>
+<div class="meta"><span>一問一答</span><span id="c-count"></span></div>
 <div class="qtext" id="c-front"></div>
 <div class="explain hidden" id="c-back"></div>
 <button class="primary" id="c-flip">答えを見る</button>
@@ -165,12 +193,13 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 let DATA = null, state = QuizCore.loadState(localStorage);
 let session = [], idx = 0, correctCount = 0, presented = null, cardList = [], cardIdx = 0;
 let answeredFlag = false, nextGuard = false, cardGuard = false, answerToken = null, sessionSeq = 0;
-let INTROS = {}, LESSONS = {}, pendingStart = null, sessionWrongIds = [], preFirstCorrect = new Set();
+let INTROS = {}, LESSONS = {}, PASSAGES = null, pendingStart = null, sessionWrongIds = [], preFirstCorrect = new Set();
+let clozeP = null, clozeHidden = new Set(), clozeJudged = {}, clozeWrong = [], clozeRevealed = null, clozeSheet = false, clozeHinted = new Set(), clozeRetryPending = [];
 let shownLessons = new Set(), sessionHide = false, isRetrySession = false;
 let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
-function show(id){ ["home","intro","lesson","quiz","cards","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome();}
+function show(id){ ["home","intro","lesson","quiz","cards","cloze","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome();}
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
@@ -187,9 +216,12 @@ $("g-today").innerHTML = newList.length
 : "今日できるようになったこと：これからだよ、1問目に挑戦しよう";
 $("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
 $("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}（問ベース）`;
+$("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問`;
 const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
+const czRows = PASSAGES ? QuizCore.clozeStats(PASSAGES.passages, state).rows : [];
+const czByKey = Object.fromEntries(czRows.map(r=>[r.subject + "||" + r.unit, r]));
 $("unitmap").innerHTML = QuizCore.unitMap(DATA.questions, state).map(r=>
-`<div class="unit-row"><div>${subjName[r.subject] || r.subject}｜${r.unit}</div><div>問題 学習 ${r.learned}/${r.total}問</div><div class="bar"><div style="width:${r.total? Math.round(r.learned/r.total*100):0}%"></div></div><div>習得項目 ${r.itemMastered}/${r.itemTotal}項目</div><div class="bar"><div style="width:${r.itemTotal? Math.round(r.itemMastered/r.itemTotal*100):0}%"></div></div></div>`).join("");
+`<div class="unit-row"><div>${subjName[r.subject] || r.subject}｜${r.unit}</div><div>問題 学習 ${r.learned}/${r.total}問</div><div class="bar"><div style="width:${r.total? Math.round(r.learned/r.total*100):0}%"></div></div><div>習得項目 ${r.itemMastered}/${r.itemTotal}項目</div><div class="bar"><div style="width:${r.itemTotal? Math.round(r.itemMastered/r.itemTotal*100):0}%"></div></div><div style="color:#333">モード別: 4択 ${r.byMode.quiz} ・ 一問一答 ${r.byMode.card} ・ 穴埋め ${r.byMode.cloze}</div>${czByKey[r.subject + "||" + r.unit] ? `<div style="color:#333">穴埋め: 文章${czByKey[r.subject + "||" + r.unit].passages}本 ・ 空欄${czByKey[r.subject + "||" + r.unit].blanks} ・ 学習${czByKey[r.subject + "||" + r.unit].learned} ・ 習得${czByKey[r.subject + "||" + r.unit].mastered}</div>` : ""}</div>`).join("");
 }
 const CAT_MSGS = { white: "白猫：いっしょにがんばろう！", black: "黒猫：今日もコツコツいこう", calico: "三毛猫：その調子！", gray: "グレー猫：無理なく続けよう"};
 function applySettings(){
@@ -207,6 +239,7 @@ $("sel-unit").innerHTML = '<option value="">（科目全体）</option>' + (subj
 }
 fetch("data/intros.json").then(r=>r.json()).then(j=>{ INTROS = j;}).catch(()=>{ INTROS = {};});
 fetch("data/lessons.json").then(r=>r.json()).then(j=>{ LESSONS = j;}).catch(()=>{ LESSONS = {};});
+fetch("data/passages.json").then(r=>r.json()).then(j=>{ PASSAGES = j; if(DATA) renderHome(); }).catch(()=>{ PASSAGES = null; });
 fetch("data/questions.json").then(r=>r.json()).then(j=>{
 DATA = j;
 $("sel-subject").innerHTML = DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
@@ -280,7 +313,7 @@ const b = document.createElement("button"); b.textContent = c;
 b.addEventListener("click", ()=>{
 if(answeredFlag) return; answeredFlag = true;
 const ok = QuizCore.grade(presented, i);
-const r = QuizCore.recordAnswer(state, q.id, ok, undefined, answerToken); persist();
+const r = QuizCore.recordAnswer(state, q.id, ok, undefined, answerToken, { mode: "quiz" }); persist();
 if(r.duplicate){ return;}
 if(ok) correctCount++; else if(!sessionWrongIds.includes(q.id)) sessionWrongIds.push(q.id);
 setCatPose($("q-cat"), ok? "cheer": "think");
@@ -312,18 +345,89 @@ show("result");
 } else renderQ();
 });
 $("r-retry").addEventListener("click", ()=>{
+if(clozeRetryPending.length && clozeP){ const keys = clozeRetryPending.slice(); clozeRetryPending = []; clozeHidden = new Set(keys); clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); renderCloze(); show("cloze"); return; }
 const retry = QuizCore.buildRetrySession(DATA.questions, sessionWrongIds);
 if(!retry.length) return;
 session = retry; idx = 0; correctCount = 0; sessionWrongIds = []; shownLessons = new Set(); isRetrySession = true; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
 });
 $("q-quit").addEventListener("click", ()=>show("home"));
+
+/* ===== 長文穴埋め ===== */
+function startCloze(onlyKeys){
+if(!PASSAGES){ alert("穴埋めデータが読み込めていません"); return; }
+const sid = $("sel-subject").value, unit = $("sel-unit").value;
+const pool = PASSAGES.passages.filter(p=>p.enabled !== false && p.subject === sid && (!unit || p.unit === unit));
+if(!pool.length){ alert("対象の文章がありません"); return; }
+clozeP = pool[Math.floor(Math.random()*pool.length)];
+clozeHidden = new Set(onlyKeys || QuizCore.chooseClozeBlanks(clozeP, Number($("sel-cloze-level").value)));
+clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); clozeRetryPending = [];
+renderCloze(); show("cloze");
+}
+function renderCloze(){
+setCatPose($("z-cat"), "think");
+$("z-meta").textContent = `${clozeP.subject} ／ ${clozeP.unit}`;
+$("z-title").textContent = clozeP.title;
+$("z-count").textContent = `判定 ${Object.keys(clozeJudged).length} / ${clozeHidden.size}`;
+$("z-sheet").textContent = clozeSheet ? "赤シート: ON" : "赤シート: OFF";
+const byKey = Object.fromEntries(clozeP.blanks.map(b=>[b.key, b]));
+const ztext = $("z-text"); ztext.innerHTML = "";
+for(const seg of QuizCore.parsePassageText(clozeP)){
+if(seg.type === "text"){ ztext.appendChild(document.createTextNode(seg.value)); }
+else if(seg.type === "em"){ const s = document.createElement("strong"); s.className = "ink"; s.textContent = seg.value; ztext.appendChild(s); }
+else {
+const b = byKey[seg.key];
+if(!clozeHidden.has(seg.key)){
+const s = document.createElement("span"); s.className = "zshown" + (clozeSheet ? " covered" : ""); s.textContent = b.answer;
+s.addEventListener("click", ()=>{ if(clozeSheet) s.classList.toggle("covered"); });
+ztext.appendChild(s);
+} else if(clozeJudged[seg.key] !== undefined){
+const s = document.createElement("span"); s.className = "zshown"; s.textContent = b.answer; ztext.appendChild(s);
+} else {
+const btn = document.createElement("button"); btn.className = "zblank" + (clozeSheet ? " sheet" : ""); btn.dataset.key = seg.key;
+btn.textContent = clozeRevealed === seg.key ? b.answer : (clozeHinted.has(seg.key) ? QuizCore.clozeHint(b) : "＿＿＿");
+btn.addEventListener("click", ()=>clozeTapBlank(seg.key));
+ztext.appendChild(btn);
+}
+}
+}
+$("z-judge").classList.toggle("hidden", !clozeRevealed || clozeJudged[clozeRevealed] !== undefined);
+$("z-finish").classList.toggle("hidden", Object.keys(clozeJudged).length < clozeHidden.size);
+}
+function clozeTapBlank(key){
+if(clozeJudged[key] !== undefined) return;
+if(clozeRevealed !== key && !clozeHinted.has(key)){ clozeHinted.add(key); renderCloze(); return; }
+clozeRevealed = key; renderCloze();
+}
+function clozeJudge(known){
+const key = clozeRevealed; if(!key || clozeJudged[key] !== undefined) return;
+clozeJudged[key] = known;
+QuizCore.recordAnswer(state, clozeP.id + "#" + key, known, undefined, `cloze-${clozeP.id}-${key}-${Date.now()}`, { mode: "cloze" }); persist();
+if(!known && !clozeWrong.includes(key)) clozeWrong.push(key);
+clozeRevealed = null; renderCloze();
+}
+$("z-known").addEventListener("click", ()=>clozeJudge(true));
+$("z-again").addEventListener("click", ()=>clozeJudge(false));
+$("z-sheet").addEventListener("click", ()=>{ clozeSheet = !clozeSheet; renderCloze(); });
+$("z-quit").addEventListener("click", ()=>show("home"));
+$("z-finish").addEventListener("click", ()=>{
+const total = clozeHidden.size, ok = Object.values(clozeJudged).filter(Boolean).length;
+$("r-gain").textContent = ok === total ? "全部できた！" : "おつかれさま！";
+$("r-first").innerHTML = `覚えた ${ok}か所 ／ 挑戦 ${total}か所（長文穴埋め）` + (clozeWrong.length ? `<br>もう一度やってみよう：${clozeWrong.length}か所` : "");
+$("r-growth").textContent = "🌱 穴埋めの記録も復習スケジュールに入ったよ";
+$("r-score").textContent = `正解 ${ok} / ${total}（点数は参考）`;
+$("r-retry").classList.toggle("hidden", clozeWrong.length===0);
+setCatPose($("r-cat"), "cheer");
+clozeRetryPending = clozeWrong.slice();
+show("result");
+});
+$("btn-cloze").addEventListener("click", ()=>startCloze(null));
 $("r-home").addEventListener("click", ()=>show("home"));
 
 $("btn-cards").addEventListener("click", ()=>{
 cardList = QuizCore.buildSession(DATA.questions, state, "random", {subject: $("sel-subject").value, count: Number($("sel-count").value)});
 if(!cardList.length){ alert("対象の問題がありません"); return;}
 pendingStart = "cards";
-$("i-title").textContent = "学習前の説明｜暗記カード";
+$("i-title").textContent = "学習前の説明｜一問一答";
 $("i-text").textContent = introText();
 setCatPose($("i-cat"), "read");
 show("intro");
@@ -341,7 +445,7 @@ $("c-flip").addEventListener("click", ()=>{ setCatPose($("c-cat"), "read"); $("c
 function cardJudge(known){
 if(cardGuard) return;
 if(Date.now() - lastCardAt < 400) return; lastCardAt = Date.now(); cardGuard = true;
-QuizCore.recordAnswer(state, cardList[cardIdx].id, known, undefined, `card-${cardList[cardIdx].id}-${cardIdx}-${Date.now()}`); persist();
+QuizCore.recordAnswer(state, cardList[cardIdx].id, known, undefined, `card-${cardList[cardIdx].id}-${cardIdx}-${Date.now()}`, { mode: "card" }); persist();
 cardIdx++; if(cardIdx >= cardList.length) show("home"); else renderCard();
 }
 $("c-known").addEventListener("click", ()=>cardJudge(true));

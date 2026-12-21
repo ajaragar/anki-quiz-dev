@@ -153,6 +153,33 @@
         document.getElementById("r-home").click();
       }
 
+      // --- 長文穴埋め: レベル3で開始し、全空欄をヒント→表示→判定 ---
+      document.getElementById("btn-cloze").click();
+      await waitFor(() => !document.getElementById("cloze").classList.contains("hidden"));
+      check("cloze-started", document.querySelectorAll(".zblank").length >= 3, `blanks=${document.querySelectorAll(".zblank").length}`);
+      document.getElementById("z-sheet").click();
+      check("cloze-sheet-toggle", clozeSheet === true && document.querySelector(".zblank.sheet") !== null);
+      document.getElementById("z-sheet").click();
+      const histClozeBefore = state.history.filter(h => h.mode === "cloze").length;
+      for (let guard = 0; guard < 40; guard++) {
+        const blank = document.querySelector(".zblank");
+        if (!blank) break;
+        blank.click(); await sleep(30); // ヒント
+        const hintShown = blank.textContent.length > 0 && !blank.textContent.includes("＿") === false;
+        blank.click(); await sleep(30); // 答え表示
+        const judgeVisible = !document.getElementById("z-judge").classList.contains("hidden");
+        if (!judgeVisible) break;
+        document.getElementById("z-known").click(); await sleep(30);
+      }
+      check("cloze-all-judged", !document.getElementById("z-finish").classList.contains("hidden"), document.getElementById("z-count").textContent);
+      check("cloze-history-mode", state.history.filter(h => h.mode === "cloze").length > histClozeBefore);
+      document.getElementById("z-finish").click();
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("cloze-result-shown", document.getElementById("r-first").textContent.includes("長文穴埋め"), document.getElementById("r-first").textContent);
+      document.getElementById("r-home").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      check("cloze-map-reflected", document.getElementById("unitmap").textContent.includes("穴埋め: 文章"), "");
+
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;

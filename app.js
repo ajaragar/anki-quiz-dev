@@ -68,7 +68,8 @@
   /* 1回答を記録し、習得状況・復習予定を更新する（報酬は付かない）。
      answerToken（1表示ごとの一意キー）を渡すと、同じ回答の二重記録
      （連打・二重イベント）を弾く。トークンなしの呼び出しは従来どおり。 */
-  function recordAnswer(state, qid, correct, nowISO, answerToken) {
+  const MODES = ["quiz", "card", "cloze"]; // quiz=4択クイズ / card=一問一答 / cloze=長文穴埋め
+  function recordAnswer(state, qid, correct, nowISO, answerToken, opts) {
     if (answerToken) {
       state.processedTokens = state.processedTokens || [];
       if (state.processedTokens.includes(answerToken)) {
@@ -103,7 +104,8 @@
       pq.wrong++; pq.streak = 0; pq.stage = 0; pq.masteredAt = null; // 後日の復習結果も習得判定に反映（firstMasteredAtは保持）
       pq.nextReviewAt = jstReviewDateISO(now, REVIEW_INTERVALS_DAYS[0]); // 翌日に再復習（ペナルティなし）
     }
-    state.history.push({ id: qid, correct: !!correct, at: now });
+    const mode = opts && MODES.includes(opts.mode) ? opts.mode : null;
+    state.history.push({ id: qid, correct: !!correct, at: now, ...(mode ? { mode } : {}) });
     return { nextReviewAt: pq.nextReviewAt, duplicate: false };
   }
 
@@ -200,6 +202,49 @@
   }
   /* 再挑戦は「間違えた問題そのもの」を対象にするため、ペア制約の例外とする
      （通常セッションでは原則ペア片方だけ、再挑戦では両方出す）。 */
+  /* ===== 長文穴埋め（passages.json 仕様 v0.1） ===== */
+  function parsePassageText(passage) {
+    // {{key}} を穴、**...** を強調として分割する
+    const segs = [];
+    const re = /\{\{([^{}]+)\}\}|\*\*([^*]+)\*\*/g;
+    let last = 0, m;
+    while ((m = re.exec(passage.text)) !== null) {
+      if (m.index > last) segs.push({ type: "text", value: passage.text.slice(last, m.index) });
+      if (m[1]) segs.push({ type: "blank", key: m[1] });
+      else segs.push({ type: "em", value: m[2] });
+      last = m.index + m[0].length;
+    }
+    if (last < passage.text.length) segs.push({ type: "text", value: passage.text.slice(last) });
+    return segs;
+  }
+  function chooseClozeBlanks(passage, level, rng) {
+    const keys = passage.blanks.map((b) => b.key);
+    if (level >= 3) return keys.slice();
+    const n = level === 1 ? 1 : Math.ceil(keys.length / 2);
+    return shuffle(keys.slice(), rng).slice(0, n);
+  }
+  function clozeHint(blank) {
+    if (blank.hint) return blank.hint + "＿".repeat(Math.max(0, blank.answer.length - 1));
+    return blank.answer.slice(0, 1) + "＿".repeat(Math.max(0, blank.answer.length - 1));
+  }
+  function clozeStats(passages, state) {
+    const rows = new Map(); const out = [];
+    let blanks = 0, learned = 0, mastered = 0;
+    for (const p of passages) {
+      if (p.enabled === false) continue;
+      const key = p.subject + "||" + p.unit;
+      if (!rows.has(key)) { rows.set(key, { subject: p.subject, unit: p.unit, passages: 0, blanks: 0, learned: 0, mastered: 0 }); out.push(rows.get(key)); }
+      const row = rows.get(key); row.passages++;
+      for (const b of p.blanks) {
+        const pq = state.perQuestion[p.id + "#" + b.key];
+        row.blanks++; blanks++;
+        if (pq && pq.attempts) { row.learned++; learned++; }
+        if (masteryStatus(pq) === "mastered") { row.mastered++; mastered++; }
+      }
+    }
+    return { passageTotal: out.reduce((a, r) => a + r.passages, 0), blanks, learned, mastered, rows: out };
+  }
+
   function buildRetrySession(questions, ids, rng) {
     const set = new Set(ids);
     return shuffle(questions.filter((q) => set.has(q.id)), rng);
@@ -210,11 +255,24 @@
     for (const q of questions) {
       if (q.enabled === false) continue;
       const key = q.subject + "||" + q.unit;
-      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0, itemTotal: 0, itemMastered: 0 }); out.push(byKey.get(key)); }
+      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0, itemTotal: 0, itemMastered: 0, byMode: { quiz: 0, card: 0, cloze: 0 } }); out.push(byKey.get(key)); }
       const row = byKey.get(key); row.total++;
       const st = masteryStatus(state.perQuestion[q.id]);
       if (st !== "unlearned") row.learned++;
       if (st === "mastered") row.mastered++;
+    }
+    // モード別の学習済み問題数（履歴のモードから集計）
+    const seenByUnitMode = new Map();
+    for (const h of state.history) {
+      if (!h.mode) continue;
+      const q = questions.find((x) => x.id === h.id);
+      if (!q) continue;
+      const k = q.subject + "||" + q.unit + "||" + h.mode;
+      if (!seenByUnitMode.has(k)) {
+        seenByUnitMode.set(k, true);
+        const row = byKey.get(q.subject + "||" + q.unit);
+        if (row) row.byMode[h.mode]++;
+      }
     }
     // 項目ベース集計（ペアは1項目）は問題ベースと混ぜず、別フィールドで返す
     for (const g of pairGroups(questions)) {
@@ -233,6 +291,15 @@
     const mastered = Object.values(state.perQuestion).filter((p) => p.stage >= REVIEW_INTERVALS_DAYS.length).length;
     const attempts = state.history.length;
     const correct = state.history.filter((h) => h.correct).length;
+    const byMode = {};
+    for (const m of MODES) byMode[m] = { attempts: 0, correct: 0, learnedIds: new Set() };
+    for (const h of state.history) {
+      if (!h.mode || !byMode[h.mode]) continue;
+      byMode[h.mode].attempts++;
+      if (h.correct) byMode[h.mode].correct++;
+      byMode[h.mode].learnedIds.add(h.id);
+    }
+    for (const m of MODES) { byMode[m].learned = byMode[m].learnedIds.size; delete byMode[m].learnedIds; }
     const byStatus = { unlearned: 0, learning: 0, reviewing: 0, mastered: 0 };
     for (const q of questions) {
       if (q.enabled === false) continue;
@@ -255,7 +322,7 @@
       masteryRate: total ? learned / total : 0,
       attempts, correct,
       accuracy: attempts ? correct / attempts : 0,
-      byStatus, groupTotal: groups.length, groupByStatus,
+      byStatus, byMode, groupTotal: groups.length, groupByStatus,
       overcomeCount: overcome,
       cumulativeMasteredCount: groupByStatus.mastered, // 累計習得数（項目ベース、全355項目）
       newlyMasteredCount: groups.filter((g) => {
@@ -331,7 +398,8 @@
   const QuizCore = { STORAGE_KEY, REVIEW_INTERVALS_DAYS, CATS, THEMES, DEFAULT_SETTINGS, shuffle, presentQuestion, grade,
     emptyState, recordAnswer, buildSession, stats, exportBackup, importBackup, saveState, loadState,
     jstReviewDateISO, migrateState, normalizeSettings, setSettings,
-    DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap };
+    DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap, MODES,
+    parsePassageText, chooseClozeBlanks, clozeHint, clozeStats };
   if (typeof module !== "undefined" && module.exports) module.exports = QuizCore;
   global.QuizCore = QuizCore;
 })(typeof window !== "undefined" ? window : globalThis);
