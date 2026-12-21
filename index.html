@@ -51,6 +51,11 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 .zshown.covered{background:var(--accent);color:transparent;border-radius:6px}
 .zjudge{display:flex;gap:8px;margin-top:10px}
 .zjudge button{margin:0}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.pad button{margin:0;min-height:46px;font-size:16px;padding:4px}
+.symchip{display:inline-block;width:auto;min-height:36px;padding:2px 10px;margin:2px;border:2.6px solid var(--ink);border-radius:10px;background:var(--bg);font-weight:800;font-size:17px;box-shadow:1px 2px var(--ink)}
+.eq{font-size:21px;font-weight:800;letter-spacing:1px;margin:6px 0}
+#k-expr,#k-ans{width:100%;box-sizing:border-box;display:block;min-height:46px;font-size:16px}
 </style>
 </head>
 <body>
@@ -95,6 +100,8 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <select id="sel-cloze-level"><option value="1">レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3" selected>レベル3（全箇所隠す）</option></select>
 <button id="btn-cloze">長文穴埋め</button>
 <button id="btn-mistakes">まちがいノート</button>
+<button id="btn-calc">計算練習（物理）</button>
+<button id="btn-dict">公式辞典</button>
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
@@ -176,6 +183,45 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <button id="c-quit">やめてホームへ</button>
 </div>
 
+<div id="calc" class="hidden">
+<div class="card">
+<div class="b1-cat small" id="k-cat" data-cat="white" data-pose="think"></div>
+<div style="font-weight:800;font-size:19px">物理の計算練習</div>
+<label>公式</label><select id="k-group"></select>
+<label>問題</label><select id="k-q"></select>
+<div style="font-weight:800;font-size:17px;margin-top:8px" id="k-problem"></div>
+<button id="k-guide-btn" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px">公式と単位を見る: ON</button>
+<div id="k-guide">
+<div class="eq" id="k-formula"></div>
+<div id="k-meaning" style="font-size:14px"></div>
+<div class="explain" id="k-tip"></div>
+</div>
+<label>① 計算式（数字と記号で入力）</label>
+<input id="k-expr" inputmode="none" maxlength="120" placeholder="例: 100 ÷ 20">
+<label>② 答えの数値</label>
+<input id="k-ans" inputmode="none" maxlength="24" placeholder="数値">
+<label>③ 単位</label>
+<select id="k-unit"><option value="">選ぶ</option></select>
+<div class="pad" id="k-pad"></div>
+<button class="primary" id="k-check">答え合わせ</button>
+<div id="k-feedback" style="margin-top:10px;font-size:15px"></div>
+<div class="zjudge hidden" id="k-after">
+<button id="k-retry">解き直す</button>
+<button id="k-next">次の問題</button>
+</div>
+</div>
+<button id="k-back">ホームへ戻る</button>
+</div>
+
+<div id="dict" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:19px">公式辞典</div>
+<div style="font-size:13px;color:#333">公式の文字を押すと、記号の意味と単位が出るよ</div>
+<div id="d-list"></div>
+</div>
+<button id="d-back">ホームへ戻る</button>
+</div>
+
 <div id="mistakes" class="hidden">
 <div class="card">
 <div style="font-weight:800;font-size:19px">まちがいノート</div>
@@ -183,7 +229,7 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <label>科目</label><select id="sel-m-subject"><option value="">（全部）</option></select>
 <label>単元</label><select id="sel-m-unit"><option value="">（全部）</option></select>
 <label>モード</label>
-<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option></select>
+<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option><option value="calc">計算練習</option></select>
 <div class="zjudge">
 <button id="m-tab-open">未克服</button>
 <button id="m-tab-done">克服済み</button>
@@ -214,13 +260,13 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 let DATA = null, state = QuizCore.loadState(localStorage);
 let session = [], idx = 0, correctCount = 0, presented = null, cardList = [], cardIdx = 0;
 let answeredFlag = false, nextGuard = false, cardGuard = false, answerToken = null, sessionSeq = 0;
-let INTROS = {}, LESSONS = {}, PASSAGES = null, pendingStart = null, sessionWrongIds = [], preFirstCorrect = new Set();
+let INTROS = {}, LESSONS = {}, PASSAGES = null, STEPS = null, pendingStart = null, sessionWrongIds = [], preFirstCorrect = new Set();
 let clozeP = null, clozeHidden = new Set(), clozeJudged = {}, clozeWrong = [], clozeRevealed = null, clozeSheet = false, clozeHinted = new Set(), clozeRetryPending = [];
 let shownLessons = new Set(), sessionHide = false, isRetrySession = false;
 let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
-function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();}
+function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","calc","dict","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();}
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
@@ -237,14 +283,14 @@ $("g-today").innerHTML = newList.length
 : "今日できるようになったこと：これからだよ、1問目に挑戦しよう";
 $("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
 $("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}（問ベース）`;
-$("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問`;
-const nbAll = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+$("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問 ／ 計算 ${s.byMode.calc.learned}問`;
+const nbAll = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || []);
 $("btn-mistakes").textContent = `まちがいノート（未克服 ${nbAll.filter(e=>!e.overcome).length}件）`;
 const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
 const czRows = PASSAGES ? QuizCore.clozeStats(PASSAGES.passages, state).rows : [];
 const czByKey = Object.fromEntries(czRows.map(r=>[r.subject + "||" + r.unit, r]));
 $("unitmap").innerHTML = QuizCore.unitMap(DATA.questions, state).map(r=>
-`<div class="unit-row"><div>${subjName[r.subject] || r.subject}｜${r.unit}</div><div>問題 学習 ${r.learned}/${r.total}問</div><div class="bar"><div style="width:${r.total? Math.round(r.learned/r.total*100):0}%"></div></div><div>習得項目 ${r.itemMastered}/${r.itemTotal}項目</div><div class="bar"><div style="width:${r.itemTotal? Math.round(r.itemMastered/r.itemTotal*100):0}%"></div></div><div style="color:#333">モード別: 4択 ${r.byMode.quiz} ・ 一問一答 ${r.byMode.card} ・ 穴埋め ${r.byMode.cloze}</div>${czByKey[r.subject + "||" + r.unit] ? `<div style="color:#333">穴埋め: 文章${czByKey[r.subject + "||" + r.unit].passages}本 ・ 空欄${czByKey[r.subject + "||" + r.unit].blanks} ・ 学習${czByKey[r.subject + "||" + r.unit].learned} ・ 習得${czByKey[r.subject + "||" + r.unit].mastered}</div>` : ""}</div>`).join("");
+`<div class="unit-row"><div>${subjName[r.subject] || r.subject}｜${r.unit}</div><div>問題 学習 ${r.learned}/${r.total}問</div><div class="bar"><div style="width:${r.total? Math.round(r.learned/r.total*100):0}%"></div></div><div>習得項目 ${r.itemMastered}/${r.itemTotal}項目</div><div class="bar"><div style="width:${r.itemTotal? Math.round(r.itemMastered/r.itemTotal*100):0}%"></div></div><div style="color:#333">モード別: 4択 ${r.byMode.quiz} ・ 一問一答 ${r.byMode.card} ・ 穴埋め ${r.byMode.cloze} ・ 計算 ${r.byMode.calc}</div>${czByKey[r.subject + "||" + r.unit] ? `<div style="color:#333">穴埋め: 文章${czByKey[r.subject + "||" + r.unit].passages}本 ・ 空欄${czByKey[r.subject + "||" + r.unit].blanks} ・ 学習${czByKey[r.subject + "||" + r.unit].learned} ・ 習得${czByKey[r.subject + "||" + r.unit].mastered}</div>` : ""}</div>`).join("");
 }
 const CAT_MSGS = { white: "白猫：いっしょにがんばろう！", black: "黒猫：今日もコツコツいこう", calico: "三毛猫：その調子！", gray: "グレー猫：無理なく続けよう"};
 function applySettings(){
@@ -263,6 +309,7 @@ $("sel-unit").innerHTML = '<option value="">（科目全体）</option>' + (subj
 fetch("data/intros.json").then(r=>r.json()).then(j=>{ INTROS = j;}).catch(()=>{ INTROS = {};});
 fetch("data/lessons.json").then(r=>r.json()).then(j=>{ LESSONS = j;}).catch(()=>{ LESSONS = {};});
 fetch("data/passages.json").then(r=>r.json()).then(j=>{ PASSAGES = j; if(DATA) renderHome(); }).catch(()=>{ PASSAGES = null; });
+fetch("data/physics_steps.json").then(r=>r.json()).then(j=>{ STEPS = j; }).catch(()=>{ STEPS = null; });
 fetch("data/questions.json").then(r=>r.json()).then(j=>{
 DATA = j;
 $("sel-subject").innerHTML = DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
@@ -445,16 +492,128 @@ show("result");
 });
 $("btn-cloze").addEventListener("click", ()=>startCloze(null));
 
+/* ===== 物理 計算練習・公式辞典 ===== */
+const SYMBOL_READ = {"E":"イー","m":"エム","g":"ジー","h":"エイチ","s":"エス","v":"ブイ","v₀":"ブイゼロ","t":"ティー","a":"エー","F":"エフ","W":"ダブリュー","K":"ケー","Q":"キュー","c":"シー","ΔT":"デルタティー","f":"エフ","λ":"ラムダ","n":"エヌ","L":"エル","I":"アイ","V":"ブイ","R":"アール","P":"ピー"};
+const UNIT_READ = {"m/s":"メートル毎秒","m/s²":"メートル毎秒毎秒","kg":"キログラム","g":"グラム","m":"メートル","J":"ジュール","s":"秒","N":"ニュートン","Hz":"ヘルツ","K":"ケルビン","J/(g·K)":"ジュール毎グラム毎ケルビン","A":"アンペア","V":"ボルト","Ω":"オーム","W":"ワット","なし":"単位なし"};
+let calcIdx = 0, calcField = "k-expr", calcLocked = false, calcGuided = true;
+function calcGroups(){ const g = []; const seen = new Map(); for(const s of STEPS){ if(!seen.has(s.title)){ seen.set(s.title, []); g.push({ title: s.title, items: seen.get(s.title) }); } seen.get(s.title).push(s); } return g; }
+function calcStep(){ return STEPS[calcIdx]; }
+function formulaHTML(container, step, meaningEl){
+container.innerHTML = "";
+const names = step.symbols.map(s=>s[0]).sort((a,b)=>b.length-a.length);
+let rest = step.formula;
+while(rest.length){
+const hit = names.find(n=>rest.startsWith(n));
+if(hit){ const b = document.createElement("button"); b.className = "symchip"; b.textContent = hit;
+b.addEventListener("click", ()=>{ const sym = step.symbols.find(s=>s[0]===hit); meaningEl.innerHTML = ""; const d = document.createElement("div");
+d.innerHTML = `<b></b><br>`; d.querySelector("b").textContent = `${sym[0]}（${SYMBOL_READ[sym[0]] || ""}）＝ ${sym[1]}`;
+d.appendChild(document.createTextNode(`${sym[2]}　${UNIT_READ[sym[2]] || ""}`));
+const ex = document.createElement("div"); ex.textContent = sym[3]; d.appendChild(ex); meaningEl.appendChild(d); });
+container.appendChild(b); rest = rest.slice(hit.length);
+} else { container.appendChild(document.createTextNode(rest[0])); rest = rest.slice(1); }
+}
+}
+function openCalc(idx){
+if(!STEPS){ alert("計算データが読み込めていません"); return; }
+calcIdx = idx; calcLocked = false; calcField = "k-expr";
+const step = calcStep(), groups = calcGroups();
+$("k-group").innerHTML = groups.map((g,gi)=>`<option value="${gi}">${g.title}</option>`).join("");
+const gi = groups.findIndex(g=>g.items.includes(step));
+$("k-group").value = gi;
+$("k-q").innerHTML = groups[gi].items.map((s,qi)=>`<option value="${STEPS.indexOf(s)}">問${qi+1}</option>`).join("");
+$("k-q").value = calcIdx;
+$("k-problem").textContent = step.problem;
+$("k-guide").classList.toggle("hidden", !calcGuided);
+$("k-guide-btn").textContent = calcGuided ? "公式と単位を見る: ON" : "公式と単位を見る: OFF";
+formulaHTML($("k-formula"), step, $("k-meaning"));
+$("k-meaning").innerHTML = ""; if(step.symbols[0]) $("k-formula").querySelector(".symchip")?.click();
+$("k-tip").textContent = "数字の選び方: " + step.tip;
+const UNIT_LIST = ["m/s","N","J","Hz","A","W","kg","m/s²","V","Ω","m","s"];
+$("k-unit").innerHTML = '<option value="">選ぶ</option>' + [...new Set([...UNIT_LIST, ...STEPS.map(s=>s.unit)])].map(u=>`<option>${u}</option>`).join("");
+$("k-expr").value = ""; $("k-ans").value = ""; $("k-unit").value = "";
+$("k-expr").disabled = $("k-ans").disabled = $("k-unit").disabled = false;
+$("k-feedback").innerHTML = ""; $("k-after").classList.add("hidden");
+setCatPose($("k-cat"), "think");
+show("calc");
+}
+const PAD_KEYS = ["7","8","9","÷","⌫","4","5","6","×","消す","1","2","3","−","²","0",".","(",")","+","√","式へ","答えへ"];
+$("k-pad").innerHTML = PAD_KEYS.map(k=>`<button data-key="${k}">${k}</button>`).join("");
+$("k-pad").addEventListener("pointerdown", (e)=>{ e.preventDefault(); const k = e.target.dataset.key; if(!k || calcLocked) return;
+if(k === "式へ"){ calcField = "k-expr"; $("k-expr").focus(); return; }
+if(k === "答えへ"){ calcField = "k-ans"; $("k-ans").focus(); return; }
+const el = $(calcField); el.focus();
+const a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? el.value.length;
+if(k === "消す") el.value = "";
+else if(k === "⌫") el.setRangeText("", a === b ? Math.max(0, a - 1) : a, b, "end");
+else if(el.value.length < (el.maxLength || 120)) el.setRangeText(k, a, b, "end");
+$("k-feedback").innerHTML = "";
+});
+$("k-expr").addEventListener("focus", ()=>{ calcField = "k-expr"; });
+$("k-ans").addEventListener("focus", ()=>{ calcField = "k-ans"; });
+// 環境によっては focus イベントが発火しないため、タップ/クリックでも入力先を切り替える
+$("k-expr").addEventListener("pointerdown", ()=>{ calcField = "k-expr"; });
+$("k-ans").addEventListener("pointerdown", ()=>{ calcField = "k-ans"; });
+$("k-expr").addEventListener("click", ()=>{ calcField = "k-expr"; });
+$("k-ans").addEventListener("click", ()=>{ calcField = "k-ans"; });
+$("k-group").addEventListener("change", ()=>{ const g = calcGroups()[Number($("k-group").value)]; openCalc(STEPS.indexOf(g.items[0])); });
+$("k-q").addEventListener("change", ()=>openCalc(Number($("k-q").value)));
+$("k-guide-btn").addEventListener("click", ()=>{ calcGuided = !calcGuided; $("k-guide").classList.toggle("hidden", !calcGuided); $("k-guide-btn").textContent = calcGuided ? "公式と単位を見る: ON" : "公式と単位を見る: OFF"; });
+$("k-check").addEventListener("click", ()=>{
+if(calcLocked) return;
+const step = calcStep();
+const g = QuizCore.gradeCalc(step, $("k-expr").value, $("k-ans").value, $("k-unit").value);
+const f = $("k-feedback");
+if(g.status === "invalid"){
+f.textContent = g.reason === "parse" ? "式の数字・記号・かっこを確認しよう。0では割れないよ。" : g.reason === "no-ops" ? "答えだけでなく、使った数字と計算記号を入れてね。" : "答えの数値と単位も入れてね。";
+return;
+}
+QuizCore.recordCalcResult(state, step, g, { expr: $("k-expr").value, ans: $("k-ans").value, unit: $("k-unit").value }); persist();
+calcLocked = true; $("k-expr").disabled = $("k-ans").disabled = $("k-unit").disabled = true;
+const line = (ok, label, ng) => `${ok ? "✓" : "△"} ${label}${ok ? "" : " " + ng}`;
+f.innerHTML = "";
+const h = document.createElement("div"); h.style.fontWeight = "800"; h.style.fontSize = "17px";
+h.textContent = g.status === "correct" ? "できた！" : g.status === "hold" ? "値は一致！ 式を見比べよう" : "ここを見直そう";
+f.appendChild(h);
+const lines = document.createElement("div");
+lines.innerHTML = [line(g.fit, "式の値が一致", "式の値は " + Number(g.value.toPrecision(8))), line(g.ansOk, "答え", "答えの数値"), line(g.unitOk, "単位", "単位は " + step.unit)].join("<br>");
+f.appendChild(lines);
+const tip = document.createElement("p"); tip.textContent = step.tip; f.appendChild(tip);
+const ex = document.createElement("div"); ex.innerHTML = "<b>式の例</b><br>"; ex.appendChild(document.createTextNode(`${step.expression} ＝ ${step.answer} ${step.unit}`)); f.appendChild(ex);
+if(g.status === "hold"){ const n = document.createElement("p"); n.textContent = "別の式なので正解回数は保留。式の例と見比べてね。"; f.appendChild(n); }
+$("k-after").classList.remove("hidden");
+setCatPose($("k-cat"), g.status === "wrong" ? "think" : "cheer");
+});
+$("k-retry").addEventListener("click", ()=>openCalc(calcIdx));
+$("k-next").addEventListener("click", ()=>openCalc((calcIdx + 1) % STEPS.length));
+$("k-back").addEventListener("click", ()=>show("home"));
+$("btn-calc").addEventListener("click", ()=>openCalc(0));
+function openDict(){
+if(!STEPS){ alert("計算データが読み込めていません"); return; }
+const list = $("d-list"); list.innerHTML = "";
+for(const g of calcGroups()){
+const box = document.createElement("div"); box.className = "explain"; box.style.marginTop = "12px";
+const title = document.createElement("div"); title.style.fontWeight = "800"; title.textContent = g.title; box.appendChild(title);
+const eq = document.createElement("div"); eq.className = "eq"; box.appendChild(eq);
+const meaning = document.createElement("div"); meaning.style.fontSize = "14px"; box.appendChild(meaning);
+formulaHTML(eq, g.items[0], meaning);
+const btn = document.createElement("button"); btn.textContent = "この公式で練習"; btn.addEventListener("click", ()=>openCalc(STEPS.indexOf(g.items[0]))); box.appendChild(btn);
+list.appendChild(box);
+}
+show("dict");
+}
+$("btn-dict").addEventListener("click", openDict);
+$("d-back").addEventListener("click", ()=>show("home"));
+
 /* ===== まちがいノート ===== */
 let mTab = "open", mSheet = true;
 function mEntriesFiltered(){
-const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || []);
 const subj = $("sel-m-subject").value, unit = $("sel-m-unit").value, mode = $("sel-m-mode").value;
 return all.filter(e => (mTab === "open" ? !e.overcome : e.overcome)
   && (!subj || e.subject === subj) && (!unit || e.unit === unit) && (!mode || e.modes.includes(mode)));
 }
 function renderMistakes(){
-const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || []);
 $("m-counts").textContent = `未克服 ${all.filter(e=>!e.overcome).length}件 ／ 克服済み ${all.filter(e=>e.overcome).length}件（克服 = 間違えた後に2回連続正解）`;
 $("m-tab-open").style.outline = mTab === "open" ? "3px solid var(--accent)" : "";
 $("m-tab-done").style.outline = mTab === "done" ? "3px solid var(--accent)" : "";
@@ -493,12 +652,17 @@ ans.innerHTML = "正解："; const s = document.createElement("span"); s.classNa
 s.addEventListener("click", ()=>s.classList.toggle("covered")); ans.appendChild(s); box.appendChild(ans);
 const ex = document.createElement("div"); ex.style.fontSize = "13px"; ex.style.marginTop = "4px"; ex.textContent = e.explanation + (e.mnemonic ? `（覚え方：${e.mnemonic}）` : "");
 box.appendChild(ex);
+if(e.calcNote){
+const cn = document.createElement("div"); cn.style.fontSize = "13px"; cn.style.marginTop = "4px";
+cn.textContent = `前回のつまずき（${e.calcNote.why}）：${e.calcNote.expr} ＝ ${e.calcNote.ans} ${e.calcNote.unit}` + (e.stepExpression ? ` ／ 式の例: ${e.stepExpression}` : "") + (e.stepFormula ? ` ／ 公式: ${e.stepFormula}` : "");
+box.appendChild(cn);
+}
 }
 list.appendChild(box);
 }
 }
 function startClozeFromNotebook(entry){
-const wrongKeys = QuizCore.mistakeNotebook(DATA.questions, PASSAGES.passages, state)
+const wrongKeys = QuizCore.mistakeNotebook(DATA.questions, PASSAGES.passages, state, STEPS || [])
   .filter(x=>x.kind === "cloze" && x.passageId === entry.passageId && !x.overcome).map(x=>x.key);
 clozeHidden = new Set(wrongKeys.length ? wrongKeys : [entry.key]);
 clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); clozeRetryPending = [];

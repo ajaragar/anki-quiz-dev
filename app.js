@@ -51,6 +51,7 @@
       perQuestion: {}, // id -> {attempts, correct, wrong, streak, stage, lastAnsweredAt, nextReviewAt}
       history: [],     // {id, correct, at}
       processedTokens: [],
+      calcNotes: {}, // 計算練習の直近の誤答 {id -> {expr, ans, unit, why, at}}（まちがいノート表示用）
       settings: { ...DEFAULT_SETTINGS },
     };
   }
@@ -68,7 +69,7 @@
   /* 1回答を記録し、習得状況・復習予定を更新する（報酬は付かない）。
      answerToken（1表示ごとの一意キー）を渡すと、同じ回答の二重記録
      （連打・二重イベント）を弾く。トークンなしの呼び出しは従来どおり。 */
-  const MODES = ["quiz", "card", "cloze"]; // quiz=4択クイズ / card=一問一答 / cloze=長文穴埋め
+  const MODES = ["quiz", "card", "cloze", "calc"]; // quiz=4択クイズ / card=一問一答 / cloze=長文穴埋め / calc=計算練習
   function recordAnswer(state, qid, correct, nowISO, answerToken, opts) {
     if (answerToken) {
       state.processedTokens = state.processedTokens || [];
@@ -248,7 +249,7 @@
   /* ===== まちがいノート（既存の学習記録から導出。二重管理しない） =====
      登録は recordAnswer の誤答がそのまま効く（4択の誤答／一問一答の「もう一度」／穴埋めの「もう一度」）。
      克服 = 誤答経験があり、その後2回連続正解。再度間違えると streak が 0 に戻り自動で未克服へ戻る。 */
-  function mistakeNotebook(questions, passages, state) {
+  function mistakeNotebook(questions, passages, state, steps) {
     const lastWrongAt = new Map(); const wrongModes = new Map();
     for (const h of state.history) {
       if (h.correct) continue;
@@ -257,6 +258,7 @@
     }
     const entries = [];
     const qById = new Map(questions.map((q) => [q.id, q]));
+    const stepById = new Map((steps || []).map((s) => [s.id, s]));
     for (const [id, pq] of Object.entries(state.perQuestion)) {
       if (!pq || !pq.wrong) continue;
       const base = { wrong: pq.wrong, streak: pq.streak || 0, overcome: (pq.streak || 0) >= 2,
@@ -270,12 +272,67 @@
       } else {
         const q = qById.get(id);
         if (!q) continue;
+        const step = stepById.get(id);
         entries.push({ kind: "question", id, subject: q.subject, unit: q.unit, question: q.question,
-          answer: q.choices[q.answerIndex], explanation: q.explanation, mnemonic: q.mnemonic || "", ...base });
+          answer: q.choices[q.answerIndex], explanation: q.explanation, mnemonic: q.mnemonic || "",
+          calcNote: (state.calcNotes || {})[id] || null,
+          stepExpression: step ? step.expression : null, stepFormula: step ? step.formula : null, ...base });
       }
     }
     entries.sort((a, b) => String(b.lastWrongAt || "").localeCompare(String(a.lastWrongAt || "")));
     return entries;
+  }
+
+  /* ===== 物理 計算練習（physics_steps.json 連携） =====
+     式は数字・四則・括弧・²・√のみを許可する専用パーサで評価する（任意コード実行はしない）。 */
+  function evalExpr(input) {
+    let s = String(input).replaceAll("²", "^2").normalize("NFKC").replace(/[xX×]/g, "*").replaceAll("÷", "/").replaceAll("−", "-").trim();
+    if (s.length > 120 || /\d\s+\d/.test(s)) throw new Error("invalid expression");
+    s = s.replace(/\s/g, "");
+    let i = 0, ops = 0; const nums = [];
+    function atom() { const c = s[i];
+      if (c === "-" || c === "+") { i++; return (c === "-" ? -1 : 1) * pow(); }
+      if (c === "√") { i++; ops++; return Math.sqrt(atom()); }
+      if (c === "(") { i++; const a = sum(); if (s[i++] !== ")") throw new Error("paren"); return a; }
+      const m = s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)/); if (!m) throw new Error("number");
+      i += m[0].length; nums.push(+m[0]); return +m[0]; }
+    function pow() { let a = atom(); if (s.slice(i, i + 2) === "^2") { i += 2; ops++; a *= a; } return a; }
+    function mul() { let a = pow(); while (s[i] === "*" || s[i] === "/") { const c = s[i++], b = pow(); ops++; if (c === "/" && !b) throw new Error("zero division"); a = c === "*" ? a * b : a / b; } return a; }
+    function sum() { let a = mul(); while (s[i] === "+" || s[i] === "-") { const c = s[i++], b = mul(); ops++; a = c === "+" ? a + b : a - b; } return a; }
+    const v = sum();
+    if (i !== s.length || !Number.isFinite(v)) throw new Error("invalid expression");
+    return { v, ops, s, nums };
+  }
+  // 手本と同一視する入力（試作の特例をID指定で移植）: 時速→m/s の 72/3.6
+  const CALC_SAME_ALIASES = { "butsuri-motion-023": ["72/3.6"] };
+  function gradeCalc(step, exprInput, ansInput, unitInput) {
+    let r;
+    try { r = evalExpr(exprInput); } catch { return { status: "invalid", reason: "parse" }; }
+    if (!r.ops) return { status: "invalid", reason: "no-ops" };
+    const a = String(ansInput).normalize("NFKC").replaceAll("−", "-").trim();
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(a) || !unitInput) return { status: "invalid", reason: "missing-answer" };
+    const ref = evalExpr(step.expression);
+    const prodOnly = (x) => /^[0-9.]+([*][0-9.]+)+$/.test(x.s);
+    const same = r.s === ref.s
+      || (CALC_SAME_ALIASES[step.id] || []).includes(r.s)
+      || (prodOnly(r) && prodOnly(ref) && r.nums.slice().sort((x, y) => x - y).join() === ref.nums.slice().sort((x, y) => x - y).join());
+    const fit = Math.abs(r.v - step.answer) < 1e-7;
+    const ansOk = +a === step.answer;
+    const unitOk = unitInput === step.unit;
+    const pass = fit && ansOk && unitOk;
+    const why = [!fit ? "式" : "", !ansOk ? "答え" : "", !unitOk ? "単位" : ""].filter(Boolean).join("・");
+    if (pass && same) return { status: "correct", fit, ansOk, unitOk, value: r.v };
+    if (pass) return { status: "hold", fit, ansOk, unitOk, value: r.v }; // 値は一致したが別解: 記録・習得は更新しない
+    return { status: "wrong", fit, ansOk, unitOk, value: r.v, why };
+  }
+  function recordCalcResult(state, step, grade, inputs, nowISO) {
+    if (grade.status === "correct") { recordAnswer(state, step.id, true, nowISO, null, { mode: "calc" }); return; }
+    if (grade.status === "wrong") {
+      recordAnswer(state, step.id, false, nowISO, null, { mode: "calc" });
+      state.calcNotes = state.calcNotes || {};
+      state.calcNotes[step.id] = { expr: String(inputs.expr), ans: String(inputs.ans), unit: String(inputs.unit), why: grade.why, at: nowISO || new Date().toISOString() };
+    }
+    // hold / invalid は記録しない
   }
 
   function buildRetrySession(questions, ids, rng) {
@@ -384,6 +441,7 @@
     if (raw.perQuestion && typeof raw.perQuestion === "object" && !Array.isArray(raw.perQuestion)) s.perQuestion = raw.perQuestion;
     if (Array.isArray(raw.history)) s.history = raw.history;
     if (Array.isArray(raw.processedTokens)) s.processedTokens = raw.processedTokens;
+    if (raw.calcNotes && typeof raw.calcNotes === "object" && !Array.isArray(raw.calcNotes)) s.calcNotes = raw.calcNotes;
     s.settings = normalizeSettings(raw.settings);
     return s; // raw.profile は移行しない（廃止）
   }
@@ -418,6 +476,7 @@
       if (!pq || !isNum(pq.attempts) || !isNum(pq.correct) || !isNum(pq.wrong)) throw new Error("invalid backup: perQuestion entry");
     }
     if (s.processedTokens !== undefined && !Array.isArray(s.processedTokens)) throw new Error("invalid backup: processedTokens");
+    if (s.calcNotes !== undefined && (!s.calcNotes || typeof s.calcNotes !== "object" || Array.isArray(s.calcNotes))) throw new Error("invalid backup: calcNotes");
     return migrateState(s);
   }
   function saveState(storage, state) { storage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -432,7 +491,8 @@
     emptyState, recordAnswer, buildSession, stats, exportBackup, importBackup, saveState, loadState,
     jstReviewDateISO, migrateState, normalizeSettings, setSettings,
     DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap, MODES,
-    parsePassageText, chooseClozeBlanks, clozeHint, clozeStats, mistakeNotebook };
+    parsePassageText, chooseClozeBlanks, clozeHint, clozeStats, mistakeNotebook,
+    evalExpr, gradeCalc, recordCalcResult };
   if (typeof module !== "undefined" && module.exports) module.exports = QuizCore;
   global.QuizCore = QuizCore;
 })(typeof window !== "undefined" ? window : globalThis);

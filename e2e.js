@@ -193,6 +193,53 @@
       check("notebook-answer-reveal", document.querySelector("#m-list .zshown.covered") === null || document.querySelectorAll("#m-list .zshown:not(.covered)").length >= 1, "");
       document.getElementById("m-back").click();
 
+      // --- 計算練習: 辞典→記号説明→正解→単位のみ誤り→保留→ゼロ除算 ---
+      document.getElementById("btn-dict").click();
+      await waitFor(() => !document.getElementById("dict").classList.contains("hidden"));
+      check("dict-groups-12", document.querySelectorAll("#d-list .explain").length === 12, `n=${document.querySelectorAll("#d-list .explain").length}`);
+      document.querySelector("#d-list .symchip").click(); await sleep(50);
+      check("dict-symbol-meaning", document.querySelector("#d-list").textContent.includes("＝"), "");
+      document.getElementById("d-back").click();
+      const padType = async (field, keys) => {
+        const inp = document.getElementById(field === "expr" ? "k-expr" : "k-ans");
+        inp.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); inp.focus();
+        for (const k of keys) { document.querySelector(`#k-pad button[data-key="${k}"]`).dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); await sleep(20); }
+      };
+      const histCalc = () => state.history.filter(h => h.mode === "calc").length;
+      document.getElementById("btn-calc").click();
+      await waitFor(() => !document.getElementById("calc").classList.contains("hidden"));
+      check("calc-problem-shown", document.getElementById("k-problem").textContent.includes("100"), document.getElementById("k-problem").textContent);
+      await padType("expr", ["1", "0", "0", "÷", "2", "0"]);
+      await padType("ans", ["5"]);
+      document.getElementById("k-unit").value = "m/s";
+      const hc0 = histCalc();
+      document.getElementById("k-check").click(); await sleep(60);
+      check("calc-correct", document.getElementById("k-feedback").textContent.includes("できた") && histCalc() === hc0 + 1, document.getElementById("k-feedback").textContent.slice(0, 40));
+      document.getElementById("k-retry").click(); await sleep(60);
+      await padType("expr", ["1", "0", "0", "÷", "(", "4", "×", "5", ")"]);
+      await padType("ans", ["5"]);
+      document.getElementById("k-unit").value = "m/s";
+      document.getElementById("k-check").click(); await sleep(60);
+      check("calc-hold", document.getElementById("k-feedback").textContent.includes("保留") && histCalc() === hc0 + 1, document.getElementById("k-feedback").textContent.slice(0, 40));
+      document.getElementById("k-retry").click(); await sleep(60);
+      await padType("expr", ["1", "0", "0", "÷", "2", "0"]);
+      await padType("ans", ["5"]);
+      document.getElementById("k-unit").value = "m"; // 単位だけ誤り
+      document.getElementById("k-check").click(); await sleep(60);
+      check("calc-unit-wrong-noted", histCalc() === hc0 + 2 && !!(state.calcNotes || {})["butsuri-motion-021"], "");
+      document.getElementById("k-retry").click(); await sleep(60);
+      await padType("expr", ["1", "0", "0", "÷", "0"]);
+      await padType("ans", ["5"]);
+      document.getElementById("k-unit").value = "m/s";
+      document.getElementById("k-check").click(); await sleep(60);
+      check("calc-zerodiv-invalid", document.getElementById("k-feedback").textContent.includes("0では割れない") && histCalc() === hc0 + 2, document.getElementById("k-feedback").textContent.slice(0, 40));
+      document.getElementById("k-back").click();
+      document.getElementById("btn-mistakes").click();
+      const mMode = document.getElementById("sel-m-mode"); mMode.value = ""; mMode.dispatchEvent(new Event("change"));
+      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
+      check("calc-notebook-shows-note", document.getElementById("m-list").textContent.includes("前回のつまずき"), "");
+      document.getElementById("m-back").click();
+
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
