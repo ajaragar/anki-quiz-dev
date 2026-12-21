@@ -61,10 +61,16 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 #zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;box-sizing:border-box}
 #zoom img{max-width:100%;max-height:82vh;border-radius:8px}
 .hq{margin-top:14px}
+#tabbar.hidden{display:none}
+#tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,440px);background:#fffdf6;border-top:3px solid var(--ink);display:flex;gap:2px;padding:8px 7px calc(9px + env(safe-area-inset-bottom));z-index:30;box-sizing:border-box}
+#tabbar button{flex:1;border:none;border-radius:15px;box-shadow:none;background:none;min-width:0;min-height:52px;font-size:13px;font-weight:800;display:grid;justify-items:center;align-content:center;padding:5px 0;gap:3px;color:var(--ink)}
+#tabbar button svg{width:24px;height:24px}
+#tabbar button[aria-current="page"]{background:var(--bg);outline:2px solid var(--ink)}
+body.tabbing .wrap{padding-bottom:104px}
 .hq .choice{display:block;width:100%;text-align:left}
 </style>
 </head>
-<body>
+<body class="tabbing">
 <div class="wrap">
 <div class="dev">開発版（先行開発）／本番ではありません</div>
 
@@ -72,22 +78,18 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <h1 class="title">暗記クイズ！</h1>
 <div class="card">
 <div class="hero"><div class="b1-cat" id="cat-view" data-cat="white" data-pose="home" role="img" aria-label="相棒の猫"></div><div class="speech" id="cat-msg">まずは5問やってみよ！</div></div>
-<div class="meta" style="margin-top:8px"><span>猫とテーマは全部解放済み</span><span id="st-due"></span></div>
-<div id="st-summary" style="font-size:14px;margin-top:6px"></div>
-<label>猫の見た目（毛色）</label><select id="sel-cat"></select>
-<label>背景テーマ</label><select id="sel-theme"></select>
-</div>
-<div class="card">
-<div style="font-weight:800;font-size:17px">今日の目標</div>
+<div id="st-due" style="font-size:13px;color:#333;margin-top:8px"></div>
+<div style="font-weight:800;font-size:17px;margin-top:10px">今日の目標</div>
 <div id="g-goal" style="font-size:14px;margin-top:4px"></div>
 <div class="meter" id="g-meter"><i></i><i></i><i></i><i></i><i></i></div>
-<div id="g-today" style="font-size:14px;margin-top:10px"></div>
-<div id="g-counts" style="font-size:14px;margin-top:6px"></div>
-<div id="g-status" style="font-size:13px;color:#333;margin-top:4px"></div>
-<div id="g-modes" style="font-size:13px;color:#333;margin-top:2px"></div>
-<div id="g-history" style="font-size:13px;color:#333;margin-top:2px"></div>
+<button class="primary" id="btn-quick5" style="font-size:19px;margin-top:12px">5問スタート</button>
+<button id="btn-mistakes">まちがいノート</button>
 </div>
+</div>
+
+<div id="tab-study" class="hidden">
 <div class="card">
+<div style="font-weight:800;font-size:17px">学習をはじめる</div>
 <label>科目</label><select id="sel-subject"></select>
 <label>単元（科目で絞る場合）</label><select id="sel-unit"></select>
 <label>モード</label>
@@ -106,17 +108,48 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <label>穴埋めレベル</label>
 <select id="sel-cloze-level"><option value="1" selected>レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3">レベル3（全箇所隠す）</option></select>
 <button id="btn-cloze">長文穴埋め</button>
-<button id="btn-mistakes">まちがいノート</button>
 <button id="btn-calc">計算練習（物理）</button>
 <button id="btn-dict">公式辞典</button>
 <button id="btn-history">資料読み取り（歴史）</button>
+</div>
+</div>
+
+<div id="tab-review" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:17px">復習する</div>
+<div id="rv-due" style="font-size:14px;margin-top:4px"></div>
+<button class="primary" id="btn-review-start">復習をはじめる（期限の来た問題）</button>
+<button id="btn-weak-start">苦手問題だけを解く</button>
+<button id="btn-mistakes2">まちがいノートを開く</button>
+<div style="font-size:13px;color:#333;margin-top:6px">まちがいノートでは、間違えた問題だけの再テストや、選択肢なしの復習もできるよ。</div>
+</div>
+</div>
+
+<div id="tab-records" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:17px">学習の記録</div>
+<div id="st-summary" style="font-size:14px;margin-top:6px"></div>
+<div id="g-today" style="font-size:14px;margin-top:10px"></div>
+<div id="g-counts" style="font-size:14px;margin-top:6px"></div>
+<div id="g-status" style="font-size:13px;color:#333;margin-top:4px"></div>
+<div id="g-modes" style="font-size:13px;color:#333;margin-top:2px"></div>
+<div id="g-history" style="font-size:13px;color:#333;margin-top:2px"></div>
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
 <div style="font-size:12px;color:#333">問題（650問）と習得項目（355項目）は分けて数えています</div>
 <div id="unitmap" style="font-size:13px"></div>
 </div>
+</div>
+
+<div id="tab-settings" class="hidden">
 <div class="card">
+<div style="font-weight:800;font-size:17px">設定</div>
+<label>猫の見た目（毛色）</label><select id="sel-cat"></select>
+<label>背景テーマ</label><select id="sel-theme"></select>
+</div>
+<div class="card">
+<div style="font-weight:800;font-size:17px">バックアップと復元</div>
 <button id="btn-export">バックアップを書き出す</button>
 <label>復元ファイル</label><input type="file" id="file-import" accept=".json,application/json">
 </div>
@@ -289,6 +322,13 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 </div>
 </div>
 </div>
+<nav id="tabbar" aria-label="メイン">
+<button data-tab="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7"/><path d="M6 10v9h12v-9"/></svg>ホーム</button>
+<button data-tab="study"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></svg>学習</button>
+<button data-tab="review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>復習</button>
+<button data-tab="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>記録</button>
+<button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6a7 7 0 0 0 0 2.4l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.06-.4.1-.8.1-1.2z"/></svg>設定</button>
+</nav>
 <script src="app.js"></script>
 <script src="e2e.js"></script>
 <script>
@@ -301,7 +341,15 @@ let shownLessons = new Set(), sessionHide = false, isRetrySession = false;
 let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
-function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();
+const TAB_PANELS = ["home","tab-study","tab-review","tab-records","tab-settings"];
+const SESSION_SCREENS = ["intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result"];
+function show(id){
+const isTab = TAB_PANELS.includes(id);
+[...TAB_PANELS, ...SESSION_SCREENS].forEach(x=>$(x).classList.toggle("hidden", x!==id));
+$("tabbar").classList.toggle("hidden", !isTab);
+document.body.classList.toggle("tabbing", isTab);
+if(isTab){ document.querySelectorAll("#tabbar button").forEach(b=>{ if(b.dataset.tab === (id === "home" ? "home" : id.replace("tab-",""))) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
+if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();
 // 画面切替時のスクロール対策: 実際にスクロールする window を即時＋切替直後の2回リセットする
 window.scrollTo(0, 0);
 requestAnimationFrame(()=>window.scrollTo(0, 0));
@@ -312,6 +360,7 @@ function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
 const due = QuizCore.buildSession(DATA.questions, state, "review", {count:15, nowISO:new Date().toISOString()}).length;
 $("st-due").textContent = due > 0 ? `復習期限 ${due}件以上` : "復習期限の来ている問題はありません";
+$("rv-due").textContent = due > 0 ? `復習期限の来ている問題が ${due}件以上あるよ` : "復習期限の来ている問題はありません";
 $("st-summary").textContent = `学習済み${s.learned}問 ／ 正答率${Math.round(s.accuracy*100)}%（回答${s.attempts}回）`;
 $("cat-msg").textContent = s.today.goalAchieved? "今日の目標達成だね！": "まずは5問やってみよ！";
 $("g-goal").textContent = s.today.goalAchieved? `今日の目標（${s.today.goal}問）達成！🎉 このまま続けてもOK`: `今日の目標まであと${s.today.goal - s.today.answered}問（${s.today.answered}／${s.today.goal}問）`;
@@ -600,6 +649,11 @@ $("zoom").addEventListener("click", (e)=>{ if(e.target === $("zoom")) $("zoom").
 $("h-reset").addEventListener("click", renderHistorySource);
 $("h-back").addEventListener("click", ()=>show("home"));
 $("btn-history").addEventListener("click", openHistory);
+document.querySelectorAll("#tabbar button").forEach(b=>b.addEventListener("click", ()=>show(b.dataset.tab === "home" ? "home" : "tab-" + b.dataset.tab)));
+$("btn-quick5").addEventListener("click", ()=>{ $("sel-subject").value = ""; fillUnits(); $("sel-mode").value = "random"; $("sel-count").value = "5"; startQuiz(); });
+$("btn-review-start").addEventListener("click", ()=>{ $("sel-mode").value = "review"; startQuiz(); });
+$("btn-weak-start").addEventListener("click", ()=>{ $("sel-mode").value = "weak"; startQuiz(); });
+$("btn-mistakes2").addEventListener("click", ()=>show("mistakes"));
 
 /* ===== 物理 計算練習・公式辞典 ===== */
 const SYMBOL_READ = {"E":"イー","m":"エム","g":"ジー","h":"エイチ","s":"エス","v":"ブイ","v₀":"ブイゼロ","t":"ティー","a":"エー","F":"エフ","W":"ダブリュー","K":"ケー","Q":"キュー","c":"シー","ΔT":"デルタティー","f":"エフ","λ":"ラムダ","n":"エヌ","L":"エル","I":"アイ","V":"ブイ","R":"アール","P":"ピー"};

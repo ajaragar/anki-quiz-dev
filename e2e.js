@@ -319,10 +319,16 @@
       if (window.innerWidth <= 430) {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
         check("mobile-no-horizontal-overflow", overflow <= 1, `overflow=${overflow} w=${window.innerWidth}`);
+        check("mobile-quick5-visible", document.getElementById("btn-quick5").getBoundingClientRect().width > 200, `w=${document.getElementById("btn-quick5").getBoundingClientRect().width}`);
+        check("tabbar-visible", getComputedStyle(document.getElementById("tabbar")).display !== "none" && document.querySelectorAll("#tabbar button").length === 5);
+        document.querySelector('#tabbar button[data-tab="study"]').click();
         const btn = document.getElementById("btn-start");
         check("mobile-start-button-visible", btn.getBoundingClientRect().width > 200, `w=${btn.getBoundingClientRect().width}`);
+        document.querySelector('#tabbar button[data-tab="records"]').click();
+        check("records-tab-shows-unitmap", document.querySelectorAll(".unit-row").length === 23 && !document.getElementById("tab-records").classList.contains("hidden"));
+        document.querySelector('#tabbar button[data-tab="home"]').click();
       } else {
-        check("desktop-home-rendered", document.getElementById("btn-start").getBoundingClientRect().width > 200);
+        check("desktop-home-rendered", document.getElementById("btn-quick5").getBoundingClientRect().width > 200);
       }
       sessionStorage.setItem("e2e-phase", "done");
       render();
