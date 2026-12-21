@@ -1,0 +1,334 @@
+[
+  {
+    "id": "turtle",
+    "title": "亀の正体は？",
+    "year": "1908年",
+    "image": "https://stat.ameba.jp/user_images/20181109/15/connect-hitomi/fa/78/j/o1536146614299991361.jpg",
+    "sourceUrl": "https://ameblo.jp/connect-hitomi/entry-12417859297.html",
+    "credit": "『東京パック』1908年11月1日号。画像掲載先は「東アジアの近代の歴史ー日本27」。",
+    "description": "人の顔をした亀。背中には文字があり、腕には本を読む人物がいる。尾の先にも目を向けよう。",
+    "questions": [
+      {
+        "id": "hist-turtle-01",
+        "focus": "① 甲羅の文字",
+        "question": "甲羅には、どんな政治を表す言葉が書かれている？",
+        "answer": "統監政治",
+        "choices": [
+          "統監政治",
+          "大正デモクラシー",
+          "武家政治",
+          "摂関政治"
+        ],
+        "explanation": "甲羅の「統監政治（とうかんせいじ）」が手がかり。日本が韓国に置いた統監が政治に深く関与した時代の絵だよ。"
+      },
+      {
+        "id": "hist-turtle-02",
+        "focus": "② 亀の顔",
+        "question": "亀に描かれた、初代の韓国統監は誰？",
+        "answer": "伊藤博文",
+        "choices": [
+          "伊藤博文",
+          "板垣退助",
+          "大隈重信",
+          "徳川慶喜"
+        ],
+        "explanation": "伊藤博文は日本の初代内閣総理大臣で、後に初代韓国統監にもなった。次の肖像写真と顔を見比べよう。"
+      },
+      {
+        "id": "hist-turtle-03",
+        "focus": "③ 腕の中の人物",
+        "question": "亀に抱かれて本を読む人物は誰？",
+        "answer": "韓国の皇太子",
+        "choices": [
+          "韓国の皇太子",
+          "日本の天皇",
+          "清の皇帝",
+          "ロシアの皇帝"
+        ],
+        "explanation": "日本語の本を読んでいることだけで国籍を決めないのがポイント。抱かれているのは韓国の皇太子だよ。"
+      },
+      {
+        "id": "hist-turtle-04",
+        "focus": "④ 尾の先",
+        "question": "尾の蛇にかまれているのは誰？",
+        "answer": "朝鮮の人",
+        "choices": [
+          "朝鮮の人",
+          "米国の外交官",
+          "清の皇帝",
+          "日本の将軍"
+        ],
+        "explanation": "抱かれた皇太子と、尾にかまれた人は別の人物。表と裏で何が起きているか比べよう。"
+      },
+      {
+        "id": "hist-turtle-05",
+        "focus": "⑤ 絵全体と年代",
+        "question": "抱きかかえる姿と、尾が人をかむ姿を合わせると何が読み取れる？",
+        "answer": "保護を掲げた日本が韓国への支配を強めた",
+        "choices": [
+          "保護を掲げた日本が韓国への支配を強めた",
+          "日本が韓国から統監を引き揚げた",
+          "日本が清に台湾を返した",
+          "韓国が日本の外交を管理した"
+        ],
+        "explanation": "保護するように見える腕と、苦しめる尾が対照的。1908年は1910年の韓国併合より前なので、肩書も「総督」ではなく「統監」だよ。"
+      }
+    ],
+    "extra": "https://www.mext.go.jp/a_menu/shotou/kyoukasho/kentei/020601/12-348/12-348-5.pdf#page=2"
+  },
+  {
+    "id": "ito",
+    "title": "亀と写真を見比べよう",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0012_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/12/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
+    "questions": [
+      {
+        "id": "hist-ito-01",
+        "focus": "① 肖像と肩書",
+        "question": "初代韓国統監を務めた写真の人物は？",
+        "answer": "伊藤博文",
+        "choices": [
+          "伊藤博文",
+          "原敬",
+          "板垣退助",
+          "大隈重信"
+        ],
+        "explanation": "前の風刺画の亀と同じ人物。写真と風刺画では、同じ顔でも伝えたいことが違うね。"
+      },
+      {
+        "id": "hist-ito-02",
+        "focus": "② 二つの「初代」",
+        "question": "この人物が1885年、日本で最初に就いた役職は？",
+        "answer": "内閣総理大臣",
+        "choices": [
+          "内閣総理大臣",
+          "征夷大将軍",
+          "韓国統監",
+          "朝鮮総督"
+        ],
+        "explanation": "1885年に内閣制度が始まった。初代内閣総理大臣になったのが先で、初代韓国統監になるのは後だよ。"
+      },
+      {
+        "id": "hist-ito-03",
+        "focus": "③ 憲法との関係",
+        "question": "この人物が制定を主導し、1889年に発布されたものは？",
+        "answer": "大日本帝国憲法",
+        "choices": [
+          "大日本帝国憲法",
+          "日本国憲法",
+          "五箇条の御誓文",
+          "普通選挙法"
+        ],
+        "explanation": "1889年に発布され、翌年に施行されたのは大日本帝国憲法。日本国憲法の施行は1947年だよ。"
+      }
+    ],
+    "extra": ""
+  },
+  {
+    "id": "fish",
+    "title": "魚をねらうのは誰？",
+    "year": "1887年",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Une_partie_de_peche.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Une_partie_de_peche.jpg",
+    "credit": "ジョルジュ・ビゴー《魚釣り遊び》／Wikimedia Commons",
+    "description": "水辺で釣りざおを出す二人。さらに、橋の上にも一人いる。魚と視線に注目。",
+    "questions": [
+      {
+        "id": "hist-fish-01",
+        "focus": "① 水中の魚",
+        "question": "日本と清がねらう魚は、どの地域を表している？",
+        "answer": "朝鮮半島",
+        "choices": [
+          "朝鮮半島",
+          "インド",
+          "アフリカ南部",
+          "バルカン半島"
+        ],
+        "explanation": "魚は朝鮮を表す。二人の釣り糸が同じ魚に向かうことで、同じ地域への影響力を競う様子が伝わるよ。"
+      },
+      {
+        "id": "hist-fish-02",
+        "focus": "② 水辺の二人",
+        "question": "魚を挟んで向かい合う二人の組み合わせは？",
+        "answer": "日本と清",
+        "choices": [
+          "日本と清",
+          "日本と米国",
+          "英国とフランス",
+          "清とドイツ"
+        ],
+        "explanation": "当時、朝鮮をめぐって日本と清が対立していた。まだ日清戦争が始まる前の絵だよ。"
+      },
+      {
+        "id": "hist-fish-03",
+        "focus": "③ 橋の上の人物",
+        "question": "水辺の二人を上からうかがう国は？",
+        "answer": "ロシア",
+        "choices": [
+          "ロシア",
+          "米国",
+          "スペイン",
+          "オランダ"
+        ],
+        "explanation": "橋の上にも釣りざおを持つ人物がいる。日本と清に加え、ロシアも朝鮮半島に関心を寄せていた。"
+      },
+      {
+        "id": "hist-fish-04",
+        "focus": "④ 絵の発表年",
+        "question": "この風刺画の発表より後、1894年に始まった戦争は？",
+        "answer": "日清戦争",
+        "choices": [
+          "日清戦争",
+          "日露戦争",
+          "第一次世界大戦",
+          "アヘン戦争"
+        ],
+        "explanation": "風刺画は1887年。日清戦争は1894年、日露戦争は1904年に始まった。絵が描かれた年と開戦の年は別だよ。"
+      }
+    ],
+    "extra": "https://inventory.yokohama.art.museum/1703"
+  },
+  {
+    "id": "china",
+    "title": "切り分けられるのは？",
+    "year": "1898年",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/China_imperialism_cartoon.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_imperialism_cartoon.jpg",
+    "credit": "フランスの風刺画《中国の分割》1898年／Wikimedia Commons",
+    "description": "テーブルの周りに複数の人物が集まり、丸い食べ物を切り分けようとしている。後ろには両手を上げた人物がいる。",
+    "questions": [
+      {
+        "id": "hist-china-01",
+        "focus": "① テーブルの文字",
+        "question": "丸い食べ物の上の「CHINE」はどの国を指す？",
+        "answer": "中国（当時の清）",
+        "choices": [
+          "中国（当時の清）",
+          "インド",
+          "日本",
+          "ロシア"
+        ],
+        "explanation": "CHINEはフランス語で中国。食べ物を切り分ける場面を、列強が中国の利権を奪い合う様子に重ねているよ。"
+      },
+      {
+        "id": "hist-china-02",
+        "focus": "② ナイフ",
+        "question": "切り分けようとする動きは、何をたとえたもの？",
+        "answer": "列強が勢力範囲や利権を取り合うこと",
+        "choices": [
+          "列強が勢力範囲や利権を取り合うこと",
+          "清が外国へ食料を援助すること",
+          "列強が植民地を手放すこと",
+          "世界恐慌で失業者が増えること"
+        ],
+        "explanation": "鉄道を敷く権利や鉱山を開く権利などをめぐる競争が背景にある。中国全土がそのまま植民地に分割されたという意味ではないよ。"
+      },
+      {
+        "id": "hist-china-03",
+        "focus": "③ 後ろの人物",
+        "question": "切り分ける人々の後ろで、両手を上げているのはどの立場の人物？",
+        "answer": "清の側",
+        "choices": [
+          "清の側",
+          "列強の軍事同盟の代表",
+          "米国大統領",
+          "国際連盟の職員"
+        ],
+        "explanation": "自分の国をめぐる話なのに、取り分を決める輪に入れない。絵の中の位置も読み取りの手がかりだよ。"
+      },
+      {
+        "id": "hist-china-04",
+        "focus": "④ ほかの絵と比較",
+        "question": "ビゴーの魚とこの絵の食べ物に共通する表現は？",
+        "answer": "争いの対象となる地域を物に置き換えている",
+        "choices": [
+          "争いの対象となる地域を物に置き換えている",
+          "戦争の死者数を示している",
+          "輸出品の量を比較している",
+          "実際の食事を記録している"
+        ],
+        "explanation": "魚は朝鮮、切り分ける食べ物は中国。風刺画では、人物だけでなく物が何を表すかにも注目しよう。"
+      }
+    ],
+    "extra": ""
+  },
+  {
+    "id": "tokugawa",
+    "title": "幕末の政権交代",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0147_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/147/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
+    "questions": [
+      {
+        "id": "hist-tokugawa-01",
+        "focus": "① 人物",
+        "question": "写真の人物は江戸幕府最後の将軍。名前は？",
+        "answer": "徳川慶喜",
+        "choices": [
+          "徳川慶喜",
+          "徳川家康",
+          "徳川吉宗",
+          "徳川家光"
+        ],
+        "explanation": "徳川慶喜（とくがわよしのぶ）は第15代将軍。初代は徳川家康だよ。"
+      },
+      {
+        "id": "hist-tokugawa-02",
+        "focus": "② 行動",
+        "question": "この人物が1867年に政権を朝廷に返したことを何という？",
+        "answer": "大政奉還",
+        "choices": [
+          "大政奉還",
+          "版籍奉還",
+          "廃藩置県",
+          "地租改正"
+        ],
+        "explanation": "大政奉還で返したのは政権。版籍奉還で藩主が返したのは土地と人民だよ。"
+      }
+    ],
+    "extra": ""
+  },
+  {
+    "id": "itagaki",
+    "title": "国会を求めた人",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0010_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/10/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
+    "questions": [
+      {
+        "id": "hist-itagaki-01",
+        "focus": "① 人物",
+        "question": "この人物は自由党の初代総理。名前は？",
+        "answer": "板垣退助",
+        "choices": [
+          "板垣退助",
+          "伊藤博文",
+          "原敬",
+          "陸奥宗光"
+        ],
+        "explanation": "板垣退助（いたがきたいすけ）。自由党の総理と、内閣総理大臣は別の役職だよ。"
+      },
+      {
+        "id": "hist-itagaki-02",
+        "focus": "② 政治運動",
+        "question": "この人物らが国会の開設や国民の政治参加を求めた運動は？",
+        "answer": "自由民権運動",
+        "choices": [
+          "自由民権運動",
+          "洋務運動",
+          "五・四運動",
+          "三・一独立運動"
+        ],
+        "explanation": "板垣らは1874年に民撰議院設立建白書を提出した。国民の代表が参加する議会を求めたんだ。"
+      }
+    ],
+    "extra": ""
+  }
+]
