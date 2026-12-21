@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗記系クイズ</title>
+<style>
+:root{--bg:#FFD400;--accent:#E60023;--card:#FFFDF5;--ink:#111}
+html[data-theme="street-red"]{--bg:#E60023;--accent:#FFD400;--card:#FFFDF5;--ink:#111}
+html[data-theme="street-blue"]{--bg:#0057FF;--accent:#FFD400;--card:#FFFDF5;--ink:#111}
+html[data-theme="street-mono"]{--bg:#F2F2F2;--accent:#E60023;--card:#FFFFFF;--ink:#111}
+*{box-sizing:border-box} body{margin:0;font-family:-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+.dev{background:var(--ink);color:#fff;text-align:center;font-weight:700;padding:6px;border-radius:8px;margin-bottom:12px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:6px 6px 0 var(--ink)}
+button{display:block;width:100%;padding:13px;margin:8px 0;border:3px solid var(--ink);background:#fff;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+button.primary{background:var(--accent);color:#fff}
+html[data-theme="street-red"] button.primary, html[data-theme="street-blue"] button.primary{color:var(--ink)}
+button.correct{border-color:#2e7d32;background:#e8f5e9} button.wrong{border-color:#c62828;background:#ffebee}
+select{width:100%;padding:10px;font-size:16px;margin:4px 0 10px;border:2px solid var(--ink);border-radius:8px;background:#fff}
+label{font-size:13px;color:#333;font-weight:700} .meta{font-size:13px;color:#333;display:flex;justify-content:space-between}
+.bar{height:10px;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.bar>div{height:100%;background:var(--accent);width:0%}
+.hidden{display:none} .explain{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px;font-size:14px;white-space:pre-wrap}
+.qtext{font-size:18px;font-weight:700;white-space:pre-wrap}
+.catbox{text-align:center;font-size:15px;font-weight:700}
+.catface{font-size:56px;line-height:1.2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="dev">開発版（先行開発）／本番ではありません</div>
+
+<div id="home">
+<div class="card">
+<div class="catbox"><div class="catface" id="cat-face">🐱</div><div id="cat-msg">いっしょにがんばろう！</div></div>
+<div class="meta" style="margin-top:8px"><span>猫とテーマは全部解放済み</span><span id="st-due"></span></div>
+<div id="st-summary" style="font-size:14px;margin-top:6px"></div>
+<label>猫の見た目</label><select id="sel-cat"></select>
+<label>背景テーマ</label><select id="sel-theme"></select>
+</div>
+<div class="card">
+<label>科目</label><select id="sel-subject"></select>
+<label>単元（科目で絞る場合）</label><select id="sel-unit"></select>
+<label>モード</label>
+<select id="sel-mode">
+<option value="unit">単元別</option>
+<option value="random">ランダム（科目内）</option>
+<option value="weak">苦手問題</option>
+<option value="unlearned">未学習</option>
+<option value="review">復習（期限が来た問題）</option>
+</select>
+<label>問題数</label>
+<select id="sel-count"><option>5</option><option selected>10</option><option>15</option></select>
+<label><input type="checkbox" id="chk-hide" style="width:auto"> 選択肢を隠して思い出す練習</label>
+<button class="primary" id="btn-start">クイズ開始</button>
+<button id="btn-cards">暗記カード</button>
+</div>
+<div class="card">
+<div style="font-weight:800">今日の成長 🌱</div>
+<div id="g-goal" style="font-size:14px;margin-top:4px"></div>
+<div class="bar"><div id="g-bar"></div></div>
+<div id="g-today" style="font-size:14px;margin-top:8px"></div>
+<div id="g-counts" style="font-size:14px;margin-top:4px"></div>
+<div id="g-status" style="font-size:13px;color:#333;margin-top:4px"></div>
+</div>
+<div class="card">
+<div style="font-weight:800">単元別の達成マップ</div>
+<div id="unitmap" style="font-size:13px"></div>
+</div>
+<div class="card">
+<button id="btn-export">バックアップを書き出す</button>
+<label>復元ファイル</label><input type="file" id="file-import" accept=".json,application/json">
+</div>
+</div>
+
+<div id="intro" class="hidden">
+<div class="card">
+<div style="font-weight:800" id="i-title">学習前の説明</div>
+<div id="i-text" style="font-size:14px;margin-top:6px;white-space:pre-wrap"></div>
+<button class="primary" id="btn-intro-start">わかった、はじめる</button>
+<button id="btn-intro-back">もどる</button>
+</div>
+</div>
+
+<div id="quiz" class="hidden">
+<div class="card">
+<div class="meta"><span id="q-meta"></span><span id="q-count"></span></div>
+<div class="bar"><div id="q-bar"></div></div>
+<div class="qtext" id="q-text"></div>
+<div id="q-mnemonic" class="explain hidden"></div>
+<button id="q-reveal" class="hidden">選択肢を見る</button>
+<div id="q-choices"></div>
+<div class="explain hidden" id="q-explain"></div>
+<button class="primary hidden" id="q-next">次へ</button>
+</div>
+<button id="q-quit">やめてホームへ</button>
+</div>
+
+<div id="cards" class="hidden">
+<div class="card">
+<div class="meta"><span>暗記カード</span><span id="c-count"></span></div>
+<div class="qtext" id="c-front"></div>
+<div class="explain hidden" id="c-back"></div>
+<button class="primary" id="c-flip">答えを見る</button>
+<div id="c-judge" class="hidden">
+<button id="c-known">覚えた</button>
+<button id="c-unknown">まだ覚えてない</button>
+</div>
+</div>
+<button id="c-quit">やめてホームへ</button>
+</div>
+
+<div id="result" class="hidden">
+<div class="card">
+<div id="r-score" style="font-size:17px;font-weight:700;text-align:center;color:#333"></div>
+<div id="r-gain" style="text-align:center;font-size:14px;color:#555"></div>
+<div id="r-growth" style="font-size:14px;margin-top:8px"></div>
+<button class="hidden" id="r-retry">間違えた問題に再挑戦</button>
+<button class="primary" id="r-home">ホームへ戻る</button>
+</div>
+</div>
+</div>
+<script src="app.js"></script>
+<script src="e2e.js"></script>
+<script>
+let DATA = null, state = QuizCore.loadState(localStorage);
+let session = [], idx = 0, correctCount = 0, presented = null, cardList = [], cardIdx = 0;
+let answeredFlag = false, nextGuard = false, cardGuard = false, answerToken = null, sessionSeq = 0;
+let INTROS = {}, pendingStart = null, sessionWrongIds = [], preFirstCorrect = new Set();
+let lastNextAt = 0, lastCardAt = 0;
+const $ = (id) => document.getElementById(id);
+function persist(){ QuizCore.saveState(localStorage, state);}
+function show(id){ ["home","intro","quiz","cards","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome();}
+function renderHome(){
+const s = QuizCore.stats(DATA.questions, state);
+const due = QuizCore.buildSession(DATA.questions, state, "review", {count:15, nowISO:new Date().toISOString()}).length;
+$("st-due").textContent = `復習期限 ${due}件以上`;
+$("st-summary").textContent = `学習済み${s.learned}問 ／ 正答率${Math.round(s.accuracy*100)}%（回答${s.attempts}回）`;
+$("g-goal").textContent = s.today.goalAchieved ? `今日の目標（${s.today.goal}問）達成！🎉` : `今日の目標まであと${s.today.goal - s.today.answered}問（${s.today.answered}／${s.today.goal}問）`;
+$("g-bar").style.width = Math.min(100, s.today.answered / s.today.goal * 100) + "%";
+const qById = Object.fromEntries(DATA.questions.map(q=>[q.id, q]));
+const newList = s.today.firstCorrectIds.map(id=>qById[id]).filter(Boolean);
+$("g-today").innerHTML = newList.length
+  ? "今日できるようになったこと：<br>" + newList.slice(0,5).map(q=>"✅ " + (q.question.length>42 ? q.question.slice(0,42) + "…" : q.question)).join("<br>") + (newList.length>5 ? `<br>ほか${newList.length-5}件` : "")
+  : "今日できるようになったこと：これからだよ、1問目に挑戦しよう";
+$("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得 ${s.newlyMasteredCount}件（ペアは1件で数えています）`;
+$("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}`;
+const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
+$("unitmap").innerHTML = QuizCore.unitMap(DATA.questions, state).map(r=>
+  `<div class="unit-row" style="margin-top:8px"><div>${subjName[r.subject] || r.subject}｜${r.unit}（学習 ${r.learned}/${r.total}・習得 ${r.mastered}）</div><div class="bar"><div style="width:${r.total? Math.round(r.learned/r.total*100):0}%"></div></div></div>`).join("");
+}
+const CAT_FACES = { white: "🐱", black: "🐈‍⬛", calico: "🐈", gray: "🐱" };
+const CAT_MSGS = { white: "白猫：いっしょにがんばろう！", black: "黒猫：今日もコツコツいこう", calico: "三毛猫：その調子！", gray: "グレー猫：無理なく続けよう" };
+function applySettings(){
+document.documentElement.dataset.theme = state.settings.theme;
+$("cat-face").textContent = CAT_FACES[state.settings.cat] || "🐱";
+$("cat-face").style.filter = state.settings.cat === "gray" ? "grayscale(1)" : state.settings.cat === "white" ? "brightness(1.3) saturate(.35)" : "none";
+$("cat-msg").textContent = CAT_MSGS[state.settings.cat] || "";
+$("sel-cat").value = state.settings.cat; $("sel-theme").value = state.settings.theme;
+}
+$("sel-cat").addEventListener("change", ()=>{ QuizCore.setSettings(state, {cat: $("sel-cat").value}); persist(); applySettings(); });
+$("sel-theme").addEventListener("change", ()=>{ QuizCore.setSettings(state, {theme: $("sel-theme").value}); persist(); applySettings(); });
+function fillUnits(){
+const sid = $("sel-subject").value, subj = DATA.subjects.find(s=>s.id===sid);
+$("sel-unit").innerHTML = '<option value="">（科目全体）</option>' + (subj? subj.units.map(u=>`<option>${u.name}</option>`).join(""): "");
+}
+fetch("data/intros.json").then(r=>r.json()).then(j=>{ INTROS = j; }).catch(()=>{ INTROS = {}; });
+fetch("data/questions.json").then(r=>r.json()).then(j=>{
+DATA = j;
+$("sel-subject").innerHTML = DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+$("sel-cat").innerHTML = QuizCore.CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+$("sel-theme").innerHTML = QuizCore.THEMES.map(th=>`<option value="${th.id}">${th.name}</option>`).join("");
+fillUnits(); renderHome(); applySettings();
+}).catch(e=>{ document.body.innerHTML = "<p style='padding:20px'>問題データの読み込みに失敗しました。開発サーバー経由で開いてください。</p>";});
+$("sel-subject").addEventListener("change", fillUnits);
+
+function introText(){
+const sid = $("sel-subject").value, mode = $("sel-mode").value, unit = $("sel-unit").value;
+const subj = DATA.subjects.find(s=>s.id===sid);
+if(mode==="unit" && unit && INTROS[`${sid}:${unit}`]) return INTROS[`${sid}:${unit}`];
+return INTROS[sid] || INTROS._default || "";
+}
+$("btn-start").addEventListener("click", ()=>{
+const mode = $("sel-mode").value;
+session = QuizCore.buildSession(DATA.questions, state, mode, {
+subject: $("sel-subject").value,
+unit: mode==="unit"? $("sel-unit").value: "",
+count: Number($("sel-count").value),
+});
+if(!session.length){ alert("対象の問題がありません"); return;}
+pendingStart = "quiz";
+$("i-title").textContent = `学習前の説明｜${mode==="unit" && $("sel-unit").value ? $("sel-unit").value : "このモードについて"}`;
+$("i-text").textContent = introText();
+show("intro");
+});
+$("btn-intro-start").addEventListener("click", ()=>{
+if(pendingStart === "cards"){ cardIdx = 0; show("cards"); renderCard(); }
+else { idx = 0; correctCount = 0; sessionWrongIds = []; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ(); }
+pendingStart = null;
+});
+$("btn-intro-back").addEventListener("click", ()=>{ pendingStart = null; show("home"); });
+function renderQ(){
+const q = session[idx];
+answeredFlag = false; nextGuard = false;
+answerToken = `s${sessionSeq}-${idx}-${q.id}-${Date.now()}`;
+presented = QuizCore.presentQuestion(q);
+$("q-meta").textContent = `${q.subject} ／ ${q.unit}${q.subunit? "・"+q.subunit:""}`;
+$("q-count").textContent = `${idx+1} / ${session.length}`;
+$("q-bar").style.width = (idx/session.length*100)+"%";
+$("q-text").textContent = q.question;
+$("q-explain").classList.add("hidden"); $("q-next").classList.add("hidden");
+const hide = $("chk-hide").checked;
+$("q-choices").innerHTML = ""; $("q-reveal").classList.toggle("hidden",!hide);
+if(!hide) renderChoices(q);
+}
+function renderChoices(q){
+$("q-reveal").classList.add("hidden");
+$("q-choices").innerHTML = "";
+presented.choicesShown.forEach((c,i)=>{
+const b = document.createElement("button"); b.textContent = c;
+b.addEventListener("click", ()=>{
+if(answeredFlag) return; answeredFlag = true;
+const ok = QuizCore.grade(presented, i);
+const r = QuizCore.recordAnswer(state, q.id, ok, undefined, answerToken); persist();
+if(r.duplicate){ return; }
+if(ok) correctCount++; else if(!sessionWrongIds.includes(q.id)) sessionWrongIds.push(q.id);
+[...$("q-choices").children].forEach((el,k)=>{ el.disabled = true; if(k===presented.correctShownIndex) el.classList.add("correct"); else if(k===i) el.classList.add("wrong");});
+const ex = $("q-explain");
+ex.textContent = (ok? "⭕ 正解\n": "❌ 不正解\n") + q.explanation + (q.mnemonic? `\n覚え方：${q.mnemonic}`: "");
+ex.classList.remove("hidden"); $("q-next").classList.remove("hidden");
+});
+$("q-choices").appendChild(b);
+});
+}
+$("q-reveal").addEventListener("click", ()=>renderChoices(session[idx]));
+$("q-next").addEventListener("click", ()=>{
+if(nextGuard) return;
+if(Date.now() - lastNextAt < 400) return; lastNextAt = Date.now(); nextGuard = true;
+idx++;
+if(idx >= session.length){
+$("r-score").textContent = `${correctCount} / ${session.length}`;
+$("r-gain").textContent = correctCount === session.length ? "全問正解！すごい！🐱" : "おつかれさま！復習でまた会おう 🐱";
+const newOnes = session.filter(q=>!preFirstCorrect.has(q.id) && state.perQuestion[q.id] && state.perQuestion[q.id].correct>0 && !sessionWrongIds.includes(q.id));
+$("r-growth").textContent = newOnes.length ? `🌱 今日できるようになったこと +${newOnes.length}件` : "🌱 一歩ずつで大丈夫。続けることが力になるよ";
+$("r-retry").classList.toggle("hidden", sessionWrongIds.length===0);
+show("result");
+} else renderQ();
+});
+$("r-retry").addEventListener("click", ()=>{
+const retry = QuizCore.buildRetrySession(DATA.questions, sessionWrongIds);
+if(!retry.length) return;
+session = retry; idx = 0; correctCount = 0; sessionWrongIds = []; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
+});
+$("q-quit").addEventListener("click", ()=>show("home"));
+$("r-home").addEventListener("click", ()=>show("home"));
+
+$("btn-cards").addEventListener("click", ()=>{
+cardList = QuizCore.buildSession(DATA.questions, state, "random", {subject: $("sel-subject").value, count: Number($("sel-count").value)});
+if(!cardList.length){ alert("対象の問題がありません"); return;}
+pendingStart = "cards";
+$("i-title").textContent = "学習前の説明｜暗記カード";
+$("i-text").textContent = introText();
+show("intro");
+});
+function renderCard(){
+cardGuard = false;
+const q = cardList[cardIdx];
+$("c-count").textContent = `${cardIdx+1} / ${cardList.length}`;
+$("c-front").textContent = q.question;
+$("c-back").classList.add("hidden"); $("c-judge").classList.add("hidden"); $("c-flip").classList.remove("hidden");
+$("c-back").textContent = `正解：${q.choices[q.answerIndex]}\n${q.explanation}` + (q.mnemonic? `\n覚え方：${q.mnemonic}`: "");
+}
+$("c-flip").addEventListener("click", ()=>{ $("c-back").classList.remove("hidden"); $("c-judge").classList.remove("hidden"); $("c-flip").classList.add("hidden");});
+function cardJudge(known){
+if(cardGuard) return;
+if(Date.now() - lastCardAt < 400) return; lastCardAt = Date.now(); cardGuard = true;
+QuizCore.recordAnswer(state, cardList[cardIdx].id, known, undefined, `card-${cardList[cardIdx].id}-${cardIdx}-${Date.now()}`); persist();
+cardIdx++; if(cardIdx >= cardList.length) show("home"); else renderCard();
+}
+$("c-known").addEventListener("click", ()=>cardJudge(true));
+$("c-unknown").addEventListener("click", ()=>cardJudge(false));
+$("c-quit").addEventListener("click", ()=>show("home"));
+
+$("btn-export").addEventListener("click", ()=>{
+const blob = new Blob([QuizCore.exportBackup(state)], {type:"application/json"});
+const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "anki-quiz-backup.json"; a.click();
+});
+$("file-import").addEventListener("change", (e)=>{
+const f = e.target.files[0]; if(!f) return;
+f.text().then(t=>{ try{
+const next = QuizCore.importBackup(t); // 検証を先に行い、失敗時は現在のデータを一切変更しない
+if(!confirm("現在の学習データを、バックアップの内容で置き換えます。よろしいですか？")) return;
+localStorage.setItem(QuizCore.STORAGE_KEY + ":before-restore", JSON.stringify(state)); // 復元前の退避
+state = next; persist(); renderHome(); alert("復元しました");
+}catch(err){ alert("復元できませんでした（現在のデータは変更されていません）: " + err.message);}});
+});
+</script>
+</body>
+</html>

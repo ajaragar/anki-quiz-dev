@@ -1,0 +1,307 @@
+"use strict";
+/* 暗記系クイズ 先行開発コアロジック（開発環境専用・本番未反映）
+   ブラウザでは window.QuizCore、Nodeテストでは module.exports として使う。 */
+(function (global) {
+  const STORAGE_KEY = "anki-quiz-dev-v1";
+  const REVIEW_INTERVALS_DAYS = [1, 3, 7, 14]; // 翌日・3日後・7日後・14日後
+  // 仕様変更（2026-12-21 運用者承認）: XP/レベル/コイン等の報酬・育成システムは廃止。
+  // 猫の見た目と背景テーマは全て初期状態から解放し、自由に選べる。
+  const CATS = [
+    { id: "white", name: "白猫（相棒）" },
+    { id: "black", name: "黒猫" },
+    { id: "calico", name: "三毛猫" },
+    { id: "gray", name: "グレー猫" },
+  ];
+  const THEMES = [
+    { id: "street-yellow", name: "ストリート イエロー×レッド（初期）" },
+    { id: "street-red", name: "ストリート レッド×イエロー" },
+    { id: "street-blue", name: "ストリート ブルー×イエロー" },
+    { id: "street-mono", name: "ストリート モノクロ×レッド" },
+  ];
+  const DEFAULT_SETTINGS = { cat: "white", theme: "street-yellow" };
+
+  function shuffle(arr, rng) {
+    const a = arr.slice();
+    const rand = rng || Math.random;
+    for (let i = a.length - 1; i > 0; i--) {
+      const k = Math.floor(rand() * (i + 1));
+      [a[i], a[k]] = [a[k], a[i]];
+    }
+    return a;
+  }
+
+  /* 表示用に選択肢をシャッフルし、正解の追跡情報を保持する。
+     採点は「選んだ選択肢の文字列」ではなく元の answerIndex との対応で行う。 */
+  function presentQuestion(q, rng) {
+    const order = shuffle(q.choices.map((_, i) => i), rng);
+    return {
+      id: q.id,
+      choicesShown: order.map((i) => q.choices[i]),
+      correctShownIndex: order.indexOf(q.answerIndex),
+      originalAnswerIndex: q.answerIndex,
+    };
+  }
+  function grade(presented, chosenShownIndex) {
+    return chosenShownIndex === presented.correctShownIndex;
+  }
+
+  function emptyState() {
+    return {
+      version: 1,
+      perQuestion: {}, // id -> {attempts, correct, wrong, streak, stage, lastAnsweredAt, nextReviewAt}
+      history: [],     // {id, correct, at}
+      processedTokens: [],
+      settings: { ...DEFAULT_SETTINGS },
+    };
+  }
+  /* 復習日は「日本時間の暦日」で切り替える。
+     回答したJST日付に interval 日を足した日の 00:00 JST を期限にする
+     （回答時刻から24時間後ではない）。00:00 JST = 前日15:00 UTC。 */
+  function jstReviewDateISO(iso, days) {
+    const JST_MS = 9 * 60 * 60 * 1000;
+    const jst = new Date(Date.parse(iso) + JST_MS);
+    const y = jst.getUTCFullYear(), m = jst.getUTCMonth(), d = jst.getUTCDate();
+    return new Date(Date.UTC(y, m, d + days) - JST_MS).toISOString();
+  }
+  const addDaysISO = jstReviewDateISO;
+
+  /* 1回答を記録し、習得状況・復習予定を更新する（報酬は付かない）。
+     answerToken（1表示ごとの一意キー）を渡すと、同じ回答の二重記録
+     （連打・二重イベント）を弾く。トークンなしの呼び出しは従来どおり。 */
+  function recordAnswer(state, qid, correct, nowISO, answerToken) {
+    if (answerToken) {
+      state.processedTokens = state.processedTokens || [];
+      if (state.processedTokens.includes(answerToken)) {
+        const pq0 = state.perQuestion[qid];
+        return { nextReviewAt: pq0 ? pq0.nextReviewAt : null, duplicate: true };
+      }
+      state.processedTokens.push(answerToken);
+      if (state.processedTokens.length > 500) state.processedTokens = state.processedTokens.slice(-500);
+    }
+    const now = nowISO || new Date().toISOString();
+    const pq = state.perQuestion[qid] ||
+      (state.perQuestion[qid] = { attempts: 0, correct: 0, wrong: 0, streak: 0, stage: 0, lastAnsweredAt: null, nextReviewAt: null });
+    pq.attempts++; pq.lastAnsweredAt = now;
+    if (correct) {
+      pq.correct++; pq.streak++;
+      pq.stage = Math.min(pq.stage + 1, REVIEW_INTERVALS_DAYS.length);
+      pq.nextReviewAt = addDaysISO(now, REVIEW_INTERVALS_DAYS[pq.stage - 1]);
+      if (pq.stage >= REVIEW_INTERVALS_DAYS.length && !pq.masteredAt) pq.masteredAt = now;
+    } else {
+      pq.wrong++; pq.streak = 0; pq.stage = 0; pq.masteredAt = null; // 後日の復習結果も習得判定に反映
+      pq.nextReviewAt = addDaysISO(now, REVIEW_INTERVALS_DAYS[0]); // 翌日に再復習（ペナルティなし）
+    }
+    state.history.push({ id: qid, correct: !!correct, at: now });
+    return { nextReviewAt: pq.nextReviewAt, duplicate: false };
+  }
+
+  function pairKey(q) {
+    const t = (q.tags || []).find((x) => x.startsWith("pair-"));
+    return t || null;
+  }
+  /* ペア制約: 同じ pair-* タグの問題は1セッションに原則1問だけ */
+  function applyPairConstraint(list, rng) {
+    const seen = new Set(), out = [];
+    for (const q of shuffle(list, rng)) {
+      const pk = pairKey(q);
+      if (pk && seen.has(pk)) continue;
+      if (pk) seen.add(pk);
+      out.push(q);
+    }
+    return out;
+  }
+
+  /* セッション構築。mode: unit|random|weak|unlearned|review
+     opts: {subject, unit, count(5/10/15), nowISO, rng} */
+  function buildSession(questions, state, mode, opts) {
+    const o = opts || {};
+    const count = [5, 10, 15].includes(o.count) ? o.count : 10;
+    const now = o.nowISO || new Date().toISOString();
+    let pool = questions.filter((q) => q.enabled !== false);
+    if (o.subject) pool = pool.filter((q) => q.subject === o.subject);
+    if (mode === "unit") {
+      if (o.unit) pool = pool.filter((q) => q.unit === o.unit);
+    } else if (mode === "unlearned") {
+      pool = pool.filter((q) => !state.perQuestion[q.id]);
+    } else if (mode === "weak") {
+      pool = pool.filter((q) => {
+        const pq = state.perQuestion[q.id];
+        return pq && pq.wrong > 0;
+      }).sort((a, b) => {
+        const pa = state.perQuestion[a.id], pb = state.perQuestion[b.id];
+        return (pb.wrong / pb.attempts) - (pa.wrong / pa.attempts) || pb.wrong - pa.wrong;
+      });
+    } else if (mode === "review") {
+      pool = pool.filter((q) => {
+        const pq = state.perQuestion[q.id];
+        return pq && pq.nextReviewAt && pq.nextReviewAt <= now;
+      }).sort((a, b) => state.perQuestion[a.id].nextReviewAt.localeCompare(state.perQuestion[b.id].nextReviewAt));
+    }
+    // random / unit / unlearned はペア制約つきでシャッフル、weak / review は優先度順を保ちつつペア重複を除く
+    let picked;
+    if (mode === "weak" || mode === "review") {
+      const seen = new Set(); picked = [];
+      for (const q of pool) {
+        const pk = pairKey(q);
+        if (pk && seen.has(pk)) continue;
+        if (pk) seen.add(pk);
+        picked.push(q);
+      }
+    } else {
+      picked = applyPairConstraint(pool, o.rng);
+    }
+    return picked.slice(0, count);
+  }
+
+  const DAILY_GOAL = 5; // 初期目標: 1日5問（未達成でも罰則なし）
+  function jstDateStr(iso) {
+    return new Date(Date.parse(iso) + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  /* 習得状態: 未学習 / 学習中 / 復習中 / 習得済み。
+     1回の正解では習得済みにしない（stage4 = 間隔を空けた4回の正解で初めて習得）。 */
+  function masteryStatus(pq) {
+    if (!pq || !pq.attempts) return "unlearned";
+    if (pq.stage >= REVIEW_INTERVALS_DAYS.length) return "mastered";
+    if (pq.stage >= 2) return "reviewing";
+    return "learning";
+  }
+  /* pair（用語⇔意味）は1単位として数える。グループの状態は弱い方に合わせる
+     （片方だけ正解でも習得に数えない＝重複カウント防止）。 */
+  function pairGroups(questions) {
+    const groups = new Map();
+    for (const q of questions) {
+      if (q.enabled === false) continue;
+      const key = pairKey(q) || q.id;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(q);
+    }
+    return [...groups.values()];
+  }
+  function groupStatus(members, state) {
+    let worst = "mastered";
+    const rank = { unlearned: 0, learning: 1, reviewing: 2, mastered: 3 };
+    for (const q of members) {
+      const st = masteryStatus(state.perQuestion[q.id]);
+      if (rank[st] < rank[worst]) worst = st;
+    }
+    return worst;
+  }
+  /* 再挑戦は「間違えた問題そのもの」を対象にするため、ペア制約の例外とする
+     （通常セッションでは原則ペア片方だけ、再挑戦では両方出す）。 */
+  function buildRetrySession(questions, ids, rng) {
+    const set = new Set(ids);
+    return shuffle(questions.filter((q) => set.has(q.id)), rng);
+  }
+  function unitMap(questions, state) {
+    const out = [];
+    const byKey = new Map();
+    for (const q of questions) {
+      if (q.enabled === false) continue;
+      const key = q.subject + "||" + q.unit;
+      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0 }); out.push(byKey.get(key)); }
+      const row = byKey.get(key); row.total++;
+      const st = masteryStatus(state.perQuestion[q.id]);
+      if (st !== "unlearned") row.learned++;
+      if (st === "mastered") row.mastered++;
+    }
+    return out;
+  }
+
+  function stats(questions, state, nowISO) {
+    const total = questions.filter((q) => q.enabled !== false).length;
+    const learned = Object.keys(state.perQuestion).length;
+    const mastered = Object.values(state.perQuestion).filter((p) => p.stage >= REVIEW_INTERVALS_DAYS.length).length;
+    const attempts = state.history.length;
+    const correct = state.history.filter((h) => h.correct).length;
+    const byStatus = { unlearned: 0, learning: 0, reviewing: 0, mastered: 0 };
+    for (const q of questions) {
+      if (q.enabled === false) continue;
+      byStatus[masteryStatus(state.perQuestion[q.id])]++;
+    }
+    const groups = pairGroups(questions);
+    const groupByStatus = { unlearned: 0, learning: 0, reviewing: 0, mastered: 0 };
+    for (const g of groups) groupByStatus[groupStatus(g, state)]++;
+    const overcome = Object.values(state.perQuestion).filter((p) => p.wrong > 0 && p.streak >= 2).length;
+    // 今日（JST）の成長
+    const today = jstDateStr(nowISO || new Date().toISOString());
+    const todayHist = state.history.filter((h) => jstDateStr(h.at) === today);
+    const firstCorrect = new Map();
+    for (const h of state.history) if (h.correct && !firstCorrect.has(h.id)) firstCorrect.set(h.id, h.at);
+    const todayFirstCorrectIds = [...firstCorrect.entries()].filter(([, at]) => jstDateStr(at) === today).map(([id]) => id);
+    const todayMasteredIds = Object.entries(state.perQuestion)
+      .filter(([, p]) => p.masteredAt && jstDateStr(p.masteredAt) === today).map(([id]) => id);
+    return {
+      total, learned, mastered,
+      masteryRate: total ? learned / total : 0,
+      attempts, correct,
+      accuracy: attempts ? correct / attempts : 0,
+      byStatus, groupTotal: groups.length, groupByStatus,
+      overcomeCount: overcome,
+      newlyMasteredCount: groupByStatus.mastered, // pair重複なしの新規習得数（累計）
+      today: {
+        date: today, answered: todayHist.length, goal: DAILY_GOAL,
+        goalAchieved: todayHist.length >= DAILY_GOAL,
+        firstCorrectIds: todayFirstCorrectIds, masteredIds: todayMasteredIds,
+      },
+    };
+  }
+
+  /* 旧データ移行: 廃止した profile（XP/コイン）は捨て、学習履歴・習得状況・
+     設定はそのまま保持する。不足フィールドは初期値で補う。 */
+  function migrateState(raw) {
+    if (!raw || typeof raw !== "object") return emptyState();
+    const s = emptyState();
+    if (raw.perQuestion && typeof raw.perQuestion === "object" && !Array.isArray(raw.perQuestion)) s.perQuestion = raw.perQuestion;
+    if (Array.isArray(raw.history)) s.history = raw.history;
+    if (Array.isArray(raw.processedTokens)) s.processedTokens = raw.processedTokens;
+    s.settings = normalizeSettings(raw.settings);
+    return s; // raw.profile は移行しない（廃止）
+  }
+  function normalizeSettings(v) {
+    const out = { ...DEFAULT_SETTINGS };
+    if (v && typeof v === "object") {
+      if (CATS.some((c) => c.id === v.cat)) out.cat = v.cat;
+      if (THEMES.some((th) => th.id === v.theme)) out.theme = v.theme;
+    }
+    return out;
+  }
+  function setSettings(state, patch) {
+    state.settings = normalizeSettings({ ...(state.settings || {}), ...(patch || {}) });
+    return state.settings;
+  }
+
+  function exportBackup(state) {
+    return JSON.stringify({ app: "anki-quiz-dev", version: 1, exportedAt: new Date().toISOString(), state }, null, 2);
+  }
+  function importBackup(text) {
+    const j = JSON.parse(text);
+    if (j.app !== "anki-quiz-dev" || !j.state || j.state.version !== 1) throw new Error("invalid backup");
+    const s = j.state;
+    const isNum = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0;
+    if (s.profile !== undefined && (!s.profile || !isNum(s.profile.xp) || !isNum(s.profile.coins))) throw new Error("invalid backup: profile");
+    if (!s.perQuestion || typeof s.perQuestion !== "object" || Array.isArray(s.perQuestion)) throw new Error("invalid backup: perQuestion");
+    if (!Array.isArray(s.history)) throw new Error("invalid backup: history");
+    for (const h of s.history) {
+      if (!h || typeof h.id !== "string" || typeof h.correct !== "boolean") throw new Error("invalid backup: history entry");
+    }
+    for (const pq of Object.values(s.perQuestion)) {
+      if (!pq || !isNum(pq.attempts) || !isNum(pq.correct) || !isNum(pq.wrong)) throw new Error("invalid backup: perQuestion entry");
+    }
+    if (s.processedTokens !== undefined && !Array.isArray(s.processedTokens)) throw new Error("invalid backup: processedTokens");
+    return migrateState(s);
+  }
+  function saveState(storage, state) { storage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  function loadState(storage) {
+    try {
+      const raw = storage.getItem(STORAGE_KEY);
+      return raw ? migrateState(JSON.parse(raw)) : emptyState();
+    } catch (e) { return emptyState(); }
+  }
+
+  const QuizCore = { STORAGE_KEY, REVIEW_INTERVALS_DAYS, CATS, THEMES, DEFAULT_SETTINGS, shuffle, presentQuestion, grade,
+    emptyState, recordAnswer, buildSession, stats, exportBackup, importBackup, saveState, loadState,
+    jstReviewDateISO, migrateState, normalizeSettings, setSettings,
+    DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap };
+  if (typeof module !== "undefined" && module.exports) module.exports = QuizCore;
+  global.QuizCore = QuizCore;
+})(typeof window !== "undefined" ? window : globalThis);

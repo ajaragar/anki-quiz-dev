@@ -1,0 +1,159 @@
+"use strict";
+/* 実ブラウザE2E（開発版専用）: ?e2e=1 の時だけ動く。通常利用では何もしない。 */
+(function () {
+  const params = new URLSearchParams(location.search);
+  if (!params.has("e2e")) return;
+  const results = JSON.parse(sessionStorage.getItem("e2e-results") || "[]");
+  const check = (name, cond, detail) => {
+    if (results.some((r) => r.includes(" " + name))) return; // 再読み込み後の重複防止
+    results.push(`${cond ? "E2E PASS" : "E2E FAIL"} ${name}${cond ? "" : " " + (detail || "")}`);
+    sessionStorage.setItem("e2e-results", JSON.stringify(results));
+  };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function waitFor(fn, timeout = 8000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeout) { if (fn()) return true; await sleep(50); }
+    return false;
+  }
+  function render() {
+    let pre = document.getElementById("e2e-results");
+    if (!pre) { pre = document.createElement("pre"); pre.id = "e2e-results"; document.body.appendChild(pre); }
+    pre.textContent = results.join("\n") + "\nE2E DONE";
+    document.title = "E2E DONE";
+  }
+  async function main() {
+    const phase = sessionStorage.getItem("e2e-phase") || "0";
+    if (phase === "0") {
+      localStorage.clear();
+      sessionStorage.removeItem("e2e-results");
+      sessionStorage.setItem("e2e-phase", "1");
+      location.reload();
+      return;
+    }
+    const ready = await waitFor(() => typeof DATA !== "undefined" && DATA && document.querySelectorAll("#sel-subject option").length === 3);
+    check("data-loaded-650", ready && DATA.questions.length === 650, `ready=${ready}`);
+    if (!ready) { render(); return; }
+
+    if (phase === "1") {
+      // --- クイズ開始→選択肢を連打（2回同期クリック） ---
+      document.getElementById("sel-count").value = "5";
+      document.getElementById("btn-start").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      check("intro-shown-before-learning", document.getElementById("i-text").textContent.length > 10, document.getElementById("i-text").textContent);
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
+      check("quiz-started", document.getElementById("q-count").textContent.includes("1 / 5"), document.getElementById("q-count").textContent);
+      const histBefore = state.history.length;
+      const firstChoice = document.querySelector("#q-choices button");
+      firstChoice.click(); firstChoice.click(); // 連打
+      check("double-tap-no-double-record", state.history.length === histBefore + 1,
+        `hist=${state.history.length} before=${histBefore}`);
+      check("no-reward-system", !("profile" in state) && !document.getElementById("st-summary").textContent.includes("XP"));
+      check("explanation-shown", !document.getElementById("q-explain").classList.contains("hidden"));
+      // --- 次へボタンを連打 ---
+      const nextBtn = document.getElementById("q-next");
+      nextBtn.click(); nextBtn.click(); // 連打（400msロックアウト）
+      check("next-double-tap-advances-one", document.getElementById("q-count").textContent.includes("2 / 5"), document.getElementById("q-count").textContent);
+      // --- 2問目に回答してから途中離脱（再読み込み） ---
+      document.querySelector("#q-choices button").click();
+      check("second-answered", state.history.length === histBefore + 2, `hist=${state.history.length}`);
+      sessionStorage.setItem("e2e-phase", "2");
+      sessionStorage.setItem("e2e-expect", JSON.stringify({ hist: state.history.length }));
+      location.reload();
+      return;
+    }
+
+    if (phase === "2") {
+      const expect = JSON.parse(sessionStorage.getItem("e2e-expect") || "{}");
+      check("reload-home-visible", !document.getElementById("home").classList.contains("hidden"));
+      check("reload-history-kept", state.history.length === expect.hist, `hist=${state.history.length} expect=${expect.hist}`);
+      check("reload-stats-shown", document.getElementById("st-summary").textContent.includes(`回答${expect.hist}回`), document.getElementById("st-summary").textContent);
+
+      // --- JST復習境界（ブラウザ実行中のコアで確認） ---
+      check("jst-late-night", QuizCore.jstReviewDateISO("2026-12-21T14:30:00.000Z", 1) === "2026-12-21T15:00:00.000Z");
+      check("jst-after-midnight", QuizCore.jstReviewDateISO("2026-12-21T15:30:00.000Z", 1) === "2026-12-22T15:00:00.000Z");
+
+      // --- バックアップ復元時のデータ保護 ---
+      const before = JSON.stringify(state);
+      let rejected = false;
+      try { QuizCore.importBackup('{"app":"anki-quiz-dev","state":{"version":1,"profile":{"xp":"bad","coins":0},"perQuestion":{},"history":[]}}'); }
+      catch (e) { rejected = true; }
+      check("restore-malformed-rejected", rejected);
+      check("restore-failure-keeps-data", JSON.stringify(state) === before);
+      const restored = QuizCore.importBackup(QuizCore.exportBackup(state));
+      check("restore-valid-roundtrip", JSON.stringify(restored) === before);
+
+      // --- 暗記カード: 判定ボタンの連打 ---
+      document.getElementById("btn-cards").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("cards").classList.contains("hidden"));
+      document.getElementById("c-flip").click();
+      const histCards = state.history.length;
+      const knownBtn = document.getElementById("c-known");
+      knownBtn.click(); knownBtn.click(); // 連打
+      check("card-double-tap-once", state.history.length === histCards + 1, `hist=${state.history.length} before=${histCards}`);
+      document.getElementById("c-quit").click();
+
+      // --- テーマ/猫の変更→再読み込みで保持されるか ---
+      const themeSel = document.getElementById("sel-theme");
+      themeSel.value = "street-red"; themeSel.dispatchEvent(new Event("change"));
+      const catSel = document.getElementById("sel-cat");
+      catSel.value = "black"; catSel.dispatchEvent(new Event("change"));
+      check("theme-applied", document.documentElement.dataset.theme === "street-red", document.documentElement.dataset.theme);
+      check("cat-applied", state.settings.cat === "black" && state.settings.theme === "street-red");
+      sessionStorage.setItem("e2e-phase", "3");
+      location.reload();
+      return;
+    }
+
+    if (phase === "3") {
+      check("settings-kept-after-reload", state.settings.cat === "black" && state.settings.theme === "street-red",
+        JSON.stringify(state.settings));
+      check("theme-applied-after-reload", document.documentElement.dataset.theme === "street-red", document.documentElement.dataset.theme);
+      check("history-kept-after-reload", state.history.length >= 2, `hist=${state.history.length}`);
+      check("growth-goal-shown", document.getElementById("g-goal").textContent.includes("目標"), document.getElementById("g-goal").textContent);
+      check("growth-counts-shown", document.getElementById("g-counts").textContent.includes("苦手克服"), document.getElementById("g-counts").textContent);
+      check("unitmap-23-rows", document.querySelectorAll(".unit-row").length === 23, `rows=${document.querySelectorAll(".unit-row").length}`);
+      check("total-not-emphasized", !document.getElementById("st-summary").textContent.includes("全650"), document.getElementById("st-summary").textContent);
+      // 1セッション回して結果画面と再挑戦を確認
+      document.getElementById("sel-count").value = "5";
+      document.getElementById("btn-start").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
+      for (let k = 0; k < 5; k++) {
+        document.querySelector("#q-choices button").click();
+        await sleep(30);
+        document.getElementById("q-next").click();
+        await sleep(450); // 次へロックアウト明け
+      }
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("result-shown", true);
+      check("result-growth-shown", document.getElementById("r-growth").textContent.includes("🌱"), document.getElementById("r-growth").textContent);
+      const retryBtn = document.getElementById("r-retry");
+      if (!retryBtn.classList.contains("hidden")) {
+        retryBtn.click();
+        await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
+        check("retry-starts-quiz", document.getElementById("q-count").textContent.includes("/"), document.getElementById("q-count").textContent);
+        document.getElementById("q-quit").click();
+      } else {
+        check("retry-hidden-when-no-wrong", sessionWrongIds.length === 0);
+        document.getElementById("r-home").click();
+      }
+
+      // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
+      if (window.innerWidth <= 430) {
+        const overflow = document.documentElement.scrollWidth - window.innerWidth;
+        check("mobile-no-horizontal-overflow", overflow <= 1, `overflow=${overflow} w=${window.innerWidth}`);
+        const btn = document.getElementById("btn-start");
+        check("mobile-start-button-visible", btn.getBoundingClientRect().width > 200, `w=${btn.getBoundingClientRect().width}`);
+      } else {
+        check("desktop-home-rendered", document.getElementById("btn-start").getBoundingClientRect().width > 200);
+      }
+      sessionStorage.setItem("e2e-phase", "done");
+      render();
+    }
+  }
+  window.addEventListener("load", () => setTimeout(main, 100));
+})();
