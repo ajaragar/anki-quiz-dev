@@ -238,6 +238,7 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <div id="h-desc" style="font-size:14px;margin-top:6px"></div>
 <div id="h-imgarea" style="margin-top:10px">
 <button class="primary" id="h-load">画像を表示する</button>
+<div id="h-loading" class="hidden" style="font-size:14px;margin-top:6px">画像を読み込み中…</div>
 <div id="h-imgwrap" class="hidden">
 <img id="h-img" class="himg" alt="資料画像">
 <button id="h-zoom" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px;margin-top:8px">拡大して見る</button>
@@ -541,7 +542,7 @@ function renderHistorySource(){
 const s = hSource(); hAnswered = {};
 setCatPose($("h-cat"), "read");
 $("h-desc").textContent = s.description;
-$("h-imgwrap").classList.add("hidden"); $("h-fallback").classList.add("hidden"); $("h-load").classList.remove("hidden");
+$("h-imgwrap").classList.add("hidden"); $("h-fallback").classList.add("hidden"); $("h-loading").classList.add("hidden"); $("h-load").classList.remove("hidden"); $("h-load").disabled = false;
 $("h-credit").innerHTML = "";
 const cr = document.createElement("div"); cr.textContent = "出典: " + s.credit; $("h-credit").appendChild(cr);
 const link = document.createElement("a"); link.href = s.sourceUrl; link.target = "_blank"; link.rel = "noopener"; link.textContent = "掲載元ページを開く"; $("h-credit").appendChild(link);
@@ -578,8 +579,10 @@ $("h-source").addEventListener("change", ()=>{ hSrcIdx = Number($("h-source").va
 $("h-load").addEventListener("click", ()=>{
 const s = hSource(), img = $("h-img");
 $("h-load").classList.add("hidden");
-img.onload = ()=>{ $("h-imgwrap").classList.remove("hidden"); $("h-fallback").classList.add("hidden"); };
+$("h-loading").classList.remove("hidden");
+img.onload = ()=>{ $("h-loading").classList.add("hidden"); $("h-imgwrap").classList.remove("hidden"); $("h-fallback").classList.add("hidden"); };
 img.onerror = ()=>{
+$("h-loading").classList.add("hidden");
 $("h-imgwrap").classList.add("hidden");
 const fb = $("h-fallback"); fb.classList.remove("hidden"); fb.innerHTML = "";
 fb.appendChild(document.createTextNode("画像を読み込めませんでした。通信環境を確認するか、掲載元ページで画像を見てください。"));
