@@ -94,6 +94,7 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <label>穴埋めレベル</label>
 <select id="sel-cloze-level"><option value="1">レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3" selected>レベル3（全箇所隠す）</option></select>
 <button id="btn-cloze">長文穴埋め</button>
+<button id="btn-mistakes">まちがいノート</button>
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
@@ -175,6 +176,26 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <button id="c-quit">やめてホームへ</button>
 </div>
 
+<div id="mistakes" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:19px">まちがいノート</div>
+<div id="m-counts" style="font-size:14px;margin-top:2px"></div>
+<label>科目</label><select id="sel-m-subject"><option value="">（全部）</option></select>
+<label>単元</label><select id="sel-m-unit"><option value="">（全部）</option></select>
+<label>モード</label>
+<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option></select>
+<div class="zjudge">
+<button id="m-tab-open">未克服</button>
+<button id="m-tab-done">克服済み</button>
+</div>
+<button id="m-sheet" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px">赤シート: ON</button>
+<button class="primary" id="m-retest">表示中の問題だけで再テスト</button>
+<button id="m-retest-hide">選択肢なしで復習</button>
+<div id="m-list"></div>
+</div>
+<button id="m-back">ホームへ戻る</button>
+</div>
+
 <div id="result" class="hidden">
 <div class="card">
 <div class="b1-cat small" id="r-cat" data-cat="white" data-pose="cheer"></div>
@@ -199,7 +220,7 @@ let shownLessons = new Set(), sessionHide = false, isRetrySession = false;
 let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
-function show(id){ ["home","intro","lesson","quiz","cards","cloze","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome();}
+function show(id){ ["home","intro","lesson","quiz","cards","cloze","mistakes","result"].forEach(x=>$(x).classList.toggle("hidden", x!==id)); if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();}
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
@@ -217,6 +238,8 @@ $("g-today").innerHTML = newList.length
 $("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
 $("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}（問ベース）`;
 $("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問`;
+const nbAll = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+$("btn-mistakes").textContent = `まちがいノート（未克服 ${nbAll.filter(e=>!e.overcome).length}件）`;
 const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
 const czRows = PASSAGES ? QuizCore.clozeStats(PASSAGES.passages, state).rows : [];
 const czByKey = Object.fromEntries(czRows.map(r=>[r.subject + "||" + r.unit, r]));
@@ -421,6 +444,91 @@ clozeRetryPending = clozeWrong.slice();
 show("result");
 });
 $("btn-cloze").addEventListener("click", ()=>startCloze(null));
+
+/* ===== まちがいノート ===== */
+let mTab = "open", mSheet = true;
+function mEntriesFiltered(){
+const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+const subj = $("sel-m-subject").value, unit = $("sel-m-unit").value, mode = $("sel-m-mode").value;
+return all.filter(e => (mTab === "open" ? !e.overcome : e.overcome)
+  && (!subj || e.subject === subj) && (!unit || e.unit === unit) && (!mode || e.modes.includes(mode)));
+}
+function renderMistakes(){
+const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state);
+$("m-counts").textContent = `未克服 ${all.filter(e=>!e.overcome).length}件 ／ 克服済み ${all.filter(e=>e.overcome).length}件（克服 = 間違えた後に2回連続正解）`;
+$("m-tab-open").style.outline = mTab === "open" ? "3px solid var(--accent)" : "";
+$("m-tab-done").style.outline = mTab === "done" ? "3px solid var(--accent)" : "";
+$("m-sheet").textContent = mSheet ? "赤シート: ON" : "赤シート: OFF";
+const list = $("m-list"); list.innerHTML = "";
+const items = mEntriesFiltered();
+if(!items.length){ list.innerHTML = "<p style='font-size:14px'>表示する項目がありません</p>"; return; }
+const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
+for(const e of items){
+const box = document.createElement("div"); box.className = "explain"; box.style.marginTop = "12px"; box.dataset.eid = e.id;
+const head = document.createElement("div"); head.style.fontWeight = "800";
+head.textContent = e.kind === "cloze" ? `【穴埋め】${e.title}` : e.question;
+box.appendChild(head);
+const meta = document.createElement("div"); meta.style.fontSize = "12px"; meta.style.color = "#333";
+meta.textContent = `${subjName[e.subject] || e.subject}｜${e.unit}｜誤答 ${e.wrong}回｜最終誤答 ${e.lastWrongAt ? QuizCore.jstDateStr(e.lastWrongAt) : "—"}｜${e.overcome ? "克服済み" : `克服まであと${Math.max(0, 2 - e.streak)}回`}`;
+box.appendChild(meta);
+if(e.kind === "cloze"){
+const p = PASSAGES.passages.find(x=>x.id===e.passageId);
+const z = document.createElement("div"); z.className = "ztext"; z.style.fontSize = "14px";
+for(const seg of QuizCore.parsePassageText(p)){
+if(seg.type === "text") z.appendChild(document.createTextNode(seg.value));
+else if(seg.type === "em"){ const s = document.createElement("strong"); s.className = "ink"; s.textContent = seg.value; z.appendChild(s); }
+else {
+const b = p.blanks.find(x=>x.key===seg.key);
+if(seg.key === e.key){ const s = document.createElement("span"); s.className = "zshown" + (mSheet ? " covered" : ""); s.textContent = b.answer; s.addEventListener("click", ()=>s.classList.toggle("covered")); z.appendChild(s); }
+else z.appendChild(document.createTextNode(b.answer));
+}
+}
+box.appendChild(z);
+const rb = document.createElement("button"); rb.textContent = "この文章で間違えた箇所を再挑戦"; rb.className = "m-cloze-retry";
+rb.addEventListener("click", ()=>{ clozeP = p; startClozeFromNotebook(e); });
+box.appendChild(rb);
+} else {
+const ans = document.createElement("div"); ans.style.marginTop = "6px";
+ans.innerHTML = "正解："; const s = document.createElement("span"); s.className = "zshown" + (mSheet ? " covered" : ""); s.textContent = e.answer;
+s.addEventListener("click", ()=>s.classList.toggle("covered")); ans.appendChild(s); box.appendChild(ans);
+const ex = document.createElement("div"); ex.style.fontSize = "13px"; ex.style.marginTop = "4px"; ex.textContent = e.explanation + (e.mnemonic ? `（覚え方：${e.mnemonic}）` : "");
+box.appendChild(ex);
+}
+list.appendChild(box);
+}
+}
+function startClozeFromNotebook(entry){
+const wrongKeys = QuizCore.mistakeNotebook(DATA.questions, PASSAGES.passages, state)
+  .filter(x=>x.kind === "cloze" && x.passageId === entry.passageId && !x.overcome).map(x=>x.key);
+clozeHidden = new Set(wrongKeys.length ? wrongKeys : [entry.key]);
+clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); clozeRetryPending = [];
+renderCloze(); show("cloze");
+}
+function startRetest(hide){
+const ids = mEntriesFiltered().filter(e=>e.kind === "question").map(e=>e.id);
+if(!ids.length){ alert("再テストできる問題がありません（穴埋めは各項目のボタンから）"); return; }
+session = QuizCore.buildRetrySession(DATA.questions, ids);
+idx = 0; correctCount = 0; sessionWrongIds = []; shownLessons = new Set(session.map(q=>q.id)); isRetrySession = false;
+sessionHide = hide; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++;
+show("quiz"); renderQ();
+}
+$("btn-mistakes").addEventListener("click", ()=>{
+$("sel-m-subject").innerHTML = '<option value="">（全部）</option>' + DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
+show("mistakes");
+});
+$("sel-m-subject").addEventListener("change", ()=>{
+const sid = $("sel-m-subject").value, subj = DATA.subjects.find(s=>s.id===sid);
+$("sel-m-unit").innerHTML = '<option value="">（全部）</option>' + (subj? subj.units.map(u=>`<option>${u.name}</option>`).join(""): "");
+renderMistakes();
+});
+$("sel-m-unit").addEventListener("change", renderMistakes);
+$("sel-m-mode").addEventListener("change", renderMistakes);
+$("m-tab-open").addEventListener("click", ()=>{ mTab = "open"; renderMistakes(); });
+$("m-tab-done").addEventListener("click", ()=>{ mTab = "done"; renderMistakes(); });
+$("m-sheet").addEventListener("click", ()=>{ mSheet = !mSheet; renderMistakes(); });
+$("m-retest").addEventListener("click", ()=>startRetest(false));
+$("m-retest-hide").addEventListener("click", ()=>startRetest(true));
+$("m-back").addEventListener("click", ()=>show("home"));
 $("r-home").addEventListener("click", ()=>show("home"));
 
 $("btn-cards").addEventListener("click", ()=>{

@@ -245,6 +245,39 @@
     return { passageTotal: out.reduce((a, r) => a + r.passages, 0), blanks, learned, mastered, rows: out };
   }
 
+  /* ===== まちがいノート（既存の学習記録から導出。二重管理しない） =====
+     登録は recordAnswer の誤答がそのまま効く（4択の誤答／一問一答の「もう一度」／穴埋めの「もう一度」）。
+     克服 = 誤答経験があり、その後2回連続正解。再度間違えると streak が 0 に戻り自動で未克服へ戻る。 */
+  function mistakeNotebook(questions, passages, state) {
+    const lastWrongAt = new Map(); const wrongModes = new Map();
+    for (const h of state.history) {
+      if (h.correct) continue;
+      lastWrongAt.set(h.id, h.at);
+      if (h.mode) { if (!wrongModes.has(h.id)) wrongModes.set(h.id, new Set()); wrongModes.get(h.id).add(h.mode); }
+    }
+    const entries = [];
+    const qById = new Map(questions.map((q) => [q.id, q]));
+    for (const [id, pq] of Object.entries(state.perQuestion)) {
+      if (!pq || !pq.wrong) continue;
+      const base = { wrong: pq.wrong, streak: pq.streak || 0, overcome: (pq.streak || 0) >= 2,
+        lastWrongAt: lastWrongAt.get(id) || pq.lastAnsweredAt || null, modes: [...(wrongModes.get(id) || [])] };
+      if (id.includes("#")) {
+        const [pid, key] = id.split("#");
+        const p = (passages || []).find((x) => x.id === pid);
+        const b = p && p.blanks.find((x) => x.key === key);
+        if (!p || !b) continue;
+        entries.push({ kind: "cloze", id, passageId: pid, key, subject: p.subject, unit: p.unit, title: p.title, answer: b.answer, ...base });
+      } else {
+        const q = qById.get(id);
+        if (!q) continue;
+        entries.push({ kind: "question", id, subject: q.subject, unit: q.unit, question: q.question,
+          answer: q.choices[q.answerIndex], explanation: q.explanation, mnemonic: q.mnemonic || "", ...base });
+      }
+    }
+    entries.sort((a, b) => String(b.lastWrongAt || "").localeCompare(String(a.lastWrongAt || "")));
+    return entries;
+  }
+
   function buildRetrySession(questions, ids, rng) {
     const set = new Set(ids);
     return shuffle(questions.filter((q) => set.has(q.id)), rng);
@@ -399,7 +432,7 @@
     emptyState, recordAnswer, buildSession, stats, exportBackup, importBackup, saveState, loadState,
     jstReviewDateISO, migrateState, normalizeSettings, setSettings,
     DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap, MODES,
-    parsePassageText, chooseClozeBlanks, clozeHint, clozeStats };
+    parsePassageText, chooseClozeBlanks, clozeHint, clozeStats, mistakeNotebook };
   if (typeof module !== "undefined" && module.exports) module.exports = QuizCore;
   global.QuizCore = QuizCore;
 })(typeof window !== "undefined" ? window : globalThis);

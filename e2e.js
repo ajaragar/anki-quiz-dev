@@ -161,15 +161,16 @@
       check("cloze-sheet-toggle", clozeSheet === true && document.querySelector(".zblank.sheet") !== null);
       document.getElementById("z-sheet").click();
       const histClozeBefore = state.history.filter(h => h.mode === "cloze").length;
+      let firstBlank = true;
       for (let guard = 0; guard < 40; guard++) {
         const blank = document.querySelector(".zblank");
         if (!blank) break;
         blank.click(); await sleep(30); // ヒント
-        const hintShown = blank.textContent.length > 0 && !blank.textContent.includes("＿") === false;
         blank.click(); await sleep(30); // 答え表示
         const judgeVisible = !document.getElementById("z-judge").classList.contains("hidden");
         if (!judgeVisible) break;
-        document.getElementById("z-known").click(); await sleep(30);
+        document.getElementById(firstBlank ? "z-again" : "z-known").click(); await sleep(30); // 1件だけ「もう一度」にしてノート登録を作る
+        firstBlank = false;
       }
       check("cloze-all-judged", !document.getElementById("z-finish").classList.contains("hidden"), document.getElementById("z-count").textContent);
       check("cloze-history-mode", state.history.filter(h => h.mode === "cloze").length > histClozeBefore);
@@ -179,6 +180,18 @@
       document.getElementById("r-home").click();
       await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
       check("cloze-map-reflected", document.getElementById("unitmap").textContent.includes("穴埋め: 文章"), "");
+
+      // --- まちがいノート ---
+      document.getElementById("btn-mistakes").click();
+      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
+      check("notebook-open-count", document.getElementById("m-counts").textContent.includes("未克服"), document.getElementById("m-counts").textContent);
+      check("notebook-has-entries", document.querySelectorAll("#m-list .explain").length >= 1, `n=${document.querySelectorAll("#m-list .explain").length}`);
+      const modeSel = document.getElementById("sel-m-mode"); modeSel.value = "cloze"; modeSel.dispatchEvent(new Event("change"));
+      check("notebook-filter-cloze", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes("穴埋め")), "");
+      check("notebook-answer-covered", document.querySelector("#m-list .zshown.covered") !== null || !mSheet, "");
+      document.querySelector("#m-list .zshown").click();
+      check("notebook-answer-reveal", document.querySelector("#m-list .zshown.covered") === null || document.querySelectorAll("#m-list .zshown:not(.covered)").length >= 1, "");
+      document.getElementById("m-back").click();
 
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
