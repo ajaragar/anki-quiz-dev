@@ -21,7 +21,8 @@
         {
           "name": "子ども",
           "subunits": [
-            "成長と遊び"
+            "成長と遊び",
+            "遊びと発達"
           ]
         },
         {
@@ -36,7 +37,8 @@
           "subunits": [
             "繊維",
             "布の構造",
-            "手入れ"
+            "手入れ",
+            "衣服の性能"
           ]
         },
         {
@@ -44,21 +46,24 @@
           "subunits": [
             "五大栄養素",
             "栄養素の働き",
-            "調理科学"
+            "調理科学",
+            "調理の変化"
           ]
         },
         {
           "name": "住生活",
           "subunits": [
             "住まいの計画",
-            "室内環境"
+            "室内環境",
+            "間取り図"
           ]
         },
         {
           "name": "家計と消費",
           "subunits": [
             "家計管理",
-            "持続可能性"
+            "持続可能性",
+            "支払い方法"
           ]
         }
       ]
@@ -76,7 +81,8 @@
             "思想",
             "国民国家",
             "アジア",
-            "開国"
+            "開国",
+            "フランス革命"
           ]
         },
         {
@@ -84,7 +90,8 @@
           "subunits": [
             "政府の改革",
             "近代社会",
-            "立憲政治"
+            "立憲政治",
+            "明治初期の政治"
           ]
         },
         {
@@ -101,13 +108,15 @@
             "第一次世界大戦",
             "ロシア革命",
             "戦後秩序",
-            "民族運動"
+            "民族運動",
+            "戦争と社会"
           ]
         },
         {
           "name": "大衆社会",
           "subunits": [
-            "大正デモクラシー"
+            "大正デモクラシー",
+            "大衆文化"
           ]
         },
         {
@@ -126,7 +135,8 @@
             "冷戦の形成",
             "東アジア",
             "脱植民地化",
-            "戦後日本"
+            "戦後日本",
+            "戦後日本の暮らし"
           ]
         },
         {
@@ -135,7 +145,8 @@
             "冷戦下の紛争",
             "冷戦終結",
             "国際経済",
-            "現代の課題"
+            "現代の課題",
+            "冷戦後のヨーロッパ"
           ]
         }
       ]
@@ -149,20 +160,23 @@
           "name": "運動",
           "subunits": [
             "運動の表し方",
-            "直線運動"
+            "直線運動",
+            "単位の読み方"
           ]
         },
         {
           "name": "力",
           "subunits": [
             "力の種類",
-            "運動の法則"
+            "運動の法則",
+            "力の図示"
           ]
         },
         {
           "name": "力学的エネルギー",
           "subunits": [
-            "仕事とエネルギー"
+            "仕事とエネルギー",
+            "位置エネルギーの記号"
           ]
         },
         {
@@ -185,7 +199,8 @@
           "subunits": [
             "電気回路",
             "電気と磁気",
-            "電磁波"
+            "電磁波",
+            "電気の単位"
           ]
         },
         {
@@ -14495,6 +14510,3306 @@
       "tags": [
         "計算",
         "calc-060"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-061",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1789年にパリ民衆が襲撃した牢獄",
+      "choices": [
+        "国民公会",
+        "バスティーユ牢獄",
+        "球戯場の誓い",
+        "国民議会"
+      ],
+      "answerIndex": 1,
+      "explanation": "バスティーユ牢獄 … 1789年にパリ民衆が襲撃した牢獄。革命の始まりを象徴。",
+      "mnemonic": "革命の始まりを象徴",
+      "tags": [
+        "pair-296",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-062",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 2,
+      "question": "「バスティーユ牢獄」の説明として正しいのはどれ？",
+      "choices": [
+        "1792年に王政廃止を決めたフランスの議会",
+        "憲法制定まで解散しないと議員らが約束した出来事",
+        "1789年に第三身分の代表を中心に結成された議会",
+        "1789年にパリ民衆が襲撃した牢獄"
+      ],
+      "answerIndex": 3,
+      "explanation": "バスティーユ牢獄 … 1789年にパリ民衆が襲撃した牢獄。革命の始まりを象徴。",
+      "mnemonic": "革命の始まりを象徴",
+      "tags": [
+        "pair-296",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-063",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n聖職者・貴族・第三身分の代表が集まる身分制議会",
+      "choices": [
+        "バスティーユ牢獄",
+        "国民議会",
+        "三部会",
+        "国民公会"
+      ],
+      "answerIndex": 2,
+      "explanation": "三部会 … 聖職者・貴族・第三身分の代表が集まる身分制議会。三つの身分が集まる。",
+      "mnemonic": "三つの身分が集まる",
+      "tags": [
+        "pair-297",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-064",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 2,
+      "question": "「三部会」の説明として正しいのはどれ？",
+      "choices": [
+        "1792年に王政廃止を決めたフランスの議会",
+        "聖職者・貴族・第三身分の代表が集まる身分制議会",
+        "憲法制定まで解散しないと議員らが約束した出来事",
+        "1789年に第三身分の代表を中心に結成された議会"
+      ],
+      "answerIndex": 1,
+      "explanation": "三部会 … 聖職者・貴族・第三身分の代表が集まる身分制議会。三つの身分が集まる。",
+      "mnemonic": "三つの身分が集まる",
+      "tags": [
+        "pair-297",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-065",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1789年に第三身分の代表を中心に結成された議会",
+      "choices": [
+        "国民公会",
+        "国民議会",
+        "球戯場の誓い",
+        "三部会"
+      ],
+      "answerIndex": 1,
+      "explanation": "国民議会 … 1789年に第三身分の代表を中心に結成された議会。身分を超えて国民を代表。",
+      "mnemonic": "身分を超えて国民を代表",
+      "tags": [
+        "pair-298",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-066",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 2,
+      "question": "「国民議会」の説明として正しいのはどれ？",
+      "choices": [
+        "1789年にパリ民衆が襲撃した牢獄",
+        "1789年に第三身分の代表を中心に結成された議会",
+        "聖職者・貴族・第三身分の代表が集まる身分制議会",
+        "憲法制定まで解散しないと議員らが約束した出来事"
+      ],
+      "answerIndex": 1,
+      "explanation": "国民議会 … 1789年に第三身分の代表を中心に結成された議会。身分を超えて国民を代表。",
+      "mnemonic": "身分を超えて国民を代表",
+      "tags": [
+        "pair-298",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-067",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n憲法制定まで解散しないと議員らが約束した出来事",
+      "choices": [
+        "国民公会",
+        "国民議会",
+        "球戯場の誓い",
+        "三部会"
+      ],
+      "answerIndex": 2,
+      "explanation": "球戯場の誓い … 憲法制定まで解散しないと議員らが約束した出来事。場所は屋内の球戯場。",
+      "mnemonic": "場所は屋内の球戯場",
+      "tags": [
+        "pair-299",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-068",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 2,
+      "question": "「球戯場の誓い」の説明として正しいのはどれ？",
+      "choices": [
+        "憲法制定まで解散しないと議員らが約束した出来事",
+        "1792年に王政廃止を決めたフランスの議会",
+        "1789年にパリ民衆が襲撃した牢獄",
+        "1789年に第三身分の代表を中心に結成された議会"
+      ],
+      "answerIndex": 0,
+      "explanation": "球戯場の誓い … 憲法制定まで解散しないと議員らが約束した出来事。場所は屋内の球戯場。",
+      "mnemonic": "場所は屋内の球戯場",
+      "tags": [
+        "pair-299",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-069",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1792年に王政廃止を決めたフランスの議会",
+      "choices": [
+        "国民公会",
+        "三部会",
+        "球戯場の誓い",
+        "バスティーユ牢獄"
+      ],
+      "answerIndex": 0,
+      "explanation": "国民公会 … 1792年に王政廃止を決めたフランスの議会。王政から共和政へ。",
+      "mnemonic": "王政から共和政へ",
+      "tags": [
+        "pair-300",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-modern-070",
+      "subject": "rekishi",
+      "unit": "近代化",
+      "subunit": "フランス革命",
+      "difficulty": 2,
+      "question": "「国民公会」の説明として正しいのはどれ？",
+      "choices": [
+        "憲法制定まで解散しないと議員らが約束した出来事",
+        "1789年に第三身分の代表を中心に結成された議会",
+        "1792年に王政廃止を決めたフランスの議会",
+        "1789年にパリ民衆が襲撃した牢獄"
+      ],
+      "answerIndex": 2,
+      "explanation": "国民公会 … 1792年に王政廃止を決めたフランスの議会。王政から共和政へ。",
+      "mnemonic": "王政から共和政へ",
+      "tags": [
+        "pair-300",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-031",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1877年に西郷隆盛を中心に起きた士族の反乱",
+      "choices": [
+        "国会開設の勅諭",
+        "内閣制度",
+        "民撰議院設立建白書",
+        "西南戦争"
+      ],
+      "answerIndex": 3,
+      "explanation": "西南戦争 … 1877年に西郷隆盛を中心に起きた士族の反乱。最後の大規模な士族反乱。",
+      "mnemonic": "最後の大規模な士族反乱",
+      "tags": [
+        "pair-301",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-032",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 2,
+      "question": "「西南戦争」の説明として正しいのはどれ？",
+      "choices": [
+        "1874年に板垣退助らが提出した議会開設を求める文書",
+        "1885年に太政官制に代わり首相と各大臣を置いた仕組み",
+        "国会開設や国民の政治参加を求めた運動",
+        "1877年に西郷隆盛を中心に起きた士族の反乱"
+      ],
+      "answerIndex": 3,
+      "explanation": "西南戦争 … 1877年に西郷隆盛を中心に起きた士族の反乱。最後の大規模な士族反乱。",
+      "mnemonic": "最後の大規模な士族反乱",
+      "tags": [
+        "pair-301",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-033",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n国会開設や国民の政治参加を求めた運動",
+      "choices": [
+        "自由民権運動",
+        "民撰議院設立建白書",
+        "西南戦争",
+        "国会開設の勅諭"
+      ],
+      "answerIndex": 0,
+      "explanation": "自由民権運動 … 国会開設や国民の政治参加を求めた運動。自由と政治参加。",
+      "mnemonic": "自由と政治参加",
+      "tags": [
+        "pair-302",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-034",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 2,
+      "question": "「自由民権運動」の説明として正しいのはどれ？",
+      "choices": [
+        "国会開設や国民の政治参加を求めた運動",
+        "1877年に西郷隆盛を中心に起きた士族の反乱",
+        "1881年に政府が1890年の国会開設を約束した天皇の言葉",
+        "1874年に板垣退助らが提出した議会開設を求める文書"
+      ],
+      "answerIndex": 0,
+      "explanation": "自由民権運動 … 国会開設や国民の政治参加を求めた運動。自由と政治参加。",
+      "mnemonic": "自由と政治参加",
+      "tags": [
+        "pair-302",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-035",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1874年に板垣退助らが提出した議会開設を求める文書",
+      "choices": [
+        "内閣制度",
+        "西南戦争",
+        "民撰議院設立建白書",
+        "自由民権運動"
+      ],
+      "answerIndex": 2,
+      "explanation": "民撰議院設立建白書 … 1874年に板垣退助らが提出した議会開設を求める文書。民が選ぶ議院を提案。",
+      "mnemonic": "民が選ぶ議院を提案",
+      "tags": [
+        "pair-303",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-036",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 2,
+      "question": "「民撰議院設立建白書」の説明として正しいのはどれ？",
+      "choices": [
+        "1881年に政府が1890年の国会開設を約束した天皇の言葉",
+        "1885年に太政官制に代わり首相と各大臣を置いた仕組み",
+        "1874年に板垣退助らが提出した議会開設を求める文書",
+        "国会開設や国民の政治参加を求めた運動"
+      ],
+      "answerIndex": 2,
+      "explanation": "民撰議院設立建白書 … 1874年に板垣退助らが提出した議会開設を求める文書。民が選ぶ議院を提案。",
+      "mnemonic": "民が選ぶ議院を提案",
+      "tags": [
+        "pair-303",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-037",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1881年に政府が1890年の国会開設を約束した天皇の言葉",
+      "choices": [
+        "国会開設の勅諭",
+        "内閣制度",
+        "自由民権運動",
+        "西南戦争"
+      ],
+      "answerIndex": 0,
+      "explanation": "国会開設の勅諭 … 1881年に政府が1890年の国会開設を約束した天皇の言葉。約束は1881年、開設は1890年。",
+      "mnemonic": "約束は1881年、開設は1890年",
+      "tags": [
+        "pair-304",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-038",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 2,
+      "question": "「国会開設の勅諭」の説明として正しいのはどれ？",
+      "choices": [
+        "国会開設や国民の政治参加を求めた運動",
+        "1885年に太政官制に代わり首相と各大臣を置いた仕組み",
+        "1881年に政府が1890年の国会開設を約束した天皇の言葉",
+        "1877年に西郷隆盛を中心に起きた士族の反乱"
+      ],
+      "answerIndex": 2,
+      "explanation": "国会開設の勅諭 … 1881年に政府が1890年の国会開設を約束した天皇の言葉。約束は1881年、開設は1890年。",
+      "mnemonic": "約束は1881年、開設は1890年",
+      "tags": [
+        "pair-304",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-039",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1885年に太政官制に代わり首相と各大臣を置いた仕組み",
+      "choices": [
+        "西南戦争",
+        "内閣制度",
+        "国会開設の勅諭",
+        "自由民権運動"
+      ],
+      "answerIndex": 1,
+      "explanation": "内閣制度 … 1885年に太政官制に代わり首相と各大臣を置いた仕組み。初代首相は伊藤博文。",
+      "mnemonic": "初代首相は伊藤博文",
+      "tags": [
+        "pair-305",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-meiji-040",
+      "subject": "rekishi",
+      "unit": "明治日本",
+      "subunit": "明治初期の政治",
+      "difficulty": 2,
+      "question": "「内閣制度」の説明として正しいのはどれ？",
+      "choices": [
+        "1885年に太政官制に代わり首相と各大臣を置いた仕組み",
+        "1877年に西郷隆盛を中心に起きた士族の反乱",
+        "1881年に政府が1890年の国会開設を約束した天皇の言葉",
+        "国会開設や国民の政治参加を求めた運動"
+      ],
+      "answerIndex": 0,
+      "explanation": "内閣制度 … 1885年に太政官制に代わり首相と各大臣を置いた仕組み。初代首相は伊藤博文。",
+      "mnemonic": "初代首相は伊藤博文",
+      "tags": [
+        "pair-305",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-011",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1925年に日本で始まった音声による無線放送",
+      "choices": [
+        "ラジオ放送",
+        "職業婦人",
+        "モダンガール",
+        "トーキー"
+      ],
+      "answerIndex": 0,
+      "explanation": "ラジオ放送 … 1925年に日本で始まった音声による無線放送。耳から届く情報。",
+      "mnemonic": "耳から届く情報",
+      "tags": [
+        "pair-306",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-012",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 2,
+      "question": "「ラジオ放送」の説明として正しいのはどれ？",
+      "choices": [
+        "洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名",
+        "1925年に日本で始まった音声による無線放送",
+        "映像に合わせてせりふや音が流れる映画",
+        "昭和初期に流行した1冊1円の全集本"
+      ],
+      "answerIndex": 1,
+      "explanation": "ラジオ放送 … 1925年に日本で始まった音声による無線放送。耳から届く情報。",
+      "mnemonic": "耳から届く情報",
+      "tags": [
+        "pair-306",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-013",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n映像に合わせてせりふや音が流れる映画",
+      "choices": [
+        "ラジオ放送",
+        "職業婦人",
+        "トーキー",
+        "モダンガール"
+      ],
+      "answerIndex": 2,
+      "explanation": "トーキー … 映像に合わせてせりふや音が流れる映画。talkは話すこと。",
+      "mnemonic": "talkは話すこと",
+      "tags": [
+        "pair-307",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-014",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 2,
+      "question": "「トーキー」の説明として正しいのはどれ？",
+      "choices": [
+        "1925年に日本で始まった音声による無線放送",
+        "洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名",
+        "映像に合わせてせりふや音が流れる映画",
+        "事務員や電話交換手などとして働く女性を指した当時の呼び名"
+      ],
+      "answerIndex": 2,
+      "explanation": "トーキー … 映像に合わせてせりふや音が流れる映画。talkは話すこと。",
+      "mnemonic": "talkは話すこと",
+      "tags": [
+        "pair-307",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-015",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n昭和初期に流行した1冊1円の全集本",
+      "choices": [
+        "ラジオ放送",
+        "円本",
+        "トーキー",
+        "モダンガール"
+      ],
+      "answerIndex": 1,
+      "explanation": "円本 … 昭和初期に流行した1冊1円の全集本。値段が名前の由来。",
+      "mnemonic": "値段が名前の由来",
+      "tags": [
+        "pair-308",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-016",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 2,
+      "question": "「円本」の説明として正しいのはどれ？",
+      "choices": [
+        "洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名",
+        "昭和初期に流行した1冊1円の全集本",
+        "事務員や電話交換手などとして働く女性を指した当時の呼び名",
+        "1925年に日本で始まった音声による無線放送"
+      ],
+      "answerIndex": 1,
+      "explanation": "円本 … 昭和初期に流行した1冊1円の全集本。値段が名前の由来。",
+      "mnemonic": "値段が名前の由来",
+      "tags": [
+        "pair-308",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-017",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n事務員や電話交換手などとして働く女性を指した当時の呼び名",
+      "choices": [
+        "職業婦人",
+        "トーキー",
+        "ラジオ放送",
+        "円本"
+      ],
+      "answerIndex": 0,
+      "explanation": "職業婦人 … 事務員や電話交換手などとして働く女性を指した当時の呼び名。当時の社会で使われた表現。",
+      "mnemonic": "当時の社会で使われた表現",
+      "tags": [
+        "pair-309",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-018",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 2,
+      "question": "「職業婦人」の説明として正しいのはどれ？",
+      "choices": [
+        "映像に合わせてせりふや音が流れる映画",
+        "洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名",
+        "1925年に日本で始まった音声による無線放送",
+        "事務員や電話交換手などとして働く女性を指した当時の呼び名"
+      ],
+      "answerIndex": 3,
+      "explanation": "職業婦人 … 事務員や電話交換手などとして働く女性を指した当時の呼び名。当時の社会で使われた表現。",
+      "mnemonic": "当時の社会で使われた表現",
+      "tags": [
+        "pair-309",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-019",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名",
+      "choices": [
+        "職業婦人",
+        "モダンガール",
+        "ラジオ放送",
+        "トーキー"
+      ],
+      "answerIndex": 1,
+      "explanation": "モダンガール … 洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名。略してモガ。",
+      "mnemonic": "略してモガ",
+      "tags": [
+        "pair-310",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-mass-020",
+      "subject": "rekishi",
+      "unit": "大衆社会",
+      "subunit": "大衆文化",
+      "difficulty": 2,
+      "question": "「モダンガール」の説明として正しいのはどれ？",
+      "choices": [
+        "事務員や電話交換手などとして働く女性を指した当時の呼び名",
+        "昭和初期に流行した1冊1円の全集本",
+        "映像に合わせてせりふや音が流れる映画",
+        "洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名"
+      ],
+      "answerIndex": 3,
+      "explanation": "モダンガール … 洋装や短髪など新しい流行を取り入れた都市の女性を指した呼び名。略してモガ。",
+      "mnemonic": "略してモガ",
+      "tags": [
+        "pair-310",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-041",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n兵士が身を守るため地面に掘った長い溝",
+      "choices": [
+        "配給制",
+        "戦時公債",
+        "戦車",
+        "塹壕"
+      ],
+      "answerIndex": 3,
+      "explanation": "塹壕 … 兵士が身を守るため地面に掘った長い溝。地面を掘って身を隠す。",
+      "mnemonic": "地面を掘って身を隠す",
+      "tags": [
+        "pair-311",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-042",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 2,
+      "question": "「塹壕」の説明として正しいのはどれ？",
+      "choices": [
+        "装甲を備え履帯で地上を進む戦闘車両",
+        "水中に潜って航行する軍艦",
+        "兵士が身を守るため地面に掘った長い溝",
+        "決められた量の生活物資を人々に割り当てる仕組み"
+      ],
+      "answerIndex": 2,
+      "explanation": "塹壕 … 兵士が身を守るため地面に掘った長い溝。地面を掘って身を隠す。",
+      "mnemonic": "地面を掘って身を隠す",
+      "tags": [
+        "pair-311",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-043",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n装甲を備え履帯で地上を進む戦闘車両",
+      "choices": [
+        "戦車",
+        "配給制",
+        "潜水艦",
+        "戦時公債"
+      ],
+      "answerIndex": 0,
+      "explanation": "戦車 … 装甲を備え履帯で地上を進む戦闘車両。履帯はキャタピラ。",
+      "mnemonic": "履帯はキャタピラ",
+      "tags": [
+        "pair-312",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-044",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 2,
+      "question": "「戦車」の説明として正しいのはどれ？",
+      "choices": [
+        "戦費を集めるために国が発行する債券",
+        "装甲を備え履帯で地上を進む戦闘車両",
+        "兵士が身を守るため地面に掘った長い溝",
+        "決められた量の生活物資を人々に割り当てる仕組み"
+      ],
+      "answerIndex": 1,
+      "explanation": "戦車 … 装甲を備え履帯で地上を進む戦闘車両。履帯はキャタピラ。",
+      "mnemonic": "履帯はキャタピラ",
+      "tags": [
+        "pair-312",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-045",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n水中に潜って航行する軍艦",
+      "choices": [
+        "潜水艦",
+        "配給制",
+        "戦時公債",
+        "塹壕"
+      ],
+      "answerIndex": 0,
+      "explanation": "潜水艦 … 水中に潜って航行する軍艦。海面の下を進む。",
+      "mnemonic": "海面の下を進む",
+      "tags": [
+        "pair-313",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-046",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 2,
+      "question": "「潜水艦」の説明として正しいのはどれ？",
+      "choices": [
+        "兵士が身を守るため地面に掘った長い溝",
+        "決められた量の生活物資を人々に割り当てる仕組み",
+        "水中に潜って航行する軍艦",
+        "戦費を集めるために国が発行する債券"
+      ],
+      "answerIndex": 2,
+      "explanation": "潜水艦 … 水中に潜って航行する軍艦。海面の下を進む。",
+      "mnemonic": "海面の下を進む",
+      "tags": [
+        "pair-313",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-047",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n決められた量の生活物資を人々に割り当てる仕組み",
+      "choices": [
+        "戦時公債",
+        "配給制",
+        "潜水艦",
+        "塹壕"
+      ],
+      "answerIndex": 1,
+      "explanation": "配給制 … 決められた量の生活物資を人々に割り当てる仕組み。量を決めて配る。",
+      "mnemonic": "量を決めて配る",
+      "tags": [
+        "pair-314",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-048",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 2,
+      "question": "「配給制」の説明として正しいのはどれ？",
+      "choices": [
+        "装甲を備え履帯で地上を進む戦闘車両",
+        "水中に潜って航行する軍艦",
+        "兵士が身を守るため地面に掘った長い溝",
+        "決められた量の生活物資を人々に割り当てる仕組み"
+      ],
+      "answerIndex": 3,
+      "explanation": "配給制 … 決められた量の生活物資を人々に割り当てる仕組み。量を決めて配る。",
+      "mnemonic": "量を決めて配る",
+      "tags": [
+        "pair-314",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-049",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n戦費を集めるために国が発行する債券",
+      "choices": [
+        "戦時公債",
+        "潜水艦",
+        "戦車",
+        "配給制"
+      ],
+      "answerIndex": 0,
+      "explanation": "戦時公債 … 戦費を集めるために国が発行する債券。国がお金を借りる。",
+      "mnemonic": "国がお金を借りる",
+      "tags": [
+        "pair-315",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-wars-050",
+      "subject": "rekishi",
+      "unit": "世界大戦",
+      "subunit": "戦争と社会",
+      "difficulty": 2,
+      "question": "「戦時公債」の説明として正しいのはどれ？",
+      "choices": [
+        "装甲を備え履帯で地上を進む戦闘車両",
+        "兵士が身を守るため地面に掘った長い溝",
+        "決められた量の生活物資を人々に割り当てる仕組み",
+        "戦費を集めるために国が発行する債券"
+      ],
+      "answerIndex": 3,
+      "explanation": "戦時公債 … 戦費を集めるために国が発行する債券。国がお金を借りる。",
+      "mnemonic": "国がお金を借りる",
+      "tags": [
+        "pair-315",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-051",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n白黒テレビ・電気洗濯機・電気冷蔵庫の総称",
+      "choices": [
+        "3C",
+        "集団就職",
+        "団地",
+        "三種の神器"
+      ],
+      "answerIndex": 3,
+      "explanation": "三種の神器 … 白黒テレビ・電気洗濯機・電気冷蔵庫の総称。初期の家庭電化。",
+      "mnemonic": "初期の家庭電化",
+      "tags": [
+        "pair-316",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-052",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 2,
+      "question": "「三種の神器」の説明として正しいのはどれ？",
+      "choices": [
+        "カラーテレビ・クーラー・自家用車の総称",
+        "計画的にまとめて建設された集合住宅群を指す言葉",
+        "白黒テレビ・電気洗濯機・電気冷蔵庫の総称",
+        "地方の新卒者がまとまって都市部などに就職した現象"
+      ],
+      "answerIndex": 2,
+      "explanation": "三種の神器 … 白黒テレビ・電気洗濯機・電気冷蔵庫の総称。初期の家庭電化。",
+      "mnemonic": "初期の家庭電化",
+      "tags": [
+        "pair-316",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-053",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\nカラーテレビ・クーラー・自家用車の総称",
+      "choices": [
+        "3C",
+        "三種の神器",
+        "集団就職",
+        "東海道新幹線"
+      ],
+      "answerIndex": 0,
+      "explanation": "3C … カラーテレビ・クーラー・自家用車の総称。英語の頭文字がC。",
+      "mnemonic": "英語の頭文字がC",
+      "tags": [
+        "pair-317",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-054",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 2,
+      "question": "「3C」の説明として正しいのはどれ？",
+      "choices": [
+        "白黒テレビ・電気洗濯機・電気冷蔵庫の総称",
+        "カラーテレビ・クーラー・自家用車の総称",
+        "計画的にまとめて建設された集合住宅群を指す言葉",
+        "1964年に東京と新大阪を結んで開業した高速鉄道"
+      ],
+      "answerIndex": 1,
+      "explanation": "3C … カラーテレビ・クーラー・自家用車の総称。英語の頭文字がC。",
+      "mnemonic": "英語の頭文字がC",
+      "tags": [
+        "pair-317",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-055",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1964年に東京と新大阪を結んで開業した高速鉄道",
+      "choices": [
+        "3C",
+        "東海道新幹線",
+        "集団就職",
+        "団地"
+      ],
+      "answerIndex": 1,
+      "explanation": "東海道新幹線 … 1964年に東京と新大阪を結んで開業した高速鉄道。東京大会と同じ年。",
+      "mnemonic": "東京大会と同じ年",
+      "tags": [
+        "pair-318",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-056",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 2,
+      "question": "「東海道新幹線」の説明として正しいのはどれ？",
+      "choices": [
+        "白黒テレビ・電気洗濯機・電気冷蔵庫の総称",
+        "地方の新卒者がまとまって都市部などに就職した現象",
+        "カラーテレビ・クーラー・自家用車の総称",
+        "1964年に東京と新大阪を結んで開業した高速鉄道"
+      ],
+      "answerIndex": 3,
+      "explanation": "東海道新幹線 … 1964年に東京と新大阪を結んで開業した高速鉄道。東京大会と同じ年。",
+      "mnemonic": "東京大会と同じ年",
+      "tags": [
+        "pair-318",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-057",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n地方の新卒者がまとまって都市部などに就職した現象",
+      "choices": [
+        "東海道新幹線",
+        "集団就職",
+        "3C",
+        "三種の神器"
+      ],
+      "answerIndex": 1,
+      "explanation": "集団就職 … 地方の新卒者がまとまって都市部などに就職した現象。集団で働く場所へ移動。",
+      "mnemonic": "集団で働く場所へ移動",
+      "tags": [
+        "pair-319",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-058",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 2,
+      "question": "「集団就職」の説明として正しいのはどれ？",
+      "choices": [
+        "1964年に東京と新大阪を結んで開業した高速鉄道",
+        "地方の新卒者がまとまって都市部などに就職した現象",
+        "計画的にまとめて建設された集合住宅群を指す言葉",
+        "白黒テレビ・電気洗濯機・電気冷蔵庫の総称"
+      ],
+      "answerIndex": 1,
+      "explanation": "集団就職 … 地方の新卒者がまとまって都市部などに就職した現象。集団で働く場所へ移動。",
+      "mnemonic": "集団で働く場所へ移動",
+      "tags": [
+        "pair-319",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-059",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n計画的にまとめて建設された集合住宅群を指す言葉",
+      "choices": [
+        "集団就職",
+        "東海道新幹線",
+        "団地",
+        "三種の神器"
+      ],
+      "answerIndex": 2,
+      "explanation": "団地 … 計画的にまとめて建設された集合住宅群を指す言葉。まとまった住まい。",
+      "mnemonic": "まとまった住まい",
+      "tags": [
+        "pair-320",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-postwar-060",
+      "subject": "rekishi",
+      "unit": "戦後世界",
+      "subunit": "戦後日本の暮らし",
+      "difficulty": 2,
+      "question": "「団地」の説明として正しいのはどれ？",
+      "choices": [
+        "白黒テレビ・電気洗濯機・電気冷蔵庫の総称",
+        "1964年に東京と新大阪を結んで開業した高速鉄道",
+        "計画的にまとめて建設された集合住宅群を指す言葉",
+        "地方の新卒者がまとまって都市部などに就職した現象"
+      ],
+      "answerIndex": 2,
+      "explanation": "団地 … 計画的にまとめて建設された集合住宅群を指す言葉。まとまった住まい。",
+      "mnemonic": "まとまった住まい",
+      "tags": [
+        "pair-320",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-041",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\nベルリンの壁開放の翌年に東西ドイツが一つになった出来事",
+      "choices": [
+        "ブレグジット",
+        "東西ドイツ統一",
+        "マーストリヒト条約",
+        "ユーロ"
+      ],
+      "answerIndex": 1,
+      "explanation": "東西ドイツ統一 … ベルリンの壁開放の翌年に東西ドイツが一つになった出来事。壁の開放は1989年。",
+      "mnemonic": "壁の開放は1989年",
+      "tags": [
+        "pair-321",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-042",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 2,
+      "question": "「東西ドイツ統一」の説明として正しいのはどれ？",
+      "choices": [
+        "1993年の欧州連合発足の根拠となった条約",
+        "イギリスが欧州連合から離脱した出来事",
+        "欧州の多くの国で導入された共通通貨",
+        "ベルリンの壁開放の翌年に東西ドイツが一つになった出来事"
+      ],
+      "answerIndex": 3,
+      "explanation": "東西ドイツ統一 … ベルリンの壁開放の翌年に東西ドイツが一つになった出来事。壁の開放は1989年。",
+      "mnemonic": "壁の開放は1989年",
+      "tags": [
+        "pair-321",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-043",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n欧州の多くの国で導入された共通通貨",
+      "choices": [
+        "東西ドイツ統一",
+        "シェンゲン協定",
+        "マーストリヒト条約",
+        "ユーロ"
+      ],
+      "answerIndex": 3,
+      "explanation": "ユーロ … 欧州の多くの国で導入された共通通貨。お金の名前。",
+      "mnemonic": "お金の名前",
+      "tags": [
+        "pair-322",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-044",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 2,
+      "question": "「ユーロ」の説明として正しいのはどれ？",
+      "choices": [
+        "1993年の欧州連合発足の根拠となった条約",
+        "欧州の多くの国で導入された共通通貨",
+        "参加国間で国境の通行検査を原則なくすための協定",
+        "イギリスが欧州連合から離脱した出来事"
+      ],
+      "answerIndex": 1,
+      "explanation": "ユーロ … 欧州の多くの国で導入された共通通貨。お金の名前。",
+      "mnemonic": "お金の名前",
+      "tags": [
+        "pair-322",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-045",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n1993年の欧州連合発足の根拠となった条約",
+      "choices": [
+        "ブレグジット",
+        "シェンゲン協定",
+        "マーストリヒト条約",
+        "ユーロ"
+      ],
+      "answerIndex": 2,
+      "explanation": "マーストリヒト条約 … 1993年の欧州連合発足の根拠となった条約。EU誕生の土台。",
+      "mnemonic": "EU誕生の土台",
+      "tags": [
+        "pair-323",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-046",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 2,
+      "question": "「マーストリヒト条約」の説明として正しいのはどれ？",
+      "choices": [
+        "1993年の欧州連合発足の根拠となった条約",
+        "欧州の多くの国で導入された共通通貨",
+        "イギリスが欧州連合から離脱した出来事",
+        "ベルリンの壁開放の翌年に東西ドイツが一つになった出来事"
+      ],
+      "answerIndex": 0,
+      "explanation": "マーストリヒト条約 … 1993年の欧州連合発足の根拠となった条約。EU誕生の土台。",
+      "mnemonic": "EU誕生の土台",
+      "tags": [
+        "pair-323",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-047",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n参加国間で国境の通行検査を原則なくすための協定",
+      "choices": [
+        "ブレグジット",
+        "ユーロ",
+        "シェンゲン協定",
+        "東西ドイツ統一"
+      ],
+      "answerIndex": 2,
+      "explanation": "シェンゲン協定 … 参加国間で国境の通行検査を原則なくすための協定。国境を越える人の移動。",
+      "mnemonic": "国境を越える人の移動",
+      "tags": [
+        "pair-324",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-048",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 2,
+      "question": "「シェンゲン協定」の説明として正しいのはどれ？",
+      "choices": [
+        "イギリスが欧州連合から離脱した出来事",
+        "参加国間で国境の通行検査を原則なくすための協定",
+        "1993年の欧州連合発足の根拠となった条約",
+        "欧州の多くの国で導入された共通通貨"
+      ],
+      "answerIndex": 1,
+      "explanation": "シェンゲン協定 … 参加国間で国境の通行検査を原則なくすための協定。国境を越える人の移動。",
+      "mnemonic": "国境を越える人の移動",
+      "tags": [
+        "pair-324",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-049",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\nイギリスが欧州連合から離脱した出来事",
+      "choices": [
+        "マーストリヒト条約",
+        "ユーロ",
+        "ブレグジット",
+        "東西ドイツ統一"
+      ],
+      "answerIndex": 2,
+      "explanation": "ブレグジット … イギリスが欧州連合から離脱した出来事。Britainとexit。",
+      "mnemonic": "Britainとexit",
+      "tags": [
+        "pair-325",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "rekishi-global-050",
+      "subject": "rekishi",
+      "unit": "多極化と現代",
+      "subunit": "冷戦後のヨーロッパ",
+      "difficulty": 2,
+      "question": "「ブレグジット」の説明として正しいのはどれ？",
+      "choices": [
+        "イギリスが欧州連合から離脱した出来事",
+        "欧州の多くの国で導入された共通通貨",
+        "ベルリンの壁開放の翌年に東西ドイツが一つになった出来事",
+        "1993年の欧州連合発足の根拠となった条約"
+      ],
+      "answerIndex": 0,
+      "explanation": "ブレグジット … イギリスが欧州連合から離脱した出来事。Britainとexit。",
+      "mnemonic": "Britainとexit",
+      "tags": [
+        "pair-325",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-031",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n乾いた米を水に浸すと米粒に水が入る現象",
+      "choices": [
+        "カラメル化",
+        "蒸発",
+        "メイラード反応",
+        "吸水"
+      ],
+      "answerIndex": 3,
+      "explanation": "吸水 … 乾いた米を水に浸すと米粒に水が入る現象。水を吸う。",
+      "mnemonic": "水を吸う",
+      "tags": [
+        "pair-326",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-032",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 2,
+      "question": "「吸水」の説明として正しいのはどれ？",
+      "choices": [
+        "切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化",
+        "還元糖とアミノ酸などが反応して褐色や香りを生む変化",
+        "砂糖だけを加熱して褐色で香ばしくする反応",
+        "乾いた米を水に浸すと米粒に水が入る現象"
+      ],
+      "answerIndex": 3,
+      "explanation": "吸水 … 乾いた米を水に浸すと米粒に水が入る現象。水を吸う。",
+      "mnemonic": "水を吸う",
+      "tags": [
+        "pair-326",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-033",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n鍋の水が表面から水蒸気になって出ていく変化",
+      "choices": [
+        "カラメル化",
+        "蒸発",
+        "メイラード反応",
+        "吸水"
+      ],
+      "answerIndex": 1,
+      "explanation": "蒸発 … 鍋の水が表面から水蒸気になって出ていく変化。液体から気体へ。",
+      "mnemonic": "液体から気体へ",
+      "tags": [
+        "pair-327",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-034",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 2,
+      "question": "「蒸発」の説明として正しいのはどれ？",
+      "choices": [
+        "鍋の水が表面から水蒸気になって出ていく変化",
+        "還元糖とアミノ酸などが反応して褐色や香りを生む変化",
+        "砂糖だけを加熱して褐色で香ばしくする反応",
+        "乾いた米を水に浸すと米粒に水が入る現象"
+      ],
+      "answerIndex": 0,
+      "explanation": "蒸発 … 鍋の水が表面から水蒸気になって出ていく変化。液体から気体へ。",
+      "mnemonic": "液体から気体へ",
+      "tags": [
+        "pair-327",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-035",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n砂糖だけを加熱して褐色で香ばしくする反応",
+      "choices": [
+        "吸水",
+        "メイラード反応",
+        "カラメル化",
+        "蒸発"
+      ],
+      "answerIndex": 2,
+      "explanation": "カラメル化 … 砂糖だけを加熱して褐色で香ばしくする反応。プリンのソース。",
+      "mnemonic": "プリンのソース",
+      "tags": [
+        "pair-328",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-036",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 2,
+      "question": "「カラメル化」の説明として正しいのはどれ？",
+      "choices": [
+        "切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化",
+        "乾いた米を水に浸すと米粒に水が入る現象",
+        "還元糖とアミノ酸などが反応して褐色や香りを生む変化",
+        "砂糖だけを加熱して褐色で香ばしくする反応"
+      ],
+      "answerIndex": 3,
+      "explanation": "カラメル化 … 砂糖だけを加熱して褐色で香ばしくする反応。プリンのソース。",
+      "mnemonic": "プリンのソース",
+      "tags": [
+        "pair-328",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-037",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n還元糖とアミノ酸などが反応して褐色や香りを生む変化",
+      "choices": [
+        "酵素的褐変",
+        "メイラード反応",
+        "吸水",
+        "蒸発"
+      ],
+      "answerIndex": 1,
+      "explanation": "メイラード反応 … 還元糖とアミノ酸などが反応して褐色や香りを生む変化。糖とアミノ酸の組み合わせ。",
+      "mnemonic": "糖とアミノ酸の組み合わせ",
+      "tags": [
+        "pair-329",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-038",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 2,
+      "question": "「メイラード反応」の説明として正しいのはどれ？",
+      "choices": [
+        "切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化",
+        "鍋の水が表面から水蒸気になって出ていく変化",
+        "還元糖とアミノ酸などが反応して褐色や香りを生む変化",
+        "砂糖だけを加熱して褐色で香ばしくする反応"
+      ],
+      "answerIndex": 2,
+      "explanation": "メイラード反応 … 還元糖とアミノ酸などが反応して褐色や香りを生む変化。糖とアミノ酸の組み合わせ。",
+      "mnemonic": "糖とアミノ酸の組み合わせ",
+      "tags": [
+        "pair-329",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-039",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化",
+      "choices": [
+        "酵素的褐変",
+        "吸水",
+        "蒸発",
+        "メイラード反応"
+      ],
+      "answerIndex": 0,
+      "explanation": "酵素的褐変 … 切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化。加熱しなくても色が変わる。",
+      "mnemonic": "加熱しなくても色が変わる",
+      "tags": [
+        "pair-330",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-food-040",
+      "subject": "katei",
+      "unit": "食生活",
+      "subunit": "調理の変化",
+      "difficulty": 2,
+      "question": "「酵素的褐変」の説明として正しいのはどれ？",
+      "choices": [
+        "切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化",
+        "砂糖だけを加熱して褐色で香ばしくする反応",
+        "乾いた米を水に浸すと米粒に水が入る現象",
+        "鍋の水が表面から水蒸気になって出ていく変化"
+      ],
+      "answerIndex": 0,
+      "explanation": "酵素的褐変 … 切ったリンゴが酸素に触れ酵素の働きで茶色くなる変化。加熱しなくても色が変わる。",
+      "mnemonic": "加熱しなくても色が変わる",
+      "tags": [
+        "pair-330",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-031",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n空気中の水蒸気を繊維が取り込む性質",
+      "choices": [
+        "吸湿性",
+        "透湿性",
+        "防しわ性",
+        "通気性"
+      ],
+      "answerIndex": 0,
+      "explanation": "吸湿性 … 空気中の水蒸気を繊維が取り込む性質。湿気は水蒸気。",
+      "mnemonic": "湿気は水蒸気",
+      "tags": [
+        "pair-331",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-032",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 2,
+      "question": "「吸湿性」の説明として正しいのはどれ？",
+      "choices": [
+        "折り曲げても折りじわが残りにくい性質",
+        "液体の汗や水滴を吸い取る性質",
+        "衣服の内側から外側へ水蒸気を通す性質",
+        "空気中の水蒸気を繊維が取り込む性質"
+      ],
+      "answerIndex": 3,
+      "explanation": "吸湿性 … 空気中の水蒸気を繊維が取り込む性質。湿気は水蒸気。",
+      "mnemonic": "湿気は水蒸気",
+      "tags": [
+        "pair-331",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-033",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n液体の汗や水滴を吸い取る性質",
+      "choices": [
+        "通気性",
+        "吸湿性",
+        "透湿性",
+        "吸水性"
+      ],
+      "answerIndex": 3,
+      "explanation": "吸水性 … 液体の汗や水滴を吸い取る性質。水滴は液体。",
+      "mnemonic": "水滴は液体",
+      "tags": [
+        "pair-332",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-034",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 2,
+      "question": "「吸水性」の説明として正しいのはどれ？",
+      "choices": [
+        "衣服の内側から外側へ水蒸気を通す性質",
+        "液体の汗や水滴を吸い取る性質",
+        "生地を空気が通り抜けやすい性質",
+        "空気中の水蒸気を繊維が取り込む性質"
+      ],
+      "answerIndex": 1,
+      "explanation": "吸水性 … 液体の汗や水滴を吸い取る性質。水滴は液体。",
+      "mnemonic": "水滴は液体",
+      "tags": [
+        "pair-332",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-035",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n衣服の内側から外側へ水蒸気を通す性質",
+      "choices": [
+        "吸湿性",
+        "透湿性",
+        "通気性",
+        "吸水性"
+      ],
+      "answerIndex": 1,
+      "explanation": "透湿性 … 衣服の内側から外側へ水蒸気を通す性質。湿気が通り抜ける。",
+      "mnemonic": "湿気が通り抜ける",
+      "tags": [
+        "pair-333",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-036",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 2,
+      "question": "「透湿性」の説明として正しいのはどれ？",
+      "choices": [
+        "空気中の水蒸気を繊維が取り込む性質",
+        "液体の汗や水滴を吸い取る性質",
+        "生地を空気が通り抜けやすい性質",
+        "衣服の内側から外側へ水蒸気を通す性質"
+      ],
+      "answerIndex": 3,
+      "explanation": "透湿性 … 衣服の内側から外側へ水蒸気を通す性質。湿気が通り抜ける。",
+      "mnemonic": "湿気が通り抜ける",
+      "tags": [
+        "pair-333",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-037",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n生地を空気が通り抜けやすい性質",
+      "choices": [
+        "吸水性",
+        "防しわ性",
+        "通気性",
+        "透湿性"
+      ],
+      "answerIndex": 2,
+      "explanation": "通気性 … 生地を空気が通り抜けやすい性質。風通しに注目。",
+      "mnemonic": "風通しに注目",
+      "tags": [
+        "pair-334",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-038",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 2,
+      "question": "「通気性」の説明として正しいのはどれ？",
+      "choices": [
+        "液体の汗や水滴を吸い取る性質",
+        "空気中の水蒸気を繊維が取り込む性質",
+        "生地を空気が通り抜けやすい性質",
+        "折り曲げても折りじわが残りにくい性質"
+      ],
+      "answerIndex": 2,
+      "explanation": "通気性 … 生地を空気が通り抜けやすい性質。風通しに注目。",
+      "mnemonic": "風通しに注目",
+      "tags": [
+        "pair-334",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-039",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n折り曲げても折りじわが残りにくい性質",
+      "choices": [
+        "吸水性",
+        "防しわ性",
+        "通気性",
+        "吸湿性"
+      ],
+      "answerIndex": 1,
+      "explanation": "防しわ性 … 折り曲げても折りじわが残りにくい性質。しわを防ぐ。",
+      "mnemonic": "しわを防ぐ",
+      "tags": [
+        "pair-335",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-clothing-040",
+      "subject": "katei",
+      "unit": "衣生活",
+      "subunit": "衣服の性能",
+      "difficulty": 2,
+      "question": "「防しわ性」の説明として正しいのはどれ？",
+      "choices": [
+        "液体の汗や水滴を吸い取る性質",
+        "衣服の内側から外側へ水蒸気を通す性質",
+        "生地を空気が通り抜けやすい性質",
+        "折り曲げても折りじわが残りにくい性質"
+      ],
+      "answerIndex": 3,
+      "explanation": "防しわ性 … 折り曲げても折りじわが残りにくい性質。しわを防ぐ。",
+      "mnemonic": "しわを防ぐ",
+      "tags": [
+        "pair-335",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-021",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n食事室と台所を兼ねた空間を表す略号",
+      "choices": [
+        "L",
+        "DK",
+        "2LDK",
+        "K"
+      ],
+      "answerIndex": 1,
+      "explanation": "DK … 食事室と台所を兼ねた空間を表す略号。DiningとKitchen。",
+      "mnemonic": "DiningとKitchen",
+      "tags": [
+        "pair-336",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-022",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 2,
+      "question": "「DK」の説明として正しいのはどれ？",
+      "choices": [
+        "居室1部屋と区切られた台所がある間取り",
+        "間取り図で居間だけを示す英字",
+        "独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り",
+        "食事室と台所を兼ねた空間を表す略号"
+      ],
+      "answerIndex": 3,
+      "explanation": "DK … 食事室と台所を兼ねた空間を表す略号。DiningとKitchen。",
+      "mnemonic": "DiningとKitchen",
+      "tags": [
+        "pair-336",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-023",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n間取り図で居間だけを示す英字",
+      "choices": [
+        "L",
+        "2LDK",
+        "DK",
+        "K"
+      ],
+      "answerIndex": 0,
+      "explanation": "L … 間取り図で居間だけを示す英字。Livingの頭文字。",
+      "mnemonic": "Livingの頭文字",
+      "tags": [
+        "pair-337",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-024",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 2,
+      "question": "「L」の説明として正しいのはどれ？",
+      "choices": [
+        "居室1部屋と区切られた台所がある間取り",
+        "独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り",
+        "間取り図で台所だけを示す英字",
+        "間取り図で居間だけを示す英字"
+      ],
+      "answerIndex": 3,
+      "explanation": "L … 間取り図で居間だけを示す英字。Livingの頭文字。",
+      "mnemonic": "Livingの頭文字",
+      "tags": [
+        "pair-337",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-025",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n間取り図で台所だけを示す英字",
+      "choices": [
+        "1K",
+        "K",
+        "DK",
+        "L"
+      ],
+      "answerIndex": 1,
+      "explanation": "K … 間取り図で台所だけを示す英字。Kitchenの頭文字。",
+      "mnemonic": "Kitchenの頭文字",
+      "tags": [
+        "pair-338",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-026",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 2,
+      "question": "「K」の説明として正しいのはどれ？",
+      "choices": [
+        "間取り図で居間だけを示す英字",
+        "独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り",
+        "間取り図で台所だけを示す英字",
+        "食事室と台所を兼ねた空間を表す略号"
+      ],
+      "answerIndex": 2,
+      "explanation": "K … 間取り図で台所だけを示す英字。Kitchenの頭文字。",
+      "mnemonic": "Kitchenの頭文字",
+      "tags": [
+        "pair-338",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-027",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り",
+      "choices": [
+        "1K",
+        "2LDK",
+        "DK",
+        "L"
+      ],
+      "answerIndex": 1,
+      "explanation": "2LDK … 独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り。先頭の2が部屋数。",
+      "mnemonic": "先頭の2が部屋数",
+      "tags": [
+        "pair-339",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-028",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 2,
+      "question": "「2LDK」の説明として正しいのはどれ？",
+      "choices": [
+        "間取り図で居間だけを示す英字",
+        "食事室と台所を兼ねた空間を表す略号",
+        "独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り",
+        "間取り図で台所だけを示す英字"
+      ],
+      "answerIndex": 2,
+      "explanation": "2LDK … 独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り。先頭の2が部屋数。",
+      "mnemonic": "先頭の2が部屋数",
+      "tags": [
+        "pair-339",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-029",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n居室1部屋と区切られた台所がある間取り",
+      "choices": [
+        "K",
+        "1K",
+        "DK",
+        "2LDK"
+      ],
+      "answerIndex": 1,
+      "explanation": "1K … 居室1部屋と区切られた台所がある間取り。居室一つとキッチン。",
+      "mnemonic": "居室一つとキッチン",
+      "tags": [
+        "pair-340",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-housing-030",
+      "subject": "katei",
+      "unit": "住生活",
+      "subunit": "間取り図",
+      "difficulty": 2,
+      "question": "「1K」の説明として正しいのはどれ？",
+      "choices": [
+        "間取り図で台所だけを示す英字",
+        "居室1部屋と区切られた台所がある間取り",
+        "食事室と台所を兼ねた空間を表す略号",
+        "独立した2部屋に居間・食事室・台所の機能を持つ空間が付く間取り"
+      ],
+      "answerIndex": 1,
+      "explanation": "1K … 居室1部屋と区切られた台所がある間取り。居室一つとキッチン。",
+      "mnemonic": "居室一つとキッチン",
+      "tags": [
+        "pair-340",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-021",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n商品を買う前にあらかじめ代金を入金する方式",
+      "choices": [
+        "前払い",
+        "リボルビング払い",
+        "翌月一括払い",
+        "分割払い"
+      ],
+      "answerIndex": 0,
+      "explanation": "前払い … 商品を買う前にあらかじめ代金を入金する方式。先にチャージ。",
+      "mnemonic": "先にチャージ",
+      "tags": [
+        "pair-341",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-022",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 2,
+      "question": "「前払い」の説明として正しいのはどれ？",
+      "choices": [
+        "購入と同時に銀行口座から代金が引き落とされる方式",
+        "購入ごとに支払い回数を決めて何回かに分ける方式",
+        "商品を買う前にあらかじめ代金を入金する方式",
+        "今月の利用額を翌月にまとめて1回で払う方式"
+      ],
+      "answerIndex": 2,
+      "explanation": "前払い … 商品を買う前にあらかじめ代金を入金する方式。先にチャージ。",
+      "mnemonic": "先にチャージ",
+      "tags": [
+        "pair-341",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-023",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n購入と同時に銀行口座から代金が引き落とされる方式",
+      "choices": [
+        "翌月一括払い",
+        "分割払い",
+        "リボルビング払い",
+        "即時払い"
+      ],
+      "answerIndex": 3,
+      "explanation": "即時払い … 購入と同時に銀行口座から代金が引き落とされる方式。買ったその時に引き落とし。",
+      "mnemonic": "買ったその時に引き落とし",
+      "tags": [
+        "pair-342",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-024",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 2,
+      "question": "「即時払い」の説明として正しいのはどれ？",
+      "choices": [
+        "今月の利用額を翌月にまとめて1回で払う方式",
+        "購入ごとに支払い回数を決めて何回かに分ける方式",
+        "購入と同時に銀行口座から代金が引き落とされる方式",
+        "利用残高などに応じた一定のルールで毎月の支払額を決める方式"
+      ],
+      "answerIndex": 2,
+      "explanation": "即時払い … 購入と同時に銀行口座から代金が引き落とされる方式。買ったその時に引き落とし。",
+      "mnemonic": "買ったその時に引き落とし",
+      "tags": [
+        "pair-342",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-025",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n今月の利用額を翌月にまとめて1回で払う方式",
+      "choices": [
+        "翌月一括払い",
+        "分割払い",
+        "即時払い",
+        "前払い"
+      ],
+      "answerIndex": 0,
+      "explanation": "翌月一括払い … 今月の利用額を翌月にまとめて1回で払う方式。翌月に一度で払う。",
+      "mnemonic": "翌月に一度で払う",
+      "tags": [
+        "pair-343",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-026",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 2,
+      "question": "「翌月一括払い」の説明として正しいのはどれ？",
+      "choices": [
+        "今月の利用額を翌月にまとめて1回で払う方式",
+        "商品を買う前にあらかじめ代金を入金する方式",
+        "購入と同時に銀行口座から代金が引き落とされる方式",
+        "利用残高などに応じた一定のルールで毎月の支払額を決める方式"
+      ],
+      "answerIndex": 0,
+      "explanation": "翌月一括払い … 今月の利用額を翌月にまとめて1回で払う方式。翌月に一度で払う。",
+      "mnemonic": "翌月に一度で払う",
+      "tags": [
+        "pair-343",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-027",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n購入ごとに支払い回数を決めて何回かに分ける方式",
+      "choices": [
+        "リボルビング払い",
+        "即時払い",
+        "分割払い",
+        "前払い"
+      ],
+      "answerIndex": 2,
+      "explanation": "分割払い … 購入ごとに支払い回数を決めて何回かに分ける方式。回数を決める。",
+      "mnemonic": "回数を決める",
+      "tags": [
+        "pair-344",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-028",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 2,
+      "question": "「分割払い」の説明として正しいのはどれ？",
+      "choices": [
+        "今月の利用額を翌月にまとめて1回で払う方式",
+        "商品を買う前にあらかじめ代金を入金する方式",
+        "購入ごとに支払い回数を決めて何回かに分ける方式",
+        "購入と同時に銀行口座から代金が引き落とされる方式"
+      ],
+      "answerIndex": 2,
+      "explanation": "分割払い … 購入ごとに支払い回数を決めて何回かに分ける方式。回数を決める。",
+      "mnemonic": "回数を決める",
+      "tags": [
+        "pair-344",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-029",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n利用残高などに応じた一定のルールで毎月の支払額を決める方式",
+      "choices": [
+        "翌月一括払い",
+        "分割払い",
+        "リボルビング払い",
+        "前払い"
+      ],
+      "answerIndex": 2,
+      "explanation": "リボルビング払い … 利用残高などに応じた一定のルールで毎月の支払額を決める方式。月々の支払額に注目。",
+      "mnemonic": "月々の支払額に注目",
+      "tags": [
+        "pair-345",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-consumer-030",
+      "subject": "katei",
+      "unit": "家計と消費",
+      "subunit": "支払い方法",
+      "difficulty": 2,
+      "question": "「リボルビング払い」の説明として正しいのはどれ？",
+      "choices": [
+        "利用残高などに応じた一定のルールで毎月の支払額を決める方式",
+        "商品を買う前にあらかじめ代金を入金する方式",
+        "今月の利用額を翌月にまとめて1回で払う方式",
+        "購入と同時に銀行口座から代金が引き落とされる方式"
+      ],
+      "answerIndex": 0,
+      "explanation": "リボルビング払い … 利用残高などに応じた一定のルールで毎月の支払額を決める方式。月々の支払額に注目。",
+      "mnemonic": "月々の支払額に注目",
+      "tags": [
+        "pair-345",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-011",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n周囲に他の子がいても一人で自分の遊びに集中すること",
+      "choices": [
+        "見立て遊び",
+        "連合遊び",
+        "役割遊び",
+        "一人遊び"
+      ],
+      "answerIndex": 3,
+      "explanation": "一人遊び … 周囲に他の子がいても一人で自分の遊びに集中すること。一人で夢中。",
+      "mnemonic": "一人で夢中",
+      "tags": [
+        "pair-346",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-012",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 2,
+      "question": "「一人遊び」の説明として正しいのはどれ？",
+      "choices": [
+        "周囲に他の子がいても一人で自分の遊びに集中すること",
+        "おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+        "積み木を自動車の代わりにするなど別の物に置き換える遊び",
+        "他の子の遊びを見ているが自分は加わらないこと"
+      ],
+      "answerIndex": 0,
+      "explanation": "一人遊び … 周囲に他の子がいても一人で自分の遊びに集中すること。一人で夢中。",
+      "mnemonic": "一人で夢中",
+      "tags": [
+        "pair-346",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-013",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n他の子の遊びを見ているが自分は加わらないこと",
+      "choices": [
+        "一人遊び",
+        "傍観遊び",
+        "見立て遊び",
+        "役割遊び"
+      ],
+      "answerIndex": 1,
+      "explanation": "傍観遊び … 他の子の遊びを見ているが自分は加わらないこと。そばで見る。",
+      "mnemonic": "そばで見る",
+      "tags": [
+        "pair-347",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-014",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 2,
+      "question": "「傍観遊び」の説明として正しいのはどれ？",
+      "choices": [
+        "積み木を自動車の代わりにするなど別の物に置き換える遊び",
+        "おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+        "店員や客などの役になりきる遊び",
+        "他の子の遊びを見ているが自分は加わらないこと"
+      ],
+      "answerIndex": 3,
+      "explanation": "傍観遊び … 他の子の遊びを見ているが自分は加わらないこと。そばで見る。",
+      "mnemonic": "そばで見る",
+      "tags": [
+        "pair-347",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-015",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\nおもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+      "choices": [
+        "連合遊び",
+        "傍観遊び",
+        "見立て遊び",
+        "役割遊び"
+      ],
+      "answerIndex": 0,
+      "explanation": "連合遊び … おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び。交流はあるが役割分担はない。",
+      "mnemonic": "交流はあるが役割分担はない",
+      "tags": [
+        "pair-348",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-016",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 2,
+      "question": "「連合遊び」の説明として正しいのはどれ？",
+      "choices": [
+        "店員や客などの役になりきる遊び",
+        "おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+        "他の子の遊びを見ているが自分は加わらないこと",
+        "積み木を自動車の代わりにするなど別の物に置き換える遊び"
+      ],
+      "answerIndex": 1,
+      "explanation": "連合遊び … おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び。交流はあるが役割分担はない。",
+      "mnemonic": "交流はあるが役割分担はない",
+      "tags": [
+        "pair-348",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-017",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n積み木を自動車の代わりにするなど別の物に置き換える遊び",
+      "choices": [
+        "連合遊び",
+        "役割遊び",
+        "一人遊び",
+        "見立て遊び"
+      ],
+      "answerIndex": 3,
+      "explanation": "見立て遊び … 積み木を自動車の代わりにするなど別の物に置き換える遊び。別の物に見立てる。",
+      "mnemonic": "別の物に見立てる",
+      "tags": [
+        "pair-349",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-018",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 2,
+      "question": "「見立て遊び」の説明として正しいのはどれ？",
+      "choices": [
+        "他の子の遊びを見ているが自分は加わらないこと",
+        "おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+        "積み木を自動車の代わりにするなど別の物に置き換える遊び",
+        "店員や客などの役になりきる遊び"
+      ],
+      "answerIndex": 2,
+      "explanation": "見立て遊び … 積み木を自動車の代わりにするなど別の物に置き換える遊び。別の物に見立てる。",
+      "mnemonic": "別の物に見立てる",
+      "tags": [
+        "pair-349",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-019",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n店員や客などの役になりきる遊び",
+      "choices": [
+        "傍観遊び",
+        "連合遊び",
+        "役割遊び",
+        "一人遊び"
+      ],
+      "answerIndex": 2,
+      "explanation": "役割遊び … 店員や客などの役になりきる遊び。誰かになりきる。",
+      "mnemonic": "誰かになりきる",
+      "tags": [
+        "pair-350",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "katei-child-020",
+      "subject": "katei",
+      "unit": "子ども",
+      "subunit": "遊びと発達",
+      "difficulty": 2,
+      "question": "「役割遊び」の説明として正しいのはどれ？",
+      "choices": [
+        "周囲に他の子がいても一人で自分の遊びに集中すること",
+        "店員や客などの役になりきる遊び",
+        "おもちゃを貸し借りして関わるが共通の目標や役割分担はない遊び",
+        "積み木を自動車の代わりにするなど別の物に置き換える遊び"
+      ],
+      "answerIndex": 1,
+      "explanation": "役割遊び … 店員や客などの役になりきる遊び。誰かになりきる。",
+      "mnemonic": "誰かになりきる",
+      "tags": [
+        "pair-350",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-026",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n式U＝mghで物体の質量を表す記号",
+      "choices": [
+        "h",
+        "g",
+        "U",
+        "m"
+      ],
+      "answerIndex": 3,
+      "explanation": "m … 式U＝mghで物体の質量を表す記号。単位はkg（キログラム）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はkg（キログラム）",
+      "tags": [
+        "pair-351",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-027",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 2,
+      "question": "U＝mgh の「m」は何を表す？",
+      "choices": [
+        "式U＝mghで物体の質量を表す記号",
+        "式U＝mghで重力加速度の大きさを表す記号",
+        "式U＝mghで質量と重力加速度の大きさの積にあたる部分",
+        "式U＝mghで重力による位置エネルギーを表す記号"
+      ],
+      "answerIndex": 0,
+      "explanation": "m … 式U＝mghで物体の質量を表す記号。単位はkg（キログラム）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はkg（キログラム）",
+      "tags": [
+        "pair-351",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-028",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n式U＝mghで重力加速度の大きさを表す記号",
+      "choices": [
+        "g",
+        "mg",
+        "m",
+        "h"
+      ],
+      "answerIndex": 0,
+      "explanation": "g … 式U＝mghで重力加速度の大きさを表す記号。地表付近で約9.8m/s²。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "地表付近で約9.8m/s²",
+      "tags": [
+        "pair-352",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-029",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 2,
+      "question": "U＝mgh の「g」は何を表す？",
+      "choices": [
+        "式U＝mghで重力加速度の大きさを表す記号",
+        "式U＝mghで基準面からの高さを表す記号",
+        "式U＝mghで重力による位置エネルギーを表す記号",
+        "式U＝mghで物体の質量を表す記号"
+      ],
+      "answerIndex": 0,
+      "explanation": "g … 式U＝mghで重力加速度の大きさを表す記号。地表付近で約9.8m/s²。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "地表付近で約9.8m/s²",
+      "tags": [
+        "pair-352",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-030",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n式U＝mghで基準面からの高さを表す記号",
+      "choices": [
+        "g",
+        "m",
+        "mg",
+        "h"
+      ],
+      "answerIndex": 3,
+      "explanation": "h … 式U＝mghで基準面からの高さを表す記号。単位はm（メートル）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はm（メートル）",
+      "tags": [
+        "pair-353",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-031",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 2,
+      "question": "U＝mgh の「h」は何を表す？",
+      "choices": [
+        "式U＝mghで物体の質量を表す記号",
+        "式U＝mghで重力加速度の大きさを表す記号",
+        "式U＝mghで質量と重力加速度の大きさの積にあたる部分",
+        "式U＝mghで基準面からの高さを表す記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "h … 式U＝mghで基準面からの高さを表す記号。単位はm（メートル）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はm（メートル）",
+      "tags": [
+        "pair-353",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-032",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n式U＝mghで重力による位置エネルギーを表す記号",
+      "choices": [
+        "mg",
+        "m",
+        "g",
+        "U"
+      ],
+      "answerIndex": 3,
+      "explanation": "U … 式U＝mghで重力による位置エネルギーを表す記号。単位はJ（ジュール）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はJ（ジュール）",
+      "tags": [
+        "pair-354",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-033",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 2,
+      "question": "U＝mgh の「U」は何を表す？",
+      "choices": [
+        "式U＝mghで質量と重力加速度の大きさの積にあたる部分",
+        "式U＝mghで物体の質量を表す記号",
+        "式U＝mghで重力加速度の大きさを表す記号",
+        "式U＝mghで重力による位置エネルギーを表す記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "U … 式U＝mghで重力による位置エネルギーを表す記号。単位はJ（ジュール）。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "単位はJ（ジュール）",
+      "tags": [
+        "pair-354",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-034",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n式U＝mghで質量と重力加速度の大きさの積にあたる部分",
+      "choices": [
+        "g",
+        "m",
+        "U",
+        "mg"
+      ],
+      "answerIndex": 3,
+      "explanation": "mg … 式U＝mghで質量と重力加速度の大きさの積にあたる部分。重力の大きさで単位はN。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "重力の大きさで単位はN",
+      "tags": [
+        "pair-355",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-energy-035",
+      "subject": "butsuri",
+      "unit": "力学的エネルギー",
+      "subunit": "位置エネルギーの記号",
+      "difficulty": 2,
+      "question": "U＝mgh の「mg」は何を表す？",
+      "choices": [
+        "式U＝mghで重力による位置エネルギーを表す記号",
+        "式U＝mghで質量と重力加速度の大きさの積にあたる部分",
+        "式U＝mghで重力加速度の大きさを表す記号",
+        "式U＝mghで物体の質量を表す記号"
+      ],
+      "answerIndex": 1,
+      "explanation": "mg … 式U＝mghで質量と重力加速度の大きさの積にあたる部分。重力の大きさで単位はN。 式の m は質量を表す文字。高さを 2 m と書くときの m はメートルという単位だよ。",
+      "mnemonic": "重力の大きさで単位はN",
+      "tags": [
+        "pair-355",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-031",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n速さの単位で毎秒何メートル進むかを表すもの",
+      "choices": [
+        "kg",
+        "m/s",
+        "s",
+        "km/h"
+      ],
+      "answerIndex": 1,
+      "explanation": "m/s … 速さの単位で毎秒何メートル進むかを表すもの。距離を秒数で割る。",
+      "mnemonic": "距離を秒数で割る",
+      "tags": [
+        "pair-356",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-032",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 2,
+      "question": "「m/s」の説明として正しいのはどれ？",
+      "choices": [
+        "国際単位系で質量を表す基本単位の記号",
+        "国際単位系で時間を表す基本単位の記号",
+        "速さの単位で毎時何キロメートル進むかを表すもの",
+        "速さの単位で毎秒何メートル進むかを表すもの"
+      ],
+      "answerIndex": 3,
+      "explanation": "m/s … 速さの単位で毎秒何メートル進むかを表すもの。距離を秒数で割る。",
+      "mnemonic": "距離を秒数で割る",
+      "tags": [
+        "pair-356",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-033",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの",
+      "choices": [
+        "kg",
+        "km/h",
+        "s",
+        "m/s²"
+      ],
+      "answerIndex": 3,
+      "explanation": "m/s² … 加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの。m/sをさらに秒で割る。",
+      "mnemonic": "m/sをさらに秒で割る",
+      "tags": [
+        "pair-357",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-034",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 2,
+      "question": "「m/s²」の説明として正しいのはどれ？",
+      "choices": [
+        "国際単位系で質量を表す基本単位の記号",
+        "国際単位系で時間を表す基本単位の記号",
+        "速さの単位で毎時何キロメートル進むかを表すもの",
+        "加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの"
+      ],
+      "answerIndex": 3,
+      "explanation": "m/s² … 加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの。m/sをさらに秒で割る。",
+      "mnemonic": "m/sをさらに秒で割る",
+      "tags": [
+        "pair-357",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-035",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n速さの単位で毎時何キロメートル進むかを表すもの",
+      "choices": [
+        "m/s²",
+        "m/s",
+        "kg",
+        "km/h"
+      ],
+      "answerIndex": 3,
+      "explanation": "km/h … 速さの単位で毎時何キロメートル進むかを表すもの。hは時間のhour。",
+      "mnemonic": "hは時間のhour",
+      "tags": [
+        "pair-358",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-036",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 2,
+      "question": "「km/h」の説明として正しいのはどれ？",
+      "choices": [
+        "国際単位系で時間を表す基本単位の記号",
+        "国際単位系で質量を表す基本単位の記号",
+        "加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの",
+        "速さの単位で毎時何キロメートル進むかを表すもの"
+      ],
+      "answerIndex": 3,
+      "explanation": "km/h … 速さの単位で毎時何キロメートル進むかを表すもの。hは時間のhour。",
+      "mnemonic": "hは時間のhour",
+      "tags": [
+        "pair-358",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-037",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n国際単位系で時間を表す基本単位の記号",
+      "choices": [
+        "m/s",
+        "km/h",
+        "kg",
+        "s"
+      ],
+      "answerIndex": 3,
+      "explanation": "s … 国際単位系で時間を表す基本単位の記号。秒はsecond。",
+      "mnemonic": "秒はsecond",
+      "tags": [
+        "pair-359",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-038",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 2,
+      "question": "「s」の説明として正しいのはどれ？",
+      "choices": [
+        "速さの単位で毎秒何メートル進むかを表すもの",
+        "速さの単位で毎時何キロメートル進むかを表すもの",
+        "加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの",
+        "国際単位系で時間を表す基本単位の記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "s … 国際単位系で時間を表す基本単位の記号。秒はsecond。",
+      "mnemonic": "秒はsecond",
+      "tags": [
+        "pair-359",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-039",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n国際単位系で質量を表す基本単位の記号",
+      "choices": [
+        "m/s²",
+        "km/h",
+        "kg",
+        "m/s"
+      ],
+      "answerIndex": 2,
+      "explanation": "kg … 国際単位系で質量を表す基本単位の記号。キログラムで質量を表す。",
+      "mnemonic": "キログラムで質量を表す",
+      "tags": [
+        "pair-360",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-motion-040",
+      "subject": "butsuri",
+      "unit": "運動",
+      "subunit": "単位の読み方",
+      "difficulty": 2,
+      "question": "「kg」の説明として正しいのはどれ？",
+      "choices": [
+        "国際単位系で質量を表す基本単位の記号",
+        "速さの単位で毎時何キロメートル進むかを表すもの",
+        "加速度の単位で速度が1秒あたりどれだけ変わるかを表すもの",
+        "国際単位系で時間を表す基本単位の記号"
+      ],
+      "answerIndex": 0,
+      "explanation": "kg … 国際単位系で質量を表す基本単位の記号。キログラムで質量を表す。",
+      "mnemonic": "キログラムで質量を表す",
+      "tags": [
+        "pair-360",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-026",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n力の矢印の根元に置く、力が物体に働く点",
+      "choices": [
+        "矢印の長さ",
+        "矢印の向き",
+        "分力",
+        "作用点"
+      ],
+      "answerIndex": 3,
+      "explanation": "作用点 … 力の矢印の根元に置く、力が物体に働く点。どこに働くか。",
+      "mnemonic": "どこに働くか",
+      "tags": [
+        "pair-361",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-027",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 2,
+      "question": "「作用点」の説明として正しいのはどれ？",
+      "choices": [
+        "同じ縮尺の力の図で力の大きさを表すもの",
+        "複数の力と同じ効果を持つ一つの力",
+        "力の図で押す方向や引く方向を示す部分",
+        "力の矢印の根元に置く、力が物体に働く点"
+      ],
+      "answerIndex": 3,
+      "explanation": "作用点 … 力の矢印の根元に置く、力が物体に働く点。どこに働くか。",
+      "mnemonic": "どこに働くか",
+      "tags": [
+        "pair-361",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-028",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n力の図で押す方向や引く方向を示す部分",
+      "choices": [
+        "矢印の長さ",
+        "作用点",
+        "矢印の向き",
+        "分力"
+      ],
+      "answerIndex": 2,
+      "explanation": "矢印の向き … 力の図で押す方向や引く方向を示す部分。どちらへ働くか。",
+      "mnemonic": "どちらへ働くか",
+      "tags": [
+        "pair-362",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-029",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 2,
+      "question": "力を図に描くとき、「矢印の向き」は何を示す？",
+      "choices": [
+        "同じ縮尺の力の図で力の大きさを表すもの",
+        "一つの力を決めた方向に分けたときのそれぞれの力",
+        "複数の力と同じ効果を持つ一つの力",
+        "力の図で押す方向や引く方向を示す部分"
+      ],
+      "answerIndex": 3,
+      "explanation": "矢印の向き … 力の図で押す方向や引く方向を示す部分。どちらへ働くか。",
+      "mnemonic": "どちらへ働くか",
+      "tags": [
+        "pair-362",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-030",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n同じ縮尺の力の図で力の大きさを表すもの",
+      "choices": [
+        "矢印の向き",
+        "矢印の長さ",
+        "合力",
+        "作用点"
+      ],
+      "answerIndex": 1,
+      "explanation": "矢印の長さ … 同じ縮尺の力の図で力の大きさを表すもの。大きい力ほど長く描く。",
+      "mnemonic": "大きい力ほど長く描く",
+      "tags": [
+        "pair-363",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-031",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 2,
+      "question": "力を図に描くとき、「矢印の長さ」は何を示す？",
+      "choices": [
+        "同じ縮尺の力の図で力の大きさを表すもの",
+        "力の図で押す方向や引く方向を示す部分",
+        "一つの力を決めた方向に分けたときのそれぞれの力",
+        "力の矢印の根元に置く、力が物体に働く点"
+      ],
+      "answerIndex": 0,
+      "explanation": "矢印の長さ … 同じ縮尺の力の図で力の大きさを表すもの。大きい力ほど長く描く。",
+      "mnemonic": "大きい力ほど長く描く",
+      "tags": [
+        "pair-363",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-032",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n複数の力と同じ効果を持つ一つの力",
+      "choices": [
+        "矢印の向き",
+        "作用点",
+        "矢印の長さ",
+        "合力"
+      ],
+      "answerIndex": 3,
+      "explanation": "合力 … 複数の力と同じ効果を持つ一つの力。力をまとめる。",
+      "mnemonic": "力をまとめる",
+      "tags": [
+        "pair-364",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-033",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 2,
+      "question": "「合力」の説明として正しいのはどれ？",
+      "choices": [
+        "力の矢印の根元に置く、力が物体に働く点",
+        "一つの力を決めた方向に分けたときのそれぞれの力",
+        "複数の力と同じ効果を持つ一つの力",
+        "力の図で押す方向や引く方向を示す部分"
+      ],
+      "answerIndex": 2,
+      "explanation": "合力 … 複数の力と同じ効果を持つ一つの力。力をまとめる。",
+      "mnemonic": "力をまとめる",
+      "tags": [
+        "pair-364",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-034",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n一つの力を決めた方向に分けたときのそれぞれの力",
+      "choices": [
+        "矢印の向き",
+        "矢印の長さ",
+        "合力",
+        "分力"
+      ],
+      "answerIndex": 3,
+      "explanation": "分力 … 一つの力を決めた方向に分けたときのそれぞれの力。力を分ける。",
+      "mnemonic": "力を分ける",
+      "tags": [
+        "pair-365",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-force-035",
+      "subject": "butsuri",
+      "unit": "力",
+      "subunit": "力の図示",
+      "difficulty": 2,
+      "question": "「分力」の説明として正しいのはどれ？",
+      "choices": [
+        "複数の力と同じ効果を持つ一つの力",
+        "同じ縮尺の力の図で力の大きさを表すもの",
+        "一つの力を決めた方向に分けたときのそれぞれの力",
+        "力の図で押す方向や引く方向を示す部分"
+      ],
+      "answerIndex": 2,
+      "explanation": "分力 … 一つの力を決めた方向に分けたときのそれぞれの力。力を分ける。",
+      "mnemonic": "力を分ける",
+      "tags": [
+        "pair-365",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-046",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n電流の単位アンペアを表す記号",
+      "choices": [
+        "J",
+        "Ω",
+        "A",
+        "W"
+      ],
+      "answerIndex": 2,
+      "explanation": "A … 電流の単位アンペアを表す記号。電流計の目盛り。",
+      "mnemonic": "電流計の目盛り",
+      "tags": [
+        "pair-366",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-047",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 2,
+      "question": "「A」の説明として正しいのはどれ？",
+      "choices": [
+        "電力の単位ワットを表す記号",
+        "抵抗の単位オームを表す記号",
+        "電力量を国際単位系で表すときのジュールの記号",
+        "電流の単位アンペアを表す記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "A … 電流の単位アンペアを表す記号。電流計の目盛り。",
+      "mnemonic": "電流計の目盛り",
+      "tags": [
+        "pair-366",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-048",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n電圧の単位ボルトを表す記号",
+      "choices": [
+        "V",
+        "A",
+        "Ω",
+        "W"
+      ],
+      "answerIndex": 0,
+      "explanation": "V … 電圧の単位ボルトを表す記号。電圧計の目盛り。",
+      "mnemonic": "電圧計の目盛り",
+      "tags": [
+        "pair-367",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-049",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 2,
+      "question": "「V」の説明として正しいのはどれ？",
+      "choices": [
+        "抵抗の単位オームを表す記号",
+        "電力の単位ワットを表す記号",
+        "電圧の単位ボルトを表す記号",
+        "電流の単位アンペアを表す記号"
+      ],
+      "answerIndex": 2,
+      "explanation": "V … 電圧の単位ボルトを表す記号。電圧計の目盛り。",
+      "mnemonic": "電圧計の目盛り",
+      "tags": [
+        "pair-367",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-050",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n抵抗の単位オームを表す記号",
+      "choices": [
+        "Ω",
+        "V",
+        "J",
+        "W"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ω … 抵抗の単位オームを表す記号。抵抗の大きさ。",
+      "mnemonic": "抵抗の大きさ",
+      "tags": [
+        "pair-368",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-051",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 2,
+      "question": "「Ω」の説明として正しいのはどれ？",
+      "choices": [
+        "抵抗の単位オームを表す記号",
+        "電力の単位ワットを表す記号",
+        "電力量を国際単位系で表すときのジュールの記号",
+        "電圧の単位ボルトを表す記号"
+      ],
+      "answerIndex": 0,
+      "explanation": "Ω … 抵抗の単位オームを表す記号。抵抗の大きさ。",
+      "mnemonic": "抵抗の大きさ",
+      "tags": [
+        "pair-368",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-052",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n電力の単位ワットを表す記号",
+      "choices": [
+        "W",
+        "Ω",
+        "V",
+        "A"
+      ],
+      "answerIndex": 0,
+      "explanation": "W … 電力の単位ワットを表す記号。1秒あたりのエネルギー。",
+      "mnemonic": "1秒あたりのエネルギー",
+      "tags": [
+        "pair-369",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-053",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 2,
+      "question": "「W」の説明として正しいのはどれ？",
+      "choices": [
+        "電力量を国際単位系で表すときのジュールの記号",
+        "電流の単位アンペアを表す記号",
+        "電圧の単位ボルトを表す記号",
+        "電力の単位ワットを表す記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "W … 電力の単位ワットを表す記号。1秒あたりのエネルギー。",
+      "mnemonic": "1秒あたりのエネルギー",
+      "tags": [
+        "pair-369",
+        "意味"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-054",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 1,
+      "question": "次の説明に合うのはどれ？\n電力量を国際単位系で表すときのジュールの記号",
+      "choices": [
+        "W",
+        "Ω",
+        "J",
+        "A"
+      ],
+      "answerIndex": 2,
+      "explanation": "J … 電力量を国際単位系で表すときのジュールの記号。電力に秒数を掛ける。",
+      "mnemonic": "電力に秒数を掛ける",
+      "tags": [
+        "pair-370",
+        "用語"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "butsuri-electric-055",
+      "subject": "butsuri",
+      "unit": "電気",
+      "subunit": "電気の単位",
+      "difficulty": 2,
+      "question": "「J」の説明として正しいのはどれ？",
+      "choices": [
+        "電流の単位アンペアを表す記号",
+        "電力の単位ワットを表す記号",
+        "電圧の単位ボルトを表す記号",
+        "電力量を国際単位系で表すときのジュールの記号"
+      ],
+      "answerIndex": 3,
+      "explanation": "J … 電力量を国際単位系で表すときのジュールの記号。電力に秒数を掛ける。",
+      "mnemonic": "電力に秒数を掛ける",
+      "tags": [
+        "pair-370",
+        "意味"
       ],
       "enabled": true
     }
