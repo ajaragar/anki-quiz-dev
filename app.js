@@ -367,7 +367,7 @@
     for (const q of questions) {
       if (q.enabled === false) continue;
       const key = q.subject + "||" + q.unit;
-      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0, itemTotal: 0, itemMastered: 0, byMode: { quiz: 0, card: 0, cloze: 0 } }); out.push(byKey.get(key)); }
+      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0, itemTotal: 0, itemMastered: 0, byMode: { quiz: 0, card: 0, cloze: 0, calc: 0 } }); out.push(byKey.get(key)); }
       const row = byKey.get(key); row.total++;
       const st = masteryStatus(state.perQuestion[q.id]);
       if (st !== "unlearned") row.learned++;
@@ -383,7 +383,7 @@
       if (!seenByUnitMode.has(k)) {
         seenByUnitMode.set(k, true);
         const row = byKey.get(q.subject + "||" + q.unit);
-        if (row) row.byMode[h.mode]++;
+        if (row && h.mode in row.byMode) row.byMode[h.mode]++;
       }
     }
     // 項目ベース集計（ペアは1項目）は問題ベースと混ぜず、別フィールドで返す

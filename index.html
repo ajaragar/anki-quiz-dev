@@ -99,12 +99,12 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 <option value="review">復習（期限が来た問題）</option>
 </select>
 <label>問題数</label>
-<select id="sel-count"><option>5</option><option selected>10</option><option>15</option></select>
+<select id="sel-count"><option selected>5</option><option>10</option><option>15</option></select>
 <label><input type="checkbox" id="chk-hide" style="width:auto"> 選択肢を隠して思い出す練習</label>
 <button class="primary" id="btn-start">クイズ開始</button>
 <button id="btn-cards">一問一答</button>
 <label>穴埋めレベル</label>
-<select id="sel-cloze-level"><option value="1">レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3" selected>レベル3（全箇所隠す）</option></select>
+<select id="sel-cloze-level"><option value="1" selected>レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3">レベル3（全箇所隠す）</option></select>
 <button id="btn-cloze">長文穴埋め</button>
 <button id="btn-mistakes">まちがいノート</button>
 <button id="btn-calc">計算練習（物理）</button>
@@ -306,7 +306,7 @@ function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.d
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
 const due = QuizCore.buildSession(DATA.questions, state, "review", {count:15, nowISO:new Date().toISOString()}).length;
-$("st-due").textContent = `復習期限 ${due}件以上`;
+$("st-due").textContent = due > 0 ? `復習期限 ${due}件以上` : "復習期限の来ている問題はありません";
 $("st-summary").textContent = `学習済み${s.learned}問 ／ 正答率${Math.round(s.accuracy*100)}%（回答${s.attempts}回）`;
 $("cat-msg").textContent = s.today.goalAchieved? "今日の目標達成だね！": "まずは5問やってみよ！";
 $("g-goal").textContent = s.today.goalAchieved? `今日の目標（${s.today.goal}問）達成！🎉 このまま続けてもOK`: `今日の目標まであと${s.today.goal - s.today.answered}問（${s.today.answered}／${s.today.goal}問）`;

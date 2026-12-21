@@ -125,6 +125,11 @@
       check("growth-goal-shown", document.getElementById("g-goal").textContent.includes("目標"), document.getElementById("g-goal").textContent);
       check("growth-counts-shown", document.getElementById("g-counts").textContent.includes("苦手克服"), document.getElementById("g-counts").textContent);
       check("unitmap-23-rows", document.querySelectorAll(".unit-row").length === 23, `rows=${document.querySelectorAll(".unit-row").length}`);
+      check("unitmap-no-undefined", !document.getElementById("unitmap").textContent.includes("undefined"));
+      check("unitmap-calc-zero-shown", document.getElementById("unitmap").textContent.includes("計算 0"));
+      check("due-natural-when-zero", document.getElementById("st-due").textContent.includes("ありません"), document.getElementById("st-due").textContent);
+      check("default-count-5", document.getElementById("sel-count").value === "5", document.getElementById("sel-count").value);
+      check("default-cloze-level-1", document.getElementById("sel-cloze-level").value === "1", document.getElementById("sel-cloze-level").value);
       check("total-not-emphasized", !document.getElementById("st-summary").textContent.includes("全650"), document.getElementById("st-summary").textContent);
       // 1セッション回して結果画面と再挑戦を確認
       document.getElementById("sel-count").value = "5";
@@ -154,6 +159,7 @@
       }
 
       // --- 長文穴埋め: レベル3で開始し、全空欄をヒント→表示→判定 ---
+      document.getElementById("sel-cloze-level").value = "2";
       document.getElementById("btn-cloze").click();
       await waitFor(() => !document.getElementById("cloze").classList.contains("hidden"));
       check("cloze-started", document.querySelectorAll(".zblank").length >= 3, `blanks=${document.querySelectorAll(".zblank").length}`);
@@ -283,6 +289,31 @@
       check("hist-notebook-entry", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes(HSRC[0].questions[1].question)), "");
       hm.value = ""; hm.dispatchEvent(new Event("change"));
       document.getElementById("m-back").click();
+
+      // --- 全6資料: 表示・読み込み中表示・拡大（外部到達不可のため画像はローカル差し替えで経路確認） ---
+      document.getElementById("btn-history").click();
+      await waitFor(() => !document.getElementById("history").classList.contains("hidden"));
+      let allSrcOk = true, allLoadOk = true;
+      for (let i = 0; i < HSRC.length; i++) {
+        const sel = document.getElementById("h-source"); sel.value = String(i); sel.dispatchEvent(new Event("change"));
+        const n = document.querySelectorAll("#h-questions .hq").length;
+        if (n !== HSRC[i].questions.length) allSrcOk = false;
+        HSRC[i].image = "assets/white.png"; // 経路確認用（原本データは不変）
+        document.getElementById("h-source").dispatchEvent(new Event("change"));
+        document.getElementById("h-load").click();
+        const loadingShown = !document.getElementById("h-loading").classList.contains("hidden");
+        await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden"), 4000).catch(() => {});
+        const shown = !document.getElementById("h-imgwrap").classList.contains("hidden") && document.getElementById("h-loading").classList.contains("hidden");
+        if (!shown) allLoadOk = false;
+        document.getElementById("h-zoom").click(); await sleep(60);
+        const zOpen = getComputedStyle(document.getElementById("zoom")).display !== "none";
+        document.getElementById("zoom-close").click();
+        const zClosed = getComputedStyle(document.getElementById("zoom")).display === "none";
+        if (!zOpen || !zClosed) allLoadOk = false;
+      }
+      check("hist-all6-render", allSrcOk);
+      check("hist-all6-load-zoom", allLoadOk);
+      document.getElementById("h-back").click();
 
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
