@@ -13,12 +13,12 @@
     { id: "gray", name: "グレー猫" },
   ];
   const THEMES = [
-    { id: "street-yellow", name: "ストリート イエロー×レッド（初期）" },
-    { id: "street-red", name: "ストリート レッド×イエロー" },
-    { id: "street-blue", name: "ストリート ブルー×イエロー" },
-    { id: "street-mono", name: "ストリート モノクロ×レッド" },
+    { id: "lemon", name: "レモン", bg: "#ffe456", accent: "#e51626" },
+    { id: "peach", name: "ピーチ", bg: "#ffc6dc", accent: "#c40c50" },
+    { id: "soda", name: "ソーダ", bg: "#a8dfff", accent: "#1548bf" },
+    { id: "grape", name: "グレープ", bg: "#dcc7ff", accent: "#7325ae" },
   ];
-  const DEFAULT_SETTINGS = { cat: "white", theme: "street-yellow" };
+  const DEFAULT_SETTINGS = { cat: "white", theme: "lemon" };
 
   function shuffle(arr, rng) {
     const a = arr.slice();
@@ -84,12 +84,24 @@
     pq.attempts++; pq.lastAnsweredAt = now;
     if (correct) {
       pq.correct++; pq.streak++;
-      pq.stage = Math.min(pq.stage + 1, REVIEW_INTERVALS_DAYS.length);
-      pq.nextReviewAt = addDaysISO(now, REVIEW_INTERVALS_DAYS[pq.stage - 1]);
-      if (pq.stage >= REVIEW_INTERVALS_DAYS.length && !pq.masteredAt) pq.masteredAt = now;
+      /* 段階が進むのは「期限が来た復習」か「初回（stage 0→1）」の正解だけ。
+         同じ日の即時再挑戦・解き直しの正解は、間隔を空けた復習に含めない。
+         さらに段階の前進は1日に1回まで（lastStageUpDateで管理）。 */
+      const todayStr = jstDateStr(now);
+      const due = !pq.nextReviewAt || now >= pq.nextReviewAt;
+      const canAdvance = pq.lastStageUpDate !== todayStr && (pq.stage === 0 || due);
+      if (canAdvance) {
+        pq.stage = Math.min(pq.stage + 1, REVIEW_INTERVALS_DAYS.length);
+        pq.lastStageUpDate = todayStr;
+        pq.nextReviewAt = jstReviewDateISO(now, REVIEW_INTERVALS_DAYS[Math.min(pq.stage, REVIEW_INTERVALS_DAYS.length) - 1]);
+        if (pq.stage >= REVIEW_INTERVALS_DAYS.length) {
+          if (!pq.masteredAt) pq.masteredAt = now;
+          if (!pq.firstMasteredAt) pq.firstMasteredAt = now; // 初回到達日は保持し、再習得で二重計上しない
+        }
+      }
     } else {
-      pq.wrong++; pq.streak = 0; pq.stage = 0; pq.masteredAt = null; // 後日の復習結果も習得判定に反映
-      pq.nextReviewAt = addDaysISO(now, REVIEW_INTERVALS_DAYS[0]); // 翌日に再復習（ペナルティなし）
+      pq.wrong++; pq.streak = 0; pq.stage = 0; pq.masteredAt = null; // 後日の復習結果も習得判定に反映（firstMasteredAtは保持）
+      pq.nextReviewAt = jstReviewDateISO(now, REVIEW_INTERVALS_DAYS[0]); // 翌日に再復習（ペナルティなし）
     }
     state.history.push({ id: qid, correct: !!correct, at: now });
     return { nextReviewAt: pq.nextReviewAt, duplicate: false };
@@ -198,11 +210,19 @@
     for (const q of questions) {
       if (q.enabled === false) continue;
       const key = q.subject + "||" + q.unit;
-      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0 }); out.push(byKey.get(key)); }
+      if (!byKey.has(key)) { byKey.set(key, { subject: q.subject, unit: q.unit, total: 0, learned: 0, mastered: 0, itemTotal: 0, itemMastered: 0 }); out.push(byKey.get(key)); }
       const row = byKey.get(key); row.total++;
       const st = masteryStatus(state.perQuestion[q.id]);
       if (st !== "unlearned") row.learned++;
       if (st === "mastered") row.mastered++;
+    }
+    // 項目ベース集計（ペアは1項目）は問題ベースと混ぜず、別フィールドで返す
+    for (const g of pairGroups(questions)) {
+      const head = g[0];
+      const row = byKey.get(head.subject + "||" + head.unit);
+      if (!row) continue;
+      row.itemTotal++;
+      if (groupStatus(g, state) === "mastered") row.itemMastered++;
     }
     return out;
   }
@@ -237,7 +257,12 @@
       accuracy: attempts ? correct / attempts : 0,
       byStatus, groupTotal: groups.length, groupByStatus,
       overcomeCount: overcome,
-      newlyMasteredCount: groupByStatus.mastered, // pair重複なしの新規習得数（累計）
+      cumulativeMasteredCount: groupByStatus.mastered, // 累計習得数（項目ベース、全355項目）
+      newlyMasteredCount: groups.filter((g) => {
+        const dates = g.map((q) => (state.perQuestion[q.id] || {}).firstMasteredAt);
+        if (dates.some((d) => !d)) return false; // 初回日が不明な項目は推定加算しない
+        return jstDateStr(dates.sort().slice(-1)[0]) === today;
+      }).length, // 新規習得数: JST当日に初めて習得へ到達した項目のみ
       today: {
         date: today, answered: todayHist.length, goal: DAILY_GOAL,
         goalAchieved: todayHist.length >= DAILY_GOAL,
@@ -249,6 +274,11 @@
   /* 旧データ移行: 廃止した profile（XP/コイン）は捨て、学習履歴・習得状況・
      設定はそのまま保持する。不足フィールドは初期値で補う。 */
   function migrateState(raw) {
+    if (raw && raw.perQuestion) {
+      for (const pq of Object.values(raw.perQuestion)) {
+        if (pq && pq.masteredAt && !pq.firstMasteredAt) pq.firstMasteredAt = pq.masteredAt;
+      }
+    }
     if (!raw || typeof raw !== "object") return emptyState();
     const s = emptyState();
     if (raw.perQuestion && typeof raw.perQuestion === "object" && !Array.isArray(raw.perQuestion)) s.perQuestion = raw.perQuestion;

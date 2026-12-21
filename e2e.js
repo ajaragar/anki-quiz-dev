@@ -21,6 +21,14 @@
     pre.textContent = results.join("\n") + "\nE2E DONE";
     document.title = "E2E DONE";
   }
+  async function passLesson() {
+    if (!document.getElementById("lesson").classList.contains("hidden")) {
+      document.getElementById("btn-lesson-go").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
+      return true;
+    }
+    return false;
+  }
   async function main() {
     const phase = sessionStorage.getItem("e2e-phase") || "0";
     if (phase === "0") {
@@ -41,8 +49,9 @@
       await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
       check("intro-shown-before-learning", document.getElementById("i-text").textContent.length > 10, document.getElementById("i-text").textContent);
       document.getElementById("btn-intro-start").click();
-      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
-      check("quiz-started", document.getElementById("q-count").textContent.includes("1 / 5"), document.getElementById("q-count").textContent);
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      const hadLesson = await passLesson();
+      check("quiz-started", document.getElementById("q-count").textContent.includes("1 / 5"), document.getElementById("q-count").textContent + (hadLesson ? " (via lesson)" : ""));
       const histBefore = state.history.length;
       const firstChoice = document.querySelector("#q-choices button");
       firstChoice.click(); firstChoice.click(); // 連打
@@ -55,6 +64,7 @@
       nextBtn.click(); nextBtn.click(); // 連打（400msロックアウト）
       check("next-double-tap-advances-one", document.getElementById("q-count").textContent.includes("2 / 5"), document.getElementById("q-count").textContent);
       // --- 2問目に回答してから途中離脱（再読み込み） ---
+      await passLesson();
       document.querySelector("#q-choices button").click();
       check("second-answered", state.history.length === histBefore + 2, `hist=${state.history.length}`);
       sessionStorage.setItem("e2e-phase", "2");
@@ -97,20 +107,20 @@
 
       // --- テーマ/猫の変更→再読み込みで保持されるか ---
       const themeSel = document.getElementById("sel-theme");
-      themeSel.value = "street-red"; themeSel.dispatchEvent(new Event("change"));
+      themeSel.value = "peach"; themeSel.dispatchEvent(new Event("change"));
       const catSel = document.getElementById("sel-cat");
       catSel.value = "black"; catSel.dispatchEvent(new Event("change"));
-      check("theme-applied", document.documentElement.dataset.theme === "street-red", document.documentElement.dataset.theme);
-      check("cat-applied", state.settings.cat === "black" && state.settings.theme === "street-red");
+      check("theme-applied", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#ffc6dc", getComputedStyle(document.documentElement).getPropertyValue("--bg"));
+      check("cat-applied", state.settings.cat === "black" && state.settings.theme === "peach" && document.getElementById("cat-view").dataset.cat === "black");
       sessionStorage.setItem("e2e-phase", "3");
       location.reload();
       return;
     }
 
     if (phase === "3") {
-      check("settings-kept-after-reload", state.settings.cat === "black" && state.settings.theme === "street-red",
+      check("settings-kept-after-reload", state.settings.cat === "black" && state.settings.theme === "peach",
         JSON.stringify(state.settings));
-      check("theme-applied-after-reload", document.documentElement.dataset.theme === "street-red", document.documentElement.dataset.theme);
+      check("theme-applied-after-reload", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#ffc6dc");
       check("history-kept-after-reload", state.history.length >= 2, `hist=${state.history.length}`);
       check("growth-goal-shown", document.getElementById("g-goal").textContent.includes("目標"), document.getElementById("g-goal").textContent);
       check("growth-counts-shown", document.getElementById("g-counts").textContent.includes("苦手克服"), document.getElementById("g-counts").textContent);
@@ -123,6 +133,7 @@
       document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
       for (let k = 0; k < 5; k++) {
+        await passLesson();
         document.querySelector("#q-choices button").click();
         await sleep(30);
         document.getElementById("q-next").click();
