@@ -52,6 +52,7 @@
       history: [],     // {id, correct, at}
       processedTokens: [],
       calcNotes: {}, // 計算練習の直近の誤答 {id -> {expr, ans, unit, why, at}}（まちがいノート表示用）
+      personal: [], // わたしの問題 {id:"my-...", kind:"cloze"|"test", text, answer, draft, registered, createdAt}（標準問題とは別集計）
       settings: { ...DEFAULT_SETTINGS },
     };
   }
@@ -69,7 +70,7 @@
   /* 1回答を記録し、習得状況・復習予定を更新する（報酬は付かない）。
      answerToken（1表示ごとの一意キー）を渡すと、同じ回答の二重記録
      （連打・二重イベント）を弾く。トークンなしの呼び出しは従来どおり。 */
-  const MODES = ["quiz", "card", "cloze", "calc", "history"]; // quiz=4択 / card=一問一答 / cloze=長文穴埋め / calc=計算練習 / history=資料読み取り
+  const MODES = ["quiz", "card", "cloze", "calc", "history", "personal"]; // quiz=4択 / card=一問一答 / cloze=長文穴埋め / calc=計算練習 / history=資料読み取り
   function recordAnswer(state, qid, correct, nowISO, answerToken, opts) {
     if (answerToken) {
       state.processedTokens = state.processedTokens || [];
@@ -249,7 +250,7 @@
   /* ===== まちがいノート（既存の学習記録から導出。二重管理しない） =====
      登録は recordAnswer の誤答がそのまま効く（4択の誤答／一問一答の「もう一度」／穴埋めの「もう一度」）。
      克服 = 誤答経験があり、その後2回連続正解。再度間違えると streak が 0 に戻り自動で未克服へ戻る。 */
-  /* ===== 歴史 資料読み取り（history_sources.json。650問・355項目とは別集計） ===== */
+  /* ===== 歴史 資料読み取り（history_sources.json。800問・430項目とは別集計） ===== */
   function historyStats(sources, state) {
     let total = 0, learned = 0, mastered = 0; const rows = [];
     for (const s of sources || []) {
@@ -285,6 +286,12 @@
         if (!found) continue;
         entries.push({ kind: "history", id, subject: "rekishi", unit: found.s.title, question: found.q.question,
           answer: found.q.answer, explanation: found.q.explanation, mnemonic: "", sourceId: found.s.id, ...base });
+      } else if (id.startsWith("my-")) {
+        const item = (state.personal || []).find((x) => x.id === id);
+        if (!item) continue;
+        entries.push({ kind: "personal", id, subject: "personal", unit: item.kind === "test" ? "テストから" : "教科書から",
+          question: item.kind === "cloze" ? item.text.replace(item.answer, "（　）") : item.text,
+          answer: item.answer, explanation: "", mnemonic: "", personalKind: item.kind, draft: false, ...base });
       } else if (id.includes("#")) {
         const [pid, key] = id.split("#");
         const p = (passages || []).find((x) => x.id === pid);
@@ -300,6 +307,14 @@
           calcNote: (state.calcNotes || {})[id] || null,
           stepExpression: step ? step.expression : null, stepFormula: step ? step.formula : null, ...base });
       }
+    }
+    for (const item of state.personal || []) {
+      if (!item.draft) continue;
+      if (entries.some((e) => e.id === item.id)) continue;
+      entries.push({ kind: "personal", id: item.id, subject: "personal", unit: item.kind === "test" ? "テストから" : "教科書から",
+        question: item.kind === "cloze" ? item.text.replace(item.answer, "（　）") : item.text,
+        answer: item.answer || "", explanation: "", mnemonic: "", personalKind: item.kind, draft: true,
+        wrong: 0, streak: 0, overcome: false, lastWrongAt: item.createdAt || null, modes: [] });
     }
     entries.sort((a, b) => String(b.lastWrongAt || "").localeCompare(String(a.lastWrongAt || "")));
     return entries;
@@ -436,7 +451,7 @@
       accuracy: attempts ? correct / attempts : 0,
       byStatus, byMode, groupTotal: groups.length, groupByStatus,
       overcomeCount: overcome,
-      cumulativeMasteredCount: groupByStatus.mastered, // 累計習得数（項目ベース、全355項目）
+      cumulativeMasteredCount: groupByStatus.mastered, // 累計習得数（項目ベース、全430項目）
       newlyMasteredCount: groups.filter((g) => {
         const dates = g.map((q) => (state.perQuestion[q.id] || {}).firstMasteredAt);
         if (dates.some((d) => !d)) return false; // 初回日が不明な項目は推定加算しない
@@ -464,6 +479,7 @@
     if (Array.isArray(raw.history)) s.history = raw.history;
     if (Array.isArray(raw.processedTokens)) s.processedTokens = raw.processedTokens;
     if (raw.calcNotes && typeof raw.calcNotes === "object" && !Array.isArray(raw.calcNotes)) s.calcNotes = raw.calcNotes;
+    if (Array.isArray(raw.personal)) s.personal = raw.personal.filter((x) => x && typeof x.id === "string" && x.id.startsWith("my-") && (x.kind === "cloze" || x.kind === "test") && typeof x.text === "string");
     s.settings = normalizeSettings(raw.settings);
     return s; // raw.profile は移行しない（廃止）
   }

@@ -111,6 +111,8 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="btn-calc">計算練習（物理）</button>
 <button id="btn-dict">公式辞典</button>
 <button id="btn-history">資料読み取り（歴史）</button>
+<button id="btn-add">撮って追加（教科書・テスト）</button>
+<button id="btn-prevq">わたしの問題を復習</button>
 </div>
 </div>
 
@@ -121,6 +123,8 @@ body.tabbing .wrap{padding-bottom:104px}
 <button class="primary" id="btn-review-start">復習をはじめる（期限の来た問題）</button>
 <button id="btn-weak-start">苦手問題だけを解く</button>
 <button id="btn-mistakes2">まちがいノートを開く</button>
+<div id="rv-personal" style="font-size:14px;margin-top:10px"></div>
+<button id="btn-prevq2">わたしの問題を復習</button>
 <div style="font-size:13px;color:#333;margin-top:6px">まちがいノートでは、間違えた問題だけの再テストや、選択肢なしの復習もできるよ。</div>
 </div>
 </div>
@@ -137,7 +141,7 @@ body.tabbing .wrap{padding-bottom:104px}
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
-<div style="font-size:12px;color:#333">問題（650問）と習得項目（355項目）は分けて数えています</div>
+<div style="font-size:12px;color:#333">問題（800問）と習得項目（430項目）は分けて数えています</div>
 <div id="unitmap" style="font-size:13px"></div>
 </div>
 </div>
@@ -280,9 +284,51 @@ body.tabbing .wrap{padding-bottom:104px}
 </div>
 <div id="h-credit" style="font-size:12px;color:#333;margin-top:8px"></div>
 <div id="h-questions"></div>
+<div class="meta" style="margin-top:12px"><button id="h-prev" style="width:auto;padding:8px 18px;min-height:44px">← 前の問題</button><span id="h-prog" style="font-weight:800"></span><button id="h-next" style="width:auto;padding:8px 18px;min-height:44px">次の問題 →</button></div>
+<div id="h-dots" style="font-size:13px;margin-top:6px"></div>
 <button id="h-reset">この資料を最初から解き直す</button>
 </div>
 <button id="h-back">ホームへ戻る</button>
+</div>
+
+<div id="addq" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:19px">問題をつくる</div>
+<div class="meta" style="margin-top:8px"><button id="add-kind-text" style="width:auto;padding:8px 16px;min-height:44px">教科書・プリント</button><button id="add-kind-test" style="width:auto;padding:8px 16px;min-height:44px">テスト</button></div>
+<div style="font-size:13px;color:#333;margin-top:6px" id="add-guide"></div>
+<label>写真から読み取る（端末内OCR・外部送信なし）</label>
+<input type="file" id="add-photo" accept="image/*">
+<div id="add-ocr-status" style="font-size:13px;margin-top:4px"></div>
+<div id="add-target-row" class="hidden"><label>読み取り結果の入先</label><select id="add-target"><option value="text">問題文</option><option value="answer">正答</option></select></div>
+<label id="add-text-label">文章</label>
+<textarea id="add-text" rows="5" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2.6px solid var(--ink);border-radius:14px;background:#fff"></textarea>
+<div id="add-pick-row"><button id="add-pick">文章の中で選んだ言葉を答えにする</button>
+<div style="font-size:12px;color:#333">文章の一部を指でなぞって選んでから押してね</div></div>
+<label id="add-answer-label">答えの言葉</label>
+<input type="text" id="add-answer" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2.6px solid var(--ink);border-radius:14px;background:#fff">
+<div id="add-preview" style="font-size:15px;margin-top:10px"></div>
+<button class="primary" id="add-save">保存する</button>
+<button id="add-cancel">やめる</button>
+</div>
+<div class="card">
+<div style="font-weight:800;font-size:17px">つくった問題</div>
+<div id="add-list" style="font-size:14px"></div>
+</div>
+<button id="add-back">ホームへ戻る</button>
+</div>
+
+<div id="prevq" class="hidden">
+<div class="card">
+<div style="font-weight:800;font-size:19px">わたしの問題</div>
+<div id="pv-prog" style="font-size:13px;color:#333;margin-top:4px"></div>
+<div id="pv-text" style="font-size:17px;margin-top:10px;white-space:pre-wrap"></div>
+<button id="pv-show" style="margin-top:12px">答えを見る</button>
+<div id="pv-answer" class="hidden" style="margin-top:10px">
+<div style="font-size:15px">答え：<strong id="pv-ans-text"></strong></div>
+<div class="meta" style="margin-top:10px"><button id="pv-ok" class="primary" style="flex:1">覚えた</button><button id="pv-ng" style="flex:1">もう一度</button></div>
+</div>
+</div>
+<button id="pv-quit">終わる</button>
 </div>
 
 <div id="zoom" class="hidden">
@@ -297,7 +343,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <label>科目</label><select id="sel-m-subject"><option value="">（全部）</option></select>
 <label>単元</label><select id="sel-m-unit"><option value="">（全部）</option></select>
 <label>モード</label>
-<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option><option value="calc">計算練習</option><option value="history">資料読み取り</option></select>
+<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option><option value="calc">計算練習</option><option value="history">資料読み取り</option><option value="personal">わたしの問題</option></select>
 <div class="zjudge">
 <button id="m-tab-open">未克服</button>
 <button id="m-tab-done">克服済み</button>
@@ -342,7 +388,7 @@ let lastNextAt = 0, lastCardAt = 0;
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
 const TAB_PANELS = ["home","tab-study","tab-review","tab-records","tab-settings"];
-const SESSION_SCREENS = ["intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result"];
+const SESSION_SCREENS = ["intro","lesson","quiz","cards","cloze","mistakes","calc","dict","history","result","addq","prevq"];
 function show(id){
 const isTab = TAB_PANELS.includes(id);
 [...TAB_PANELS, ...SESSION_SCREENS].forEach(x=>$(x).classList.toggle("hidden", x!==id));
@@ -361,6 +407,11 @@ const s = QuizCore.stats(DATA.questions, state);
 const due = QuizCore.buildSession(DATA.questions, state, "review", {count:15, nowISO:new Date().toISOString()}).length;
 $("st-due").textContent = due > 0 ? `復習期限 ${due}件以上` : "復習期限の来ている問題はありません";
 $("rv-due").textContent = due > 0 ? `復習期限の来ている問題が ${due}件以上あるよ` : "復習期限の来ている問題はありません";
+const pItems = state.personal || [];
+const pDue = pItems.filter(it=>!it.draft && (!state.perQuestion[it.id] || !state.perQuestion[it.id].nextReviewAt || state.perQuestion[it.id].nextReviewAt <= new Date().toISOString() || !state.perQuestion[it.id].attempts)).length;
+$("rv-personal").textContent = pItems.length ? `わたしの問題: 全${pItems.length}件（下書き${pItems.filter(it=>it.draft).length}件）／ 復習できるのは ${pDue}件` : "わたしの問題はまだありません（学習タブの「撮って追加」から作れるよ）";
+$("btn-prevq").textContent = `わたしの問題を復習（${pDue}件）`;
+$("btn-prevq2").textContent = `わたしの問題を復習（${pDue}件）`;
 $("st-summary").textContent = `学習済み${s.learned}問 ／ 正答率${Math.round(s.accuracy*100)}%（回答${s.attempts}回）`;
 $("cat-msg").textContent = s.today.goalAchieved? "今日の目標達成だね！": "まずは5問やってみよ！";
 $("g-goal").textContent = s.today.goalAchieved? `今日の目標（${s.today.goal}問）達成！🎉 このまま続けてもOK`: `今日の目標まであと${s.today.goal - s.today.answered}問（${s.today.answered}／${s.today.goal}問）`;
@@ -373,7 +424,7 @@ $("g-today").innerHTML = newList.length
 $("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
 $("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}（問ベース）`;
 $("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問 ／ 計算 ${s.byMode.calc.learned}問`;
-if(HSRC){ const hs = QuizCore.historyStats(HSRC, state); $("g-history").textContent = `資料読み取り（歴史）: 学習 ${hs.learned} ／ 全${hs.total}問 ・ 習得 ${hs.mastered}（650問とは別集計）`; }
+if(HSRC){ const hs = QuizCore.historyStats(HSRC, state); $("g-history").textContent = `資料読み取り（歴史）: 学習 ${hs.learned} ／ 全${hs.total}問 ・ 習得 ${hs.mastered}（800問とは別集計）`; }
 const nbAll = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
 $("btn-mistakes").textContent = `まちがいノート（未克服 ${nbAll.filter(e=>!e.overcome).length}件）`;
 const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
@@ -584,7 +635,7 @@ show("result");
 $("btn-cloze").addEventListener("click", ()=>startCloze(null));
 
 /* ===== 歴史 資料読み取り ===== */
-let hSrcIdx = 0, hAnswered = {}; // hAnswered: qid -> {chosen, correct}
+let hSrcIdx = 0, hQIdx = 0, hAnswered = {}; // hAnswered: qid -> {chosen, correct}
 function hSource(){ return HSRC[hSrcIdx]; }
 function openHistory(){
 if(!HSRC){ alert("資料データが読み込めていません"); return; }
@@ -601,9 +652,17 @@ $("h-credit").innerHTML = "";
 const cr = document.createElement("div"); cr.textContent = "出典: " + s.credit; $("h-credit").appendChild(cr);
 const link = document.createElement("a"); link.href = s.sourceUrl; link.target = "_blank"; link.rel = "noopener"; link.textContent = "掲載元ページを開く"; $("h-credit").appendChild(link);
 if(s.extra){ const ex = document.createElement("div"); const a2 = document.createElement("a"); a2.href = s.extra; a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = "関連資料（訂正文など）"; ex.appendChild(a2); $("h-credit").appendChild(ex); }
+hQIdx = 0;
+renderHistoryQuestion();
+}
+function renderHistoryQuestion(){
+const s = hSource(); const q = s.questions[hQIdx];
+$("h-prog").textContent = `問題 ${hQIdx + 1} / ${s.questions.length}`;
+$("h-prev").disabled = hQIdx === 0;
+$("h-next").disabled = hQIdx === s.questions.length - 1;
+$("h-dots").textContent = s.questions.map((x,i)=> hAnswered[x.id] ? (hAnswered[x.id].correct ? "⭕" : "❌") : (i === hQIdx ? "👉" : "・")).join(" ");
 const wrap = $("h-questions"); wrap.innerHTML = "";
-for(const q of s.questions){
-const box = document.createElement("div"); box.className = "hq"; box.dataset.qid = q.id;
+const box = document.createElement("div"); box.className = "hq"; box.dataset.qid = q.id; box.style.marginTop = "4px";
 const focus = document.createElement("div"); focus.style.fontWeight = "800"; focus.textContent = q.focus; box.appendChild(focus);
 const qt = document.createElement("div"); qt.style.fontSize = "16px"; qt.textContent = q.question; box.appendChild(qt);
 const ch = document.createElement("div");
@@ -616,6 +675,11 @@ ch.appendChild(b);
 box.appendChild(ch);
 const fb = document.createElement("div"); fb.className = "h-fb"; fb.style.marginTop = "6px"; box.appendChild(fb);
 wrap.appendChild(box);
+const prev = hAnswered[q.id];
+if(prev){ // 移動して戻っても回答済みの状態を復元する（再記録はしない）
+for(const b of ch.querySelectorAll("button")){ b.disabled = true; if(b.dataset.value === q.answer) b.style.outline = "3px solid var(--accent)"; if(b.dataset.value === prev.chosen && !prev.correct) b.style.outline = "3px solid #c00"; }
+const head = document.createElement("div"); head.style.fontWeight = "800"; head.textContent = prev.correct ? "⭕ 正解" : `❌ 正解は「${q.answer}」`; fb.appendChild(head);
+const ex = document.createElement("div"); ex.className = "explain"; ex.textContent = q.explanation; fb.appendChild(ex);
 }
 }
 function hAnswer(q, btn, ch){
@@ -628,7 +692,10 @@ const fb = btn.closest(".hq").querySelector(".h-fb");
 fb.innerHTML = "";
 const head = document.createElement("div"); head.style.fontWeight = "800"; head.textContent = correct ? "⭕ 正解" : `❌ 正解は「${q.answer}」`; fb.appendChild(head);
 const ex = document.createElement("div"); ex.className = "explain"; ex.textContent = q.explanation; fb.appendChild(ex);
+$("h-dots").textContent = hSource().questions.map((x,i)=> hAnswered[x.id] ? (hAnswered[x.id].correct ? "⭕" : "❌") : (i === hQIdx ? "👉" : "・")).join(" ");
 }
+$("h-prev").addEventListener("click", ()=>{ if(hQIdx > 0){ hQIdx--; renderHistoryQuestion(); } });
+$("h-next").addEventListener("click", ()=>{ if(hQIdx < hSource().questions.length - 1){ hQIdx++; renderHistoryQuestion(); } });
 $("h-source").addEventListener("change", ()=>{ hSrcIdx = Number($("h-source").value); renderHistorySource(); });
 $("h-load").addEventListener("click", ()=>{
 const s = hSource(), img = $("h-img");
@@ -654,6 +721,161 @@ $("btn-quick5").addEventListener("click", ()=>{ $("sel-subject").value = ""; fil
 $("btn-review-start").addEventListener("click", ()=>{ $("sel-mode").value = "review"; startQuiz(); });
 $("btn-weak-start").addEventListener("click", ()=>{ $("sel-mode").value = "weak"; startQuiz(); });
 $("btn-mistakes2").addEventListener("click", ()=>show("mistakes"));
+
+/* ===== わたしの問題（教科書・テスト取り込み／端末内OCR） ===== */
+let addKind = "text", addEditId = null, ocrWorkerPromise = null;
+function personalItems(){ return state.personal || []; }
+function personalDueCount(){
+const now = new Date().toISOString();
+return personalItems().filter(it=>!it.draft && (!state.perQuestion[it.id] || !state.perQuestion[it.id].nextReviewAt || state.perQuestion[it.id].nextReviewAt <= now)).length;
+}
+function openAdd(kind){
+addKind = kind || "text"; addEditId = null;
+$("add-text").value = ""; $("add-answer").value = ""; $("add-photo").value = ""; $("add-ocr-status").textContent = ""; $("add-preview").textContent = "";
+syncAddKind(); renderAddList(); show("addq");
+}
+function syncAddKind(){
+$("add-kind-text").style.outline = addKind === "text" ? "3px solid var(--accent)" : "";
+$("add-kind-test").style.outline = addKind === "test" ? "3px solid var(--accent)" : "";
+$("add-guide").textContent = addKind === "text"
+  ? "教科書やプリントの文章を取り込んで、答えになる言葉を隠した穴埋めをつくるよ。写真の読み取りは端末の中だけで処理して、画像は保存しないよ。"
+  : "返却されたテストで間違えた問題を登録するよ。正答がわからない時は空のまま保存すると下書きになって、採点対象にはならないよ。";
+$("add-text-label").textContent = addKind === "text" ? "文章" : "問題文";
+$("add-answer-label").textContent = addKind === "text" ? "答えの言葉" : "正答（わからなければ空でOK＝下書き）";
+$("add-pick-row").style.display = addKind === "text" ? "" : "none";
+$("add-target-row").classList.toggle("hidden", addKind !== "test");
+updateAddPreview();
+}
+function updateAddPreview(){
+const text = $("add-text").value, ans = $("add-answer").value.trim();
+if(addKind === "text" && text && ans && text.includes(ans)) $("add-preview").textContent = "プレビュー: " + text.replace(ans, "（　）");
+else if(addKind === "text" && text && ans) $("add-preview").textContent = "※ 答えの言葉が文章の中に見つからないよ";
+else $("add-preview").textContent = "";
+}
+$("add-text").addEventListener("input", updateAddPreview);
+$("add-answer").addEventListener("input", updateAddPreview);
+$("add-kind-text").addEventListener("click", ()=>{ addKind = "text"; syncAddKind(); });
+$("add-kind-test").addEventListener("click", ()=>{ addKind = "test"; syncAddKind(); });
+$("add-pick").addEventListener("click", ()=>{
+const ta = $("add-text"), s = ta.selectionStart, e = ta.selectionEnd;
+if(s === e || s == null){ alert("先に文章の中で答えにしたい言葉を選んでね"); return; }
+$("add-answer").value = ta.value.slice(s, e).trim(); updateAddPreview();
+});
+function renderAddList(){
+const list = $("add-list"); list.innerHTML = "";
+const items = personalItems();
+if(!items.length){ list.textContent = "まだありません"; return; }
+for(const it of items){
+const row = document.createElement("div"); row.style.marginTop = "8px"; row.dataset.pid = it.id;
+const label = document.createElement("div");
+label.textContent = (it.kind === "test" ? "【テスト】" : "【教科書】") + (it.draft ? "（下書き）" : "") + " " + (it.kind === "cloze" || it.kind === "text" ? it.text.replace(it.answer || "＠", "（　）") : it.text);
+row.appendChild(label);
+const btns = document.createElement("div"); btns.className = "meta";
+const eb = document.createElement("button"); eb.textContent = "編集"; eb.style.width = "auto"; eb.style.padding = "6px 14px"; eb.style.minHeight = "40px";
+eb.addEventListener("click", ()=>editPersonal(it.id));
+const db = document.createElement("button"); db.textContent = "削除"; db.style.width = "auto"; db.style.padding = "6px 14px"; db.style.minHeight = "40px";
+db.addEventListener("click", ()=>{ if(confirm("この問題を削除しますか？（学習履歴は残ります）")){ state.personal = personalItems().filter(x=>x.id !== it.id); persist(); renderAddList(); renderHome(); } });
+btns.appendChild(eb); btns.appendChild(db); row.appendChild(btns); list.appendChild(row);
+}
+}
+function editPersonal(id){
+const it = personalItems().find(x=>x.id === id); if(!it) return;
+addEditId = id; addKind = it.kind === "test" ? "test" : "text";
+$("add-text").value = it.text; $("add-answer").value = it.answer || "";
+syncAddKind(); show("addq");
+}
+$("add-save").addEventListener("click", ()=>{
+const text = $("add-text").value.trim(), ans = $("add-answer").value.trim();
+if(!text){ alert("文章・問題文を入れてね"); return; }
+if(addKind === "text"){
+  if(!ans){ alert("答えの言葉を入れてね（文章の中で選ぶか、直接入力）"); return; }
+  if(!text.includes(ans)){ alert("答えの言葉が文章の中に見つからないよ"); return; }
+}
+const now = new Date().toISOString();
+if(addEditId){
+  const it = personalItems().find(x=>x.id === addEditId); if(!it) return;
+  const wasDraft = it.draft;
+  it.text = text; it.answer = ans; it.draft = addKind === "test" && !ans;
+  if(wasDraft && !it.draft && !it.registered){ QuizCore.recordAnswer(state, it.id, false, undefined, `my-reg-${it.id}-${Date.now()}`, { mode: "personal" }); it.registered = true; }
+  addEditId = null;
+} else {
+  const it = { id: `my-${Date.now()}`, kind: addKind === "test" ? "test" : "cloze", text, answer: ans, draft: addKind === "test" && !ans, registered: false, createdAt: now };
+  state.personal = [...personalItems(), it];
+  if(it.kind === "test" && !it.draft){ QuizCore.recordAnswer(state, it.id, false, undefined, `my-reg-${it.id}-${Date.now()}`, { mode: "personal" }); it.registered = true; }
+}
+persist(); $("add-text").value = ""; $("add-answer").value = ""; updateAddPreview(); renderAddList(); renderHome();
+alert("保存しました");
+});
+$("add-cancel").addEventListener("click", ()=>{ addEditId = null; show("home"); });
+$("add-back").addEventListener("click", ()=>show("home"));
+$("btn-add").addEventListener("click", ()=>openAdd("text"));
+
+/* 端末内OCR（Tesseract.jsを ocr/ から遅延読み込み。画像は端末外に出ない） */
+function ocrPostprocess(s){
+const circled = {"①":"1","②":"2","③":"3","④":"4","⑤":"5","⑥":"6","⑦":"7","⑧":"8","⑨":"9","⑩":"10","⑪":"11","⑫":"12","⑬":"13","⑭":"14","⑮":"15","⑯":"16","⑰":"17","⑱":"18","⑲":"19","⑳":"20"};
+return s.replace(/[①-⑳]/g, c=>circled[c] || c)
+  .replace(/([^\x00-\x7F]) +(?=[^\x00-\x7F])/g, "$1")
+  .replace(/ +([^\x00-\x7F])/g, "$1")
+  .replace(/[ \t]+/g, " ")
+  .replace(/\n{3,}/g, "\n\n")
+  .trim();
+}
+async function ocrImageToText(source){
+if(!window.Tesseract){
+  await new Promise((res, rej)=>{ const sc = document.createElement("script"); sc.src = "ocr/tesseract.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+}
+if(!ocrWorkerPromise){
+  ocrWorkerPromise = Tesseract.createWorker("jpn", 1, { workerPath: "ocr/worker.min.js", corePath: "ocr/", langPath: "ocr/", gzip: true, cacheMethod: "none" });
+}
+const worker = await ocrWorkerPromise;
+const { data } = await worker.recognize(source);
+return ocrPostprocess(data.text);
+}
+window.__ocrImageToText = ocrImageToText; // 検証用
+$("add-photo").addEventListener("change", async ()=>{
+const file = $("add-photo").files[0]; if(!file) return;
+$("add-ocr-status").textContent = "読み取り中…（端末内で処理しています。写真は保存されません）";
+try {
+  const text = await ocrImageToText(file);
+  if(addKind === "test" && $("add-target").value === "answer") $("add-answer").value = text.replace(/\n/g, " ");
+  else $("add-text").value = text;
+  updateAddPreview();
+  $("add-ocr-status").textContent = "読み取りました。数字・単位・記号は間違いやすいので、保存前に直してね";
+} catch(e) {
+  $("add-ocr-status").textContent = "読み取れませんでした。写真の文字をコピーして貼るか、手入力してね";
+}
+});
+
+/* わたしの問題の復習（自己判定） */
+let pvQueue = [], pvIdx = 0;
+function openPersonalReview(onlyId){
+const now = new Date().toISOString();
+let items = personalItems().filter(it=>!it.draft);
+if(onlyId) items = items.filter(it=>it.id === onlyId);
+else items = items.filter(it=>{ const pq = state.perQuestion[it.id]; return !pq || !pq.nextReviewAt || pq.nextReviewAt <= now || !pq.attempts; });
+if(!items.length){ alert("いま復習できる問題がありません"); return; }
+pvQueue = items; pvIdx = 0; renderPv(); show("prevq");
+}
+function renderPv(){
+const it = pvQueue[pvIdx]; if(!it){ show("home"); return; }
+$("pv-prog").textContent = `${pvIdx + 1} / ${pvQueue.length}問`;
+$("pv-text").textContent = it.kind === "cloze" ? it.text.replace(it.answer, "（　）") : it.text;
+$("pv-answer").classList.add("hidden"); $("pv-show").classList.remove("hidden");
+$("pv-ans-text").textContent = it.answer;
+setCatPose($("cat-view"), "read");
+}
+$("pv-show").addEventListener("click", ()=>{ $("pv-answer").classList.remove("hidden"); $("pv-show").classList.add("hidden"); });
+function pvJudge(ok){
+const it = pvQueue[pvIdx];
+QuizCore.recordAnswer(state, it.id, ok, undefined, `my-${it.id}-${Date.now()}`, { mode: "personal" }); persist();
+pvIdx++; if(pvIdx >= pvQueue.length){ renderHome(); show("home"); } else renderPv();
+}
+$("pv-ok").addEventListener("click", ()=>pvJudge(true));
+$("pv-ng").addEventListener("click", ()=>pvJudge(false));
+$("pv-quit").addEventListener("click", ()=>{ renderHome(); show("home"); });
+$("btn-prevq").addEventListener("click", ()=>openPersonalReview());
+$("btn-prevq2").addEventListener("click", ()=>openPersonalReview());
+
 
 /* ===== 物理 計算練習・公式辞典 ===== */
 const SYMBOL_READ = {"E":"イー","m":"エム","g":"ジー","h":"エイチ","s":"エス","v":"ブイ","v₀":"ブイゼロ","t":"ティー","a":"エー","F":"エフ","W":"ダブリュー","K":"ケー","Q":"キュー","c":"シー","ΔT":"デルタティー","f":"エフ","λ":"ラムダ","n":"エヌ","L":"エル","I":"アイ","V":"ブイ","R":"アール","P":"ピー"};
@@ -773,7 +995,7 @@ function mEntriesFiltered(){
 const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
 const subj = $("sel-m-subject").value, unit = $("sel-m-unit").value, mode = $("sel-m-mode").value;
 return all.filter(e => (mTab === "open" ? !e.overcome : e.overcome)
-  && (!subj || e.subject === subj) && (!unit || e.unit === unit) && (!mode || e.modes.includes(mode)));
+  && (!subj || e.subject === subj) && (!unit || e.unit === unit) && (!mode || e.modes.includes(mode) || (mode === "personal" && e.kind === "personal")));
 }
 function renderMistakes(){
 const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
@@ -788,7 +1010,7 @@ const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
 for(const e of items){
 const box = document.createElement("div"); box.className = "explain"; box.style.marginTop = "12px"; box.dataset.eid = e.id;
 const head = document.createElement("div"); head.style.fontWeight = "800";
-head.textContent = e.kind === "cloze" ? `【穴埋め】${e.title}` : e.question;
+head.textContent = (e.kind === "cloze" ? `【穴埋め】${e.title}` : e.question) + (e.draft ? "（下書き：正答が未登録）" : "");
 box.appendChild(head);
 const meta = document.createElement("div"); meta.style.fontSize = "12px"; meta.style.color = "#333";
 meta.textContent = `${subjName[e.subject] || e.subject}｜${e.unit}｜誤答 ${e.wrong}回｜最終誤答 ${e.lastWrongAt ? QuizCore.jstDateStr(e.lastWrongAt) : "—"}｜${e.overcome ? "克服済み" : `克服まであと${Math.max(0, 2 - e.streak)}回`}`;

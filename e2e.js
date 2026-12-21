@@ -39,7 +39,7 @@
       return;
     }
     const ready = await waitFor(() => typeof DATA !== "undefined" && DATA && document.querySelectorAll("#sel-subject option").length === 3);
-    check("data-loaded-650", ready && DATA.questions.length === 650, `ready=${ready}`);
+    check("data-loaded-800", ready && DATA.questions.length === 800, `ready=${ready}`);
     if (!ready) { render(); return; }
 
     if (phase === "1") {
@@ -130,7 +130,7 @@
       check("due-natural-when-zero", document.getElementById("st-due").textContent.includes("ありません"), document.getElementById("st-due").textContent);
       check("default-count-5", document.getElementById("sel-count").value === "5", document.getElementById("sel-count").value);
       check("default-cloze-level-1", document.getElementById("sel-cloze-level").value === "1", document.getElementById("sel-cloze-level").value);
-      check("total-not-emphasized", !document.getElementById("st-summary").textContent.includes("全650"), document.getElementById("st-summary").textContent);
+      check("total-not-emphasized", !document.getElementById("st-summary").textContent.includes("全800"), document.getElementById("st-summary").textContent);
       // 1セッション回して結果画面と再挑戦を確認
       document.getElementById("sel-count").value = "5";
       document.getElementById("btn-start").click();
@@ -249,8 +249,8 @@
       // --- 資料読み取り: 画像表示（成功か代替導線）・回答・連打防止・拡大・ノート分離 ---
       document.getElementById("btn-history").click();
       await waitFor(() => !document.getElementById("history").classList.contains("hidden"));
-      check("hist-opened", document.querySelectorAll("#h-questions .hq").length === 5, `n=${document.querySelectorAll("#h-questions .hq").length}`);
-      check("hist-choices-shuffled-or-not", document.querySelectorAll("#h-questions .hq .choice").length === 20);
+      check("hist-opened", document.querySelectorAll("#h-questions .hq").length === 1 && document.getElementById("h-prog").textContent.includes("/ 5"), `prog=${document.getElementById("h-prog").textContent}`);
+      check("hist-choices-shuffled-or-not", document.querySelectorAll("#h-questions .hq .choice").length === 4);
       document.getElementById("h-load").click();
       await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden") || !document.getElementById("h-fallback").classList.contains("hidden"), 6000).catch(() => {});
       const imgShown = !document.getElementById("h-imgwrap").classList.contains("hidden");
@@ -278,7 +278,9 @@
       check("hist-answer-recorded", state.history.filter(h => h.mode === "history").length === histBefore + 1 && hq1.querySelector(".h-fb").textContent.includes("正解"), hq1.querySelector(".h-fb").textContent.slice(0, 30));
       hq1.querySelectorAll(".choice")[0].click(); await sleep(60); // 連打しても二重記録しない
       check("hist-no-double-record", state.history.filter(h => h.mode === "history").length === histBefore + 1);
-      const hq2 = document.querySelectorAll("#h-questions .hq")[1];
+      document.getElementById("h-next").click(); await sleep(60);
+      check("hist-pager-next", document.getElementById("h-prog").textContent.includes("問題 2"));
+      const hq2 = document.querySelector("#h-questions .hq");
       const wrongBtn = [...hq2.querySelectorAll(".choice")].find(b => b.dataset.value !== HSRC[0].questions[1].answer);
       wrongBtn.click(); await sleep(60);
       check("hist-wrong-recorded", state.history.filter(h => h.mode === "history" && !h.correct).length >= 1);
@@ -297,7 +299,7 @@
       for (let i = 0; i < HSRC.length; i++) {
         const sel = document.getElementById("h-source"); sel.value = String(i); sel.dispatchEvent(new Event("change"));
         const n = document.querySelectorAll("#h-questions .hq").length;
-        if (n !== HSRC[i].questions.length) allSrcOk = false;
+        if (n !== 1 || !document.getElementById("h-prog").textContent.includes("/ " + HSRC[i].questions.length)) allSrcOk = false;
         HSRC[i].image = "assets/white.png"; // 経路確認用（原本データは不変）
         document.getElementById("h-source").dispatchEvent(new Event("change"));
         document.getElementById("h-load").click();
@@ -314,6 +316,46 @@
       check("hist-all6-render", allSrcOk);
       check("hist-all6-load-zoom", allLoadOk);
       document.getElementById("h-back").click();
+
+      // --- わたしの問題: 教科書→穴埋め作成・テスト登録・下書き・復習・OCR ---
+      window.alert = () => {};
+      document.getElementById("btn-add").click();
+      await waitFor(() => !document.getElementById("addq").classList.contains("hidden"));
+      const ta = document.getElementById("add-text");
+      ta.value = "物体の位置エネルギーは高さに比例する";
+      ta.setSelectionRange(11, 13); // 「高さ」を選択
+      document.getElementById("add-pick").click();
+      check("personal-pick-answer", document.getElementById("add-answer").value === "高さ", document.getElementById("add-answer").value);
+      check("personal-preview-blank", document.getElementById("add-preview").textContent.includes("（　）"));
+      document.getElementById("add-save").click(); await sleep(80);
+      check("personal-cloze-saved", (state.personal || []).length === 1 && state.personal[0].kind === "cloze");
+      document.getElementById("add-kind-test").click();
+      document.getElementById("add-text").value = "江戸幕府を開いた人物はだれ？";
+      document.getElementById("add-answer").value = "徳川家康";
+      document.getElementById("add-save").click(); await sleep(80);
+      check("personal-test-saved", (state.personal || []).length === 2 && state.personal[1].registered === true);
+      document.getElementById("add-text").value = "下書きの問題";
+      document.getElementById("add-answer").value = "";
+      document.getElementById("add-save").click(); await sleep(80);
+      check("personal-draft-saved", (state.personal || []).length === 3 && state.personal[2].draft === true);
+      document.getElementById("add-back").click();
+      document.getElementById("btn-prevq").click();
+      await waitFor(() => !document.getElementById("prevq").classList.contains("hidden"));
+      check("personal-review-blank", document.getElementById("pv-text").textContent.includes("（　）"), document.getElementById("pv-text").textContent);
+      document.getElementById("pv-show").click();
+      document.getElementById("pv-ng").click(); await sleep(80); // もう一度→ノートへ
+      document.getElementById("pv-quit").click();
+      document.getElementById("btn-mistakes").click();
+      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
+      const pm = document.getElementById("sel-m-mode"); pm.value = "personal"; pm.dispatchEvent(new Event("change"));
+      const pEntries = [...document.querySelectorAll("#m-list .explain")].map(e => e.textContent).join(" ");
+      check("personal-notebook-entries", pEntries.includes("江戸幕府を開いた人物はだれ？") && pEntries.includes("比例する"), pEntries.slice(0, 80));
+      check("personal-notebook-draft-shown", pEntries.includes("下書き"));
+      pm.value = ""; pm.dispatchEvent(new Event("change"));
+      document.getElementById("m-back").click();
+      const ocrText = await window.__ocrImageToText("ocr-test.png");
+      check("ocr-ondevice-jpn", ocrText.includes("位置エネルギー") && ocrText.includes("高さ"), ocrText.slice(0, 60));
+      check("ocr-postprocess-number", ocrText.includes("9.8"), ocrText.slice(0, 80));
 
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
