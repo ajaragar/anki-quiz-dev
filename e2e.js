@@ -240,6 +240,50 @@
       check("calc-notebook-shows-note", document.getElementById("m-list").textContent.includes("前回のつまずき"), "");
       document.getElementById("m-back").click();
 
+      // --- 資料読み取り: 画像表示（成功か代替導線）・回答・連打防止・拡大・ノート分離 ---
+      document.getElementById("btn-history").click();
+      await waitFor(() => !document.getElementById("history").classList.contains("hidden"));
+      check("hist-opened", document.querySelectorAll("#h-questions .hq").length === 5, `n=${document.querySelectorAll("#h-questions .hq").length}`);
+      check("hist-choices-shuffled-or-not", document.querySelectorAll("#h-questions .hq .choice").length === 20);
+      document.getElementById("h-load").click();
+      await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden") || !document.getElementById("h-fallback").classList.contains("hidden"), 6000).catch(() => {});
+      const imgShown = !document.getElementById("h-imgwrap").classList.contains("hidden");
+      check("hist-image-or-fallback", imgShown || !document.getElementById("h-fallback").classList.contains("hidden"), imgShown ? "image" : "fallback");
+      if (imgShown) {
+        document.getElementById("h-zoom").click(); await sleep(100);
+        check("hist-zoom-open", !document.getElementById("zoom").classList.contains("hidden"));
+        document.getElementById("zoom-close").click();
+        check("hist-zoom-close", document.getElementById("zoom").classList.contains("hidden"));
+      } else { check("hist-zoom-skipped-fallback", true); }
+      // 成功パスの確認: ローカル画像に差し替えて onload→表示→拡大→閉じる を検証（外部画像はこの検証環境から到達不可のため）
+      HSRC[0].image = "assets/white.png";
+      document.getElementById("h-source").dispatchEvent(new Event("change"));
+      document.getElementById("h-load").click();
+      await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden"), 4000).catch(() => {});
+      check("hist-image-onload-path", !document.getElementById("h-imgwrap").classList.contains("hidden"));
+      document.getElementById("h-zoom").click(); await sleep(100);
+      check("hist-zoom-open-local", !document.getElementById("zoom").classList.contains("hidden") && getComputedStyle(document.getElementById("zoom")).display !== "none");
+      document.getElementById("zoom-close").click();
+      check("hist-zoom-close-local", getComputedStyle(document.getElementById("zoom")).display === "none");
+      const hq1 = document.querySelectorAll("#h-questions .hq")[0];
+      const ansVal = HSRC[0].questions[0].answer;
+      const histBefore = state.history.filter(h => h.mode === "history").length;
+      hq1.querySelector(`.choice[data-value="${ansVal}"]`).click(); await sleep(60);
+      check("hist-answer-recorded", state.history.filter(h => h.mode === "history").length === histBefore + 1 && hq1.querySelector(".h-fb").textContent.includes("正解"), hq1.querySelector(".h-fb").textContent.slice(0, 30));
+      hq1.querySelectorAll(".choice")[0].click(); await sleep(60); // 連打しても二重記録しない
+      check("hist-no-double-record", state.history.filter(h => h.mode === "history").length === histBefore + 1);
+      const hq2 = document.querySelectorAll("#h-questions .hq")[1];
+      const wrongBtn = [...hq2.querySelectorAll(".choice")].find(b => b.dataset.value !== HSRC[0].questions[1].answer);
+      wrongBtn.click(); await sleep(60);
+      check("hist-wrong-recorded", state.history.filter(h => h.mode === "history" && !h.correct).length >= 1);
+      document.getElementById("h-back").click();
+      document.getElementById("btn-mistakes").click();
+      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
+      const hm = document.getElementById("sel-m-mode"); hm.value = "history"; hm.dispatchEvent(new Event("change"));
+      check("hist-notebook-entry", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes(HSRC[0].questions[1].question)), "");
+      hm.value = ""; hm.dispatchEvent(new Event("change"));
+      document.getElementById("m-back").click();
+
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;

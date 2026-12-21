@@ -69,7 +69,7 @@
   /* 1回答を記録し、習得状況・復習予定を更新する（報酬は付かない）。
      answerToken（1表示ごとの一意キー）を渡すと、同じ回答の二重記録
      （連打・二重イベント）を弾く。トークンなしの呼び出しは従来どおり。 */
-  const MODES = ["quiz", "card", "cloze", "calc"]; // quiz=4択クイズ / card=一問一答 / cloze=長文穴埋め / calc=計算練習
+  const MODES = ["quiz", "card", "cloze", "calc", "history"]; // quiz=4択 / card=一問一答 / cloze=長文穴埋め / calc=計算練習 / history=資料読み取り
   function recordAnswer(state, qid, correct, nowISO, answerToken, opts) {
     if (answerToken) {
       state.processedTokens = state.processedTokens || [];
@@ -249,7 +249,23 @@
   /* ===== まちがいノート（既存の学習記録から導出。二重管理しない） =====
      登録は recordAnswer の誤答がそのまま効く（4択の誤答／一問一答の「もう一度」／穴埋めの「もう一度」）。
      克服 = 誤答経験があり、その後2回連続正解。再度間違えると streak が 0 に戻り自動で未克服へ戻る。 */
-  function mistakeNotebook(questions, passages, state, steps) {
+  /* ===== 歴史 資料読み取り（history_sources.json。650問・355項目とは別集計） ===== */
+  function historyStats(sources, state) {
+    let total = 0, learned = 0, mastered = 0; const rows = [];
+    for (const s of sources || []) {
+      const row = { sourceId: s.id, title: s.title, total: s.questions.length, learned: 0, mastered: 0 };
+      for (const q of s.questions) {
+        const pq = state.perQuestion[q.id];
+        if (pq && pq.attempts) row.learned++;
+        if (masteryStatus(pq) === "mastered") row.mastered++;
+      }
+      total += row.total; learned += row.learned; mastered += row.mastered;
+      rows.push(row);
+    }
+    return { total, learned, mastered, rows };
+  }
+
+  function mistakeNotebook(questions, passages, state, steps, histSources) {
     const lastWrongAt = new Map(); const wrongModes = new Map();
     for (const h of state.history) {
       if (h.correct) continue;
@@ -263,7 +279,13 @@
       if (!pq || !pq.wrong) continue;
       const base = { wrong: pq.wrong, streak: pq.streak || 0, overcome: (pq.streak || 0) >= 2,
         lastWrongAt: lastWrongAt.get(id) || pq.lastAnsweredAt || null, modes: [...(wrongModes.get(id) || [])] };
-      if (id.includes("#")) {
+      if (id.startsWith("hist-")) {
+        let found = null;
+        for (const s of histSources || []) { const q = s.questions.find((x) => x.id === id); if (q) { found = { s, q }; break; } }
+        if (!found) continue;
+        entries.push({ kind: "history", id, subject: "rekishi", unit: found.s.title, question: found.q.question,
+          answer: found.q.answer, explanation: found.q.explanation, mnemonic: "", sourceId: found.s.id, ...base });
+      } else if (id.includes("#")) {
         const [pid, key] = id.split("#");
         const p = (passages || []).find((x) => x.id === pid);
         const b = p && p.blanks.find((x) => x.key === key);
@@ -492,7 +514,7 @@
     jstReviewDateISO, migrateState, normalizeSettings, setSettings,
     DAILY_GOAL, jstDateStr, masteryStatus, pairGroups, groupStatus, buildRetrySession, unitMap, MODES,
     parsePassageText, chooseClozeBlanks, clozeHint, clozeStats, mistakeNotebook,
-    evalExpr, gradeCalc, recordCalcResult };
+    evalExpr, gradeCalc, recordCalcResult, historyStats };
   if (typeof module !== "undefined" && module.exports) module.exports = QuizCore;
   global.QuizCore = QuizCore;
 })(typeof window !== "undefined" ? window : globalThis);
