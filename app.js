@@ -150,7 +150,7 @@
     } else if (mode === "weak") {
       pool = pool.filter((q) => {
         const pq = state.perQuestion[q.id];
-        return pq && pq.wrong > 0;
+        return pq && pq.wrong > 0 && pq.streak < 2;
       }).sort((a, b) => {
         const pa = state.perQuestion[a.id], pb = state.perQuestion[b.id];
         return (pb.wrong / pb.attempts) - (pa.wrong / pa.attempts) || pb.wrong - pa.wrong;
@@ -277,7 +277,7 @@
   function mistakeNotebook(questions, passages, state, steps, histSources) {
     const lastWrongAt = new Map(); const wrongModes = new Map();
     for (const h of state.history) {
-      if (h.correct) continue;
+      if (h.correct || h.revealed) continue;
       lastWrongAt.set(h.id, h.at);
       if (h.mode) { if (!wrongModes.has(h.id)) wrongModes.set(h.id, new Set()); wrongModes.get(h.id).add(h.mode); }
     }
@@ -315,14 +315,6 @@
           calcNote: (state.calcNotes || {})[id] || null,
           stepExpression: step ? step.expression : null, stepFormula: step ? step.formula : null, ...base });
       }
-    }
-    for (const item of state.personal || []) {
-      if (!item.draft) continue;
-      if (entries.some((e) => e.id === item.id)) continue;
-      entries.push({ kind: "personal", id: item.id, subject: "personal", unit: item.kind === "test" ? "テストから" : "教科書から",
-        question: item.kind === "cloze" ? item.text.replace(item.answer, "（　）") : item.text,
-        answer: item.answer || "", explanation: "", mnemonic: "", personalKind: item.kind, draft: true,
-        wrong: 0, streak: 0, overcome: false, lastWrongAt: item.createdAt || null, modes: [] });
     }
     entries.sort((a, b) => String(b.lastWrongAt || "").localeCompare(String(a.lastWrongAt || "")));
     return entries;

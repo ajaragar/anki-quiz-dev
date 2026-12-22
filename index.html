@@ -69,6 +69,18 @@ h1.title::after{content:'';display:block;background:var(--accent);width:46%;heig
 #tabbar button[aria-current="page"]{background:var(--bg);outline:2px solid var(--ink)}
 body.tabbing .wrap{padding-bottom:104px}
 .hq .choice{display:block;width:100%;text-align:left}
+#book,#rvplay{overflow-wrap:anywhere}
+#book .rvrow,#rvplay .rvrow{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#book .rvrow button,#rvplay .rvrow button{flex:1;min-width:0;padding:7px 1px;min-height:44px;box-shadow:1px 2px;border-radius:14px;font-size:14px}
+#book .rvrow:first-child button,#rvplay .rvrow:first-child button{flex:0 0 88px}
+#book .active{background:var(--bg)}
+#book article{padding:15px 0 8px;border-top:2px dashed #ccc;margin-top:16px}
+#book p,#rvplay p{font-size:17px;line-height:1.65;font-weight:650;margin:6px 0;white-space:pre-line}
+#book summary,#rvplay summary{padding:12px 0;cursor:pointer;font-size:14px}
+#book small,#rvplay small{font-weight:600;font-size:13px;color:#555}
+.rvans:not([hidden]){display:block;margin:12px 0;padding:12px;background:#fff0b9;border-radius:12px}
+#book img:not([hidden]),#rvplay img:not([hidden]){display:block;max-height:30vh;max-width:100%;margin:auto}
+#rvplay input,#rvplay select{width:100%;padding:12px;margin:5px 0;font-size:16px;border:2px solid;border-radius:10px}
 </style>
 </head>
 <body class="tabbing">
@@ -108,7 +120,6 @@ body.tabbing .wrap{padding-bottom:104px}
 <select id="sel-mode">
 <option value="unit">単元別</option>
 <option value="random">ランダム（科目内）</option>
-<option value="weak">苦手問題</option>
 <option value="unlearned">未学習</option>
 <option value="review">復習（期限が来た問題）</option>
 </select>
@@ -128,14 +139,11 @@ body.tabbing .wrap{padding-bottom:104px}
 
 <div id="tab-review" class="hidden">
 <div class="card">
-<div style="font-weight:800;font-size:17px">復習する</div>
-<div id="rv-due" style="font-size:14px;margin-top:4px"></div>
-<button class="primary" id="btn-review-start">復習をはじめる（期限の来た問題）</button>
-<button id="btn-weak-start">苦手問題だけを解く</button>
-<button id="btn-mistakes2">まちがいノートを開く</button>
-<div id="rv-personal" style="font-size:14px;margin-top:10px"></div>
-<button id="btn-prevq2">わたしの問題を復習</button>
-<div style="font-size:13px;color:#333;margin-top:6px">まちがいノートでは、間違えた問題だけの再テストや、選択肢なしの復習もできるよ。</div>
+<h2>今日のおすすめ</h2>
+<div id="rv-due"></div>
+<button id="btn-review-start" class="primary"></button>
+<button id="btn-mistakes2">まちがいノート</button>
+<div hidden><div id="rv-personal"></div><button id="btn-prevq2"></button></div>
 </div>
 </div>
 
@@ -392,29 +400,8 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="zoom-close" style="width:auto;padding:8px 22px;min-height:44px">閉じる</button>
 </div>
 
-<div id="mistakes" class="hidden">
-<div class="card">
-<div style="font-weight:800;font-size:19px">まちがいノート</div>
-<button id="m-filter-toggle" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px;margin-top:6px">絞り込み・条件を見る</button>
-<div id="m-filters" class="hidden">
-<div id="m-counts" style="font-size:14px;margin-top:2px"></div>
-<label>科目</label><select id="sel-m-subject"><option value="">（全部）</option></select>
-<label>単元</label><select id="sel-m-unit"><option value="">（全部）</option></select>
-<label>モード</label>
-<select id="sel-m-mode"><option value="">（全部）</option><option value="quiz">4択クイズ</option><option value="card">一問一答</option><option value="cloze">長文穴埋め</option><option value="calc">計算練習</option><option value="history">資料読み取り</option><option value="personal">わたしの問題</option></select>
-<div class="zjudge">
-<button id="m-tab-open">まだ残っている</button>
-<button id="m-tab-done">克服済み</button>
-</div>
-</div>
-<button id="m-sheet" style="width:auto;padding:6px 14px;min-height:40px;font-size:14px">赤シート: ON</button>
-<button class="primary" id="m-retest">表示中の問題だけで再テスト</button>
-<button id="m-retest-hide">選択肢なしで復習</button>
-<div id="m-list"></div>
-<div id="m-pager" class="meta" style="margin-top:10px"></div>
-</div>
-<button id="m-back">もどる</button>
-</div>
+<div id="mistakes" class="hidden"><div id="book" class="card"></div></div>
+<div id="rvplay" class="card hidden"></div>
 
 <div id="result" class="hidden">
 <div class="card">
@@ -460,16 +447,16 @@ function loadSavedSession(slot){ try{ return JSON.parse(localStorage.getItem(slo
 const $ = (id) => document.getElementById(id);
 function persist(){ QuizCore.saveState(localStorage, state);}
 const TAB_PANELS = ["home","tab-study","tab-review","tab-records","tab-settings"];
-const SESSION_SCREENS = ["lesson","quiz","cards","cloze","mistakes","calc","dict","history","result","addq","prevq"];
+const SESSION_SCREENS = ["lesson","quiz","cards","cloze","mistakes","rvplay","calc","dict","history","result","addq","prevq"];
 let lastTab = "home";
 function show(id){
 const isTab = TAB_PANELS.includes(id);
-if(isTab) lastTab = id;
+if(isTab) lastTab = id; if(id==="tab-records" && DATA) renderHome();
 [...TAB_PANELS, ...SESSION_SCREENS].forEach(x=>$(x).classList.toggle("hidden", x!==id));
 $("tabbar").classList.toggle("hidden", !isTab);
 document.body.classList.toggle("tabbing", isTab);
 if(isTab){ document.querySelectorAll("#tabbar button").forEach(b=>{ if(b.dataset.tab === (id === "home" ? "home" : id.replace("tab-",""))) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); }); }
-if(id==="home") renderHome(); if(id==="mistakes") renderMistakes();
+if(id==="home") renderHome(); if(id==="mistakes") reviewUI.book(); if(id==="tab-review") reviewUI.sync();
 // 画面切替時のスクロール対策: 実際にスクロールする window を即時＋切替直後の2回リセットする
 window.scrollTo(0, 0);
 requestAnimationFrame(()=>window.scrollTo(0, 0));
@@ -478,9 +465,7 @@ setTimeout(()=>window.scrollTo(0, 0), 50);
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
-const due = QuizCore.buildSession(DATA.questions, state, "review", {count:15, nowISO:new Date().toISOString()}).length;
-$("st-due").textContent = due > 0 ? `復習期限 ${due}件以上` : "復習期限の来ている問題はありません";
-$("rv-due").textContent = due > 0 ? `復習期限の来ている問題が ${due}件以上あるよ` : "復習期限の来ている問題はありません";
+reviewUI.sync();
 const pItems = state.personal || [];
 const pDue = pItems.filter(it=>!it.draft && (!state.perQuestion[it.id] || !state.perQuestion[it.id].nextReviewAt || state.perQuestion[it.id].nextReviewAt <= new Date().toISOString() || !state.perQuestion[it.id].attempts)).length;
 $("rv-personal").textContent = pItems.length ? `わたしの問題: 全${pItems.length}件（下書き${pItems.filter(it=>it.draft).length}件）／ 復習できるのは ${pDue}件` : "わたしの問題はまだありません（学習タブの「撮って追加」から作れるよ）";
@@ -514,13 +499,11 @@ gtWrap.appendChild(b);
 }
 gtEl.appendChild(gtWrap);
 if(newList.length > 10){ const more = document.createElement("div"); more.style.fontSize = "12px"; more.textContent = `ほか${newList.length - 10}件`; gtEl.appendChild(more); }
-} else gtEl.textContent = "今日できるようになったこと：これからだよ、1問目に挑戦しよう";
-$("g-counts").textContent = `苦手克服 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
+} else gtEl.textContent = "正解した問題がここに並ぶよ";
+$("g-counts").textContent = `解き直し達成 ${s.overcomeCount}件 ／ 新規習得（今日） ${s.newlyMasteredCount}件 ／ 累計習得 ${s.cumulativeMasteredCount}件（全${s.groupTotal}項目）`;
 $("g-status").textContent = `未学習 ${s.byStatus.unlearned} ／ 学習中 ${s.byStatus.learning} ／ 復習中 ${s.byStatus.reviewing} ／ 習得済み ${s.byStatus.mastered}（問ベース）`;
 $("g-modes").textContent = `モード別に学習した問題：4択クイズ ${s.byMode.quiz.learned}問 ／ 一問一答 ${s.byMode.card.learned}問 ／ 長文穴埋め ${s.byMode.cloze.learned}問 ／ 計算 ${s.byMode.calc.learned}問`;
 if(HSRC){ const hs = QuizCore.historyStats(HSRC, state); $("g-history").textContent = `資料読み取り（歴史）: 学習 ${hs.learned} ／ 全${hs.total}問 ・ 習得 ${hs.mastered}（800問とは別集計）`; }
-const nbAll = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
-$("btn-mistakes").textContent = `まちがいノート（${nbAll.filter(e=>!e.overcome).length}件）`;
 const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
 const czRows = PASSAGES ? QuizCore.clozeStats(PASSAGES.passages, state).rows : [];
 const czByKey = Object.fromEntries(czRows.map(r=>[r.subject + "||" + r.unit, r]));
@@ -554,7 +537,7 @@ $("sel-unit").innerHTML = '<option value="">（科目全体）</option>' + (subj
 fetch("data/intros.json").then(r=>r.json()).then(j=>{ INTROS = j;}).catch(()=>{ INTROS = {};});
 fetch("data/lessons.json").then(r=>r.json()).then(j=>{ LESSONS = j;}).catch(()=>{ LESSONS = {};});
 fetch("data/passages.json").then(r=>r.json()).then(j=>{ PASSAGES = j; if(DATA) renderHome(); }).catch(()=>{ PASSAGES = null; });
-fetch("data/physics_steps.json").then(r=>r.json()).then(j=>{ STEPS = j; }).catch(()=>{ STEPS = null; });
+fetch("data/physics_steps.json").then(r=>r.json()).then(j=>{ STEPS = j; if(DATA) reviewUI.sync(); }).catch(()=>{ STEPS = null; });
 fetch("data/history_sources.json").then(r=>r.json()).then(j=>{ HSRC = j; if(DATA) renderHome(); }).catch(()=>{ HSRC = null; });
 fetch("data/record_titles.json").then(r=>r.json()).then(j=>{ TITLES = j; if(DATA) renderHome(); }).catch(()=>{ TITLES = {}; });
 fetch("data/physics_prompts.json").then(r=>r.json()).then(j=>{ PROMPTS = j; }).catch(()=>{ PROMPTS = {}; });
@@ -632,13 +615,14 @@ m = text.match(/^「?(.+?)」?の説明として正しいのはどれ？$/);
 if(m) return `「${m[1]}」とは？`;
 return text.replace(/はどれ？$/, "は何か").replace(/はどれか$/, "は何か");
 }
-const laterSet = new Set();
+const laterSet = new Set(), beforeLater = new Map();
 function applyLater(qid){
 const pq = state.perQuestion[qid] || (state.perQuestion[qid] = { attempts: 0, correct: 0, wrong: 0, streak: 0, stage: 0, lastAnsweredAt: null, nextReviewAt: null });
-pq.nextReviewAt = QuizCore.jstReviewDateISO(new Date().toISOString(), 1);
+beforeLater.set(qid, pq.nextReviewAt); pq.nextReviewAt = QuizCore.jstReviewDateISO(new Date().toISOString(), 1);
 persist();
 }
 function renderQ(){
+laterSet.clear(); beforeLater.clear();
 const q = session[idx];
 if(LESSONS[q.id] &&!shownLessons.has(q.id)){
 shownLessons.add(q.id);
@@ -725,7 +709,7 @@ el.classList.remove("hidden");
 });
 $("q-later").addEventListener("click", ()=>{
 const q = session[idx]; if(!q) return;
-if(laterSet.has(q.id)){ laterSet.delete(q.id); $("q-later").textContent = "あとで復習"; return; }
+if(laterSet.has(q.id)){ laterSet.delete(q.id); if(answeredFlag && beforeLater.has(q.id)){ state.perQuestion[q.id].nextReviewAt = beforeLater.get(q.id); persist(); } beforeLater.delete(q.id); $("q-later").textContent = "あとで復習"; return; }
 laterSet.add(q.id); $("q-later").textContent = "復習に入れた ✓";
 if(answeredFlag) applyLater(q.id);
 });
@@ -1034,8 +1018,7 @@ function quickStart(n){ sessionSlot = "quick"; selectSubject(""); $("sel-mode").
 $("btn-quick1").addEventListener("click", ()=>quickStart(1));
 $("btn-quick3").addEventListener("click", ()=>quickStart(3));
 $("btn-quick5").addEventListener("click", ()=>quickStart(5));
-$("btn-review-start").addEventListener("click", ()=>{ sessionSlot = "main"; $("sel-mode").value = "review"; startQuiz(); });
-$("btn-weak-start").addEventListener("click", ()=>{ sessionSlot = "main"; $("sel-mode").value = "weak"; startQuiz(); });
+
 $("btn-resume").addEventListener("click", ()=>{
 const svM2 = loadSavedSession("main"), svQ2 = loadSavedSession("quick");
 const useQuick = !(svM2 && svM2.ids && svM2.ids.length) && !!(svQ2 && svQ2.ids && svQ2.ids.length);
@@ -1058,7 +1041,7 @@ shownLessons = new Set(session.slice(0, idx).map(q=>q.id));
 preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id));
 sessionSeq++; show("quiz"); renderQ();
 });
-$("btn-mistakes2").addEventListener("click", ()=>show("mistakes"));
+
 
 /* ===== わたしの問題（教科書・テスト取り込み／端末内OCR） ===== */
 let addKind = "text", addEditId = null, ocrWorkerPromise = null;
@@ -1374,114 +1357,159 @@ show("dict");
 $("btn-dict").addEventListener("click", openDict);
 $("d-back").addEventListener("click", ()=>show(lastTab));
 
-/* ===== まちがいノート ===== */
-let mTab = "open", mSheet = true, mPage = 0;
-function mEntriesFiltered(){
-const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
-const subj = $("sel-m-subject").value, unit = $("sel-m-unit").value, mode = $("sel-m-mode").value;
-return all.filter(e => (mTab === "open" ? !e.overcome : e.overcome)
-  && (!subj || e.subject === subj) && (!unit || e.unit === unit) && (!mode || e.modes.includes(mode) || (mode === "personal" && e.kind === "personal")));
-}
-function renderMistakes(){
-const all = QuizCore.mistakeNotebook(DATA.questions, PASSAGES ? PASSAGES.passages : [], state, STEPS || [], HSRC || []);
-$("m-counts").textContent = `まだ残っている ${all.filter(e=>!e.overcome).length}件 ／ 克服済み ${all.filter(e=>e.overcome).length}件（克服 = 間違えた後に2回連続正解）`;
-$("m-tab-open").style.outline = mTab === "open" ? "3px solid var(--accent)" : "";
-$("m-tab-done").style.outline = mTab === "done" ? "3px solid var(--accent)" : "";
-$("m-sheet").textContent = mSheet ? "赤シート: ON" : "赤シート: OFF";
-const list = $("m-list"); list.innerHTML = "";
-const allItems = mEntriesFiltered();
-const pager = $("m-pager"); pager.innerHTML = "";
-if(!allItems.length){ list.innerHTML = mTab === "open" ? "<p style='font-size:14px'>まちがいはありません。この調子！</p>" : "<p style='font-size:14px'>まだありません</p>"; return; }
-const PAGE = 10, pages = Math.ceil(allItems.length / PAGE);
-if(mPage >= pages) mPage = pages - 1;
-const items = allItems.slice(mPage * PAGE, mPage * PAGE + PAGE);
-if(pages > 1){
-const prev = document.createElement("button"); prev.textContent = "← 前へ"; prev.style.cssText = "width:auto;padding:8px 18px;min-height:44px"; prev.disabled = mPage === 0;
-prev.addEventListener("click", ()=>{ mPage--; renderMistakes(); });
-const lab = document.createElement("span"); lab.style.fontWeight = "800"; lab.textContent = `${mPage + 1} / ${pages}ページ（全${allItems.length}件）`;
-const next = document.createElement("button"); next.textContent = "次へ →"; next.style.cssText = "width:auto;padding:8px 18px;min-height:44px"; next.disabled = mPage >= pages - 1;
-next.addEventListener("click", ()=>{ mPage++; renderMistakes(); });
-pager.appendChild(prev); pager.appendChild(lab); pager.appendChild(next);
-}
-const subjName = Object.fromEntries(DATA.subjects.map(x=>[x.id, x.name]));
-for(const e of items){
-const box = document.createElement("div"); box.className = "explain"; box.style.marginTop = "12px"; box.dataset.eid = e.id;
-const head = document.createElement("div"); head.style.fontWeight = "800";
-head.textContent = (e.kind === "cloze" ? `【穴埋め】${e.title}` : e.question) + (e.draft ? "（下書き：正答が未登録）" : "");
-box.appendChild(head);
-const meta = document.createElement("div"); meta.style.fontSize = "12px"; meta.style.color = "#333"; meta.className = "hidden";
-meta.textContent = `${subjName[e.subject] || e.subject}｜${e.unit}｜誤答 ${e.wrong}回｜最終誤答 ${e.lastWrongAt ? QuizCore.jstDateStr(e.lastWrongAt) : "—"}｜${e.overcome ? "克服済み" : `克服まであと${Math.max(0, 2 - e.streak)}回`}`;
-const metaBtn = document.createElement("button"); metaBtn.textContent = "詳細"; metaBtn.style.cssText = "width:auto;padding:4px 12px;min-height:36px;font-size:12px;margin-top:4px";
-metaBtn.addEventListener("click", ()=>{ meta.classList.toggle("hidden"); metaBtn.textContent = meta.classList.contains("hidden") ? "詳細" : "詳細を閉じる"; });
-box.appendChild(metaBtn); box.appendChild(meta);
-if(e.kind === "cloze"){
-const p = PASSAGES.passages.find(x=>x.id===e.passageId);
-const z = document.createElement("div"); z.className = "ztext"; z.style.fontSize = "14px";
-for(const seg of QuizCore.parsePassageText(p)){
-if(seg.type === "text") z.appendChild(document.createTextNode(seg.value));
-else if(seg.type === "em"){ const s = document.createElement("strong"); s.className = "ink"; s.textContent = seg.value; z.appendChild(s); }
-else {
-const b = p.blanks.find(x=>x.key===seg.key);
-if(seg.key === e.key){ const s = document.createElement("span"); s.className = "zshown" + (mSheet ? " covered" : ""); s.textContent = b.answer; s.addEventListener("click", ()=>s.classList.toggle("covered")); z.appendChild(s); }
-else z.appendChild(document.createTextNode(b.answer));
-}
-}
-box.appendChild(z);
-const rb = document.createElement("button"); rb.textContent = "この文章で間違えた箇所を再挑戦"; rb.className = "m-cloze-retry";
-rb.addEventListener("click", ()=>{ clozeP = p; startClozeFromNotebook(e); });
-box.appendChild(rb);
-} else {
-const ans = document.createElement("div"); ans.style.marginTop = "6px";
-ans.innerHTML = "正解："; const s = document.createElement("span"); s.className = "zshown" + (mSheet ? " covered" : ""); s.textContent = e.answer;
-s.addEventListener("click", ()=>s.classList.toggle("covered")); ans.appendChild(s); box.appendChild(ans);
-if(e.explanation){
-const ex = document.createElement("div"); ex.style.fontSize = "13px"; ex.style.marginTop = "4px"; ex.textContent = e.explanation;
-if(mSheet){ ex.className = "zshown covered"; ex.addEventListener("click", ()=>ex.classList.toggle("covered")); }
-ex.classList.add("hidden");
-const exTgl = document.createElement("button"); exTgl.textContent = "解説を見る"; exTgl.style.cssText = "width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-top:6px";
-exTgl.addEventListener("click", ()=>{ ex.classList.toggle("hidden"); exTgl.textContent = ex.classList.contains("hidden")? "解説を見る": "解説を閉じる"; });
-box.appendChild(exTgl); box.appendChild(ex);
-}
-if(e.kind === "history" && e.sourceId){
-const sb = document.createElement("button"); sb.textContent = "資料を見る"; sb.style.cssText = "width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-top:6px";
-sb.addEventListener("click", ()=>{
-if(!HSRC) return;
-const i = HSRC.findIndex(x=>x.id===e.sourceId); if(i < 0) return;
-buildHistoryFilters(); $("h-era").value = ""; $("h-kind").value = ""; hSrcIdx = i; buildHistoryOptions();
-const s2 = HSRC[i]; if(!hState[s2.id]) hState[s2.id] = { answers: {}, pos: 0, imgShown: false };
-hState[s2.id].pos = Math.max(0, s2.questions.findIndex(q=>q.id===e.id));
-renderHistorySource(); show("history");
-});
-box.appendChild(sb);
-}
-if(e.calcNote){
-const cn = document.createElement("div"); cn.style.fontSize = "13px"; cn.style.marginTop = "4px";
-cn.textContent = `前回のつまずき（${e.calcNote.why}）：${e.calcNote.expr} ＝ ${e.calcNote.ans} ${e.calcNote.unit}` + (e.stepExpression ? ` ／ 式の例: ${e.stepExpression}` : "") + (e.stepFormula ? ` ／ 公式: ${e.stepFormula}` : "");
-if(mSheet){ cn.className = "zshown covered"; cn.addEventListener("click", ()=>cn.classList.toggle("covered")); }
-box.appendChild(cn);
-}
-}
-list.appendChild(box);
-}
-}
-function startClozeFromNotebook(entry){
-sessionOrigin = "mistakes";
-const wrongKeys = QuizCore.mistakeNotebook(DATA.questions, PASSAGES.passages, state, STEPS || [], HSRC || [])
-  .filter(x=>x.kind === "cloze" && x.passageId === entry.passageId && !x.overcome).map(x=>x.key);
-clozeHidden = new Set(wrongKeys.length ? wrongKeys : [entry.key]);
-clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); clozeRetryPending = []; clozeSelected = null; clozeFull = false; $("z-full-btn").textContent = "全文を見る"; clozeSelected = null; clozeFull = false; clozeShowAll = false; $("z-full-btn").textContent = "全文を見る";
-renderCloze(); show("cloze");
-}
-function startRetest(hide){
-const ids = mEntriesFiltered().filter(e=>e.kind === "question").map(e=>e.id);
-if(!ids.length){ alert("再テストできる問題がありません（穴埋めは各項目のボタンから）"); return; }
-sessionSlot = "main";
-session = QuizCore.buildRetrySession(DATA.questions, ids);
-idx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionOrders = {}; shownLessons = new Set(session.map(q=>q.id)); isRetrySession = false;
-sessionKind = "quiz"; pendingAdvance = false; clearSavedSession();
-sessionHide = hide; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++;
-show("quiz"); renderQ();
-}
+// 復習は通常の中断セッションとは独立。表示だけでは採点しない。
+const reviewUI=(()=>{
+ const names={quiz:'４択',card:'一問一答',calc:'計算',history:'資料',personal:'自作',cloze:'穴埋め'};
+ let subject='',done=false,limit=5,mode='',unit='',sort='recent',origin='home',queue=[],from='',count=0,wins=[],miss=[],pos=0;
+ function el(p,t,v='',cls=''){let b=document.createElement(t);b.textContent=v;b.className=cls;p.append(b);return b}
+ function btn(p,v,f,cls=''){let b=el(p,'button',v,cls);b.onclick=f;return b}
+ function list(due=false){
+  const last=new Map(), out=[],now=new Date().toISOString();
+  for(const h of state.history)if(due||(!h.correct&&!h.revealed))last.set(h.id,h);
+  const qs=new Map(DATA.questions.map(q=>[q.id,q])), ss=new Map((STEPS||[]).map(q=>[q.id,q]));
+  const hs=new Map((HSRC||[]).flatMap(s=>s.questions.map(q=>[q.id,{s,q}])));
+  for(const [id,p] of Object.entries(state.perQuestion)){
+   if(due?(!p.nextReviewAt||p.nextReviewAt>now):!p.wrong)continue;
+   const h=last.get(id)||{},e={id,p,at:due?p.nextReviewAt:h.at||'',type:h.mode||'quiz'};
+   if(hs.has(id)){
+    const {s,q}=hs.get(id);Object.assign(e,{type:'history',s,q,subject:'rekishi',unit:s.title,...take(q)});
+   }else if(id.includes('#')){
+    const [pid,key]=id.split('#'),a=PASSAGES?.passages.find(x=>x.id===pid),b=a?.blanks.find(z=>z.key===key);
+    if(!b)continue;
+    Object.assign(e,{type:'cloze',pid,key,title:a.title,subject:a.subject,unit:a.unit,answer:b.answer,question:QuizCore.parsePassageText(a).map(z=>z.type!=='blank'?z.value:z.key===key?'（　）':a.blanks.find(r=>r.key===z.key)?.answer||'').join('').split(/\n+/).filter(l=>l.includes('（　）')).join('\n')});
+   }else if(id.startsWith('my-')){
+    const a=state.personal?.find(z=>z.id===id&&!z.draft);if(!a)continue;
+    Object.assign(e,{type:'personal',subject:'personal',unit:'自作',question:a.kind==='cloze'?a.text.replace(a.answer,'（　）'):a.text,answer:a.answer});
+   }else{
+    const q=qs.get(id);if(!q||q.enabled===false)continue;
+    Object.assign(e,{q,subject:q.subject,unit:q.unit,question:q.question,answer:q.choices[q.answerIndex],explanation:q.explanation});
+    if(e.type==='calc'){
+     let st=ss.get(id);if(!st)continue;
+     Object.assign(e,{st,question:PROMPTS[id]||st.problem,answer:st.answer+' '+st.unit,explanation:st.expression+' ＝ '+st.answer+' '+st.unit});
+    }
+   }
+   e.label=(DATA.subjects.find(z=>z.id===e.subject)?.name||'わたしの問題')+' ・ '+names[e.type];
+   out.push(e);
+  }
+  return out.sort((a,b)=>due?a.at.localeCompare(b.at):b.at.localeCompare(a.at));
+ }
+ function take(q){return {question:q.question,answer:q.answer,explanation:q.explanation}}
+ function recommended(){
+  const seen=new Set();return list(true).filter(e=>{const key=e.pid||e.q?.tags?.find(t=>t.startsWith('pair-'))||e.id;if(seen.has(key))return false;seen.add(key);return true}).slice(0,3)
+ }
+ function sync(){
+  if(!DATA)return;
+  const n=recommended().length, open=list().filter(e=>e.p.streak<2).length;
+  $('btn-review-start').classList.toggle('hidden',!n);
+  $('btn-review-start').textContent=n+'問だけ復習する';
+  $('rv-due').textContent=n?'':'今日の分はおしまい！';
+  $('st-due').textContent=n?'復習できる問題があるよ':'今日の復習はありません';
+  for(let k of ['btn-mistakes','btn-mistakes2'])$(k).textContent='まちがいノート'+(open?'（'+open+'）':'');
+ }
+ function enter(){origin=lastTab;unit=mode=subject='';sort='recent';done=false;limit=5;pos=0;show('mistakes')}
+ function photo(p,e){
+  if(!e.s)return;
+  const a=el(p,'div'),img=el(a,'img');img.hidden=true;img.alt='歴史資料';img.referrerPolicy='no-referrer';
+  const b=btn(a,'資料を見る',()=>{b.disabled=true;b.textContent='読み込み中…';img.src=e.s.image});
+  img.onload=()=>{img.hidden=false;b.remove();btn(a,'拡大する',()=>{$('zoom-img').src=img.src;$('zoom').classList.remove('hidden')})};
+  img.onerror=()=>{b.remove();let l=el(a,'a','掲載元を見る（答えを含む場合あり）');l.href=e.s.sourceUrl;l.target='_blank';l.rel='noopener noreferrer'};
+  el(a,'small',e.s.credit);
+  if(!e.s.image.startsWith('http'))b.click()
+ }
+ function options(p,label,pairs,value,change){
+  const s=el(p,'select');s.setAttribute('aria-label',label);
+  for(const [k,v]of pairs)el(s,'option',v).value=k;s.value=value;s.onchange=()=>{limit=5;change(s.value);book()}
+ }
+ function book(){
+  if(!DATA)return;
+  let p=$('book');p.replaceChildren();
+  let top=el(p,'div','','rvrow');btn(top,'← 戻る',()=>show(origin));el(top,'strong','まちがいノート');
+  let all=list(),base=all.filter(e=>(e.p.streak>=2)===done);
+  const tabs=el(p,'div','','rvrow');
+  for(const [id,v]of [['','全部'],['katei','家庭'],['rekishi','歴史'],['butsuri','物理'],['personal','自作']]){
+   if(id==='personal'&&!all.some(e=>e.subject===id))continue;
+   btn(tabs,v,()=>{subject=id;unit='';limit=5;book()},subject===id?'active':'').setAttribute('aria-pressed',subject===id)
+  }
+  let tools=el(p,'details');el(tools,'summary',done?'できた！ ・ 表示を変える':mode||unit?'絞り込み中 ・ 変更する':'絞り込み・できた問題を見る');
+  options(tools,'状態',[['','見直す'],['ok','できた！']],done?'ok':'',v=>done=!!v);
+  options(tools,'形式',[['','全形式'],...Object.entries(names)],mode,v=>mode=v);
+  options(tools,'単元',[['','全単元'],...[...new Set(all.filter(e=>!subject||e.subject===subject).map(e=>e.unit))].map(v=>[v,v])],unit,v=>unit=v);
+  options(tools,'並び順',[['recent','最近まちがえた順'],['often','よくまちがえる順']],sort,v=>sort=v);
+  el(tools,'small','2回続けて正解すると「できた！」へ。');
+  let a=base.filter(e=>(!subject||subject===e.subject)&&(!mode||e.type===mode)&&(!unit||unit===e.unit));
+  if(sort==='often')a.sort((x,y)=>y.p.wrong-x.p.wrong);
+  if(!a.length){el(p,'p',mode||unit||subject?'この条件に合う問題はありません':done?'2回続けて正解した問題がここに入るよ':'今、見直す問題はないよ');if(mode||unit||subject||done)btn(p,'すべてに戻す',enter);return}
+  let groups=new Map();for(let e of a){let key=e.pid||e.id;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(e)}
+  const first=[...groups.values()].slice(0,3).map(g=>g[0]);
+  btn(p,first.length+'問だけ解き直す',()=>start(first,'mistakes'),'primary');
+  for(const group of [...groups.values()].slice(0,limit)){
+   let e=group[0],box=el(p,'article');el(box,'small',e.label+(e.pid?' ・ '+e.title:''));
+   photo(box,e);
+   if(e.pid){
+    let z=PASSAGES.passages.find(x=>x.id===e.pid);
+    el(box,'p',QuizCore.parsePassageText(z).map(s=>s.type!=='blank'?s.value:group.some(y=>y.key===s.key)?'（　）':z.blanks.find(b=>b.key===s.key).answer).join('').split(/\n+/).filter(l=>l.includes('（　）')).join('\n'))
+   }else el(box,'p',e.question);
+   const ans=el(box,'div','','rvans');ans.hidden=true;
+   el(ans,'strong',e.pid?zAnswers(group):e.answer);
+   if(e.explanation){const det=el(ans,'details');el(det,'summary','解説を見る');el(det,'div',e.explanation)}
+   let row=el(box,'div','','rvrow'),toggle=btn(row,'答えを見る',()=>{ans.hidden=!ans.hidden;toggle.textContent=ans.hidden?'答えを見る':'隠す'});
+   btn(row,e.pid?'穴を解く（'+group.length+'）':'この問題を解く',()=>start(group,'mistakes'));
+  }
+  if(groups.size>limit)btn(p,'もっと見る',()=>{limit+=5;book()});
+ }
+ function zAnswers(g){let z=PASSAGES.passages.find(x=>x.id===g[0].pid);return QuizCore.parsePassageText(z).filter(s=>g.some(e=>e.key===s.key)).map(s=>g.find(e=>e.key===s.key).answer).join(' ／ ')}
+ function start(a,where){
+  if(!a.length){sync();return}
+  pos=window.scrollY;queue=a.slice();from=where;count=0;wins=[];miss=[];show('rvplay');play()
+ }
+ function leave(){show(from);if(from==='mistakes')setTimeout(()=>{if(!$('mistakes').classList.contains('hidden'))window.scrollTo(0,pos)},90)}
+ function play(){
+  const p=$('rvplay');p.replaceChildren();window.scrollTo(0,0);
+  if(count===queue.length){
+   el(p,'h2',count+'問、おつかれさま！');
+   if(wins.length){el(p,'strong','できた！');for(let e of wins)el(p,'p','✓ '+e.answer)}
+   btn(p,'おわる',leave,'primary');
+   if(miss.length)btn(p,'もう一度だけ解く',()=>{queue=miss.slice();count=0;wins=[];miss=[];play()});return
+  }
+  const e=queue[count],top=el(p,'div','','rvrow');el(top,'strong',(count+1)+' / '+queue.length+'　'+names[e.type]);btn(top,'ここまで',leave);
+  photo(p,e);let question=e.question;
+  if(e.pid){
+   const g=queue.filter(y=>y.pid===e.pid);
+   const z=PASSAGES.passages.find(a=>a.id===e.pid);
+   question=QuizCore.parsePassageText(z).map(t=>t.type!=='blank'?t.value:t.key===e.key?'（ ？ ）':g.some(y=>y.key===t.key)?'（…）':z.blanks.find(y=>y.key===t.key).answer).join('').split(/\n+/).filter(t=>t.includes('（ ？ ）')).join('\n')
+  }
+  el(p,'p',question);
+  let area=el(p,'div'),locked=false;
+  function judge(ok,grade,inputs){
+   if(locked||!area.isConnected)return;locked=true;
+   if(grade)QuizCore.recordCalcResult(state,e.st,grade,inputs);
+   else QuizCore.recordAnswer(state,e.id,ok===true,undefined,null,{mode:e.type,revealed:ok===null});
+   persist();area.replaceChildren();
+   if(ok===true)wins.push(e);else if(ok===false)miss.push(e);
+   el(area,'strong',(ok===true?'できた！　':grade?.status==='hold'?'別の式なので採点保留　':'答え　')+e.answer,'rvans');
+   if(e.explanation){let details=el(area,'details');el(details,'summary',grade?'解き方を見る':'解説を見る');el(details,'p',e.explanation);details.open=!!grade&&!ok}
+   let next=btn(area,count+1===queue.length?'結果を見る':'次の問題',()=>{next.disabled=true;count++;play()},'primary');
+   next.disabled=true;setTimeout(()=>next.disabled=false,400);next.scrollIntoView({block:'nearest'})
+  }
+  if(e.st){
+   const help=el(area,'details');el(help,'summary','公式と単位');el(help,'strong',e.st.formula);for(const s of e.st.symbols)el(help,'div',s.slice(0,3).join(' ・ '));
+   let x=el(area,'input');x.placeholder='計算式';x.setAttribute('aria-label','計算式');
+   let a=el(area,'input');a.placeholder='答えの数値';a.setAttribute('aria-label','答えの数値');
+   let u=el(area,'select');u.setAttribute('aria-label','単位');el(u,'option','単位を選ぶ').value='';for(let t of new Set(STEPS.map(s=>s.unit)))el(u,'option',t);
+   let msg=el(area,'div');btn(area,'答え合わせ',()=>{const g=QuizCore.gradeCalc(e.st,x.value,a.value,u.value);if(g.status==='invalid'){msg.textContent='式・数値・単位を確認してね';return}judge(g.status==='hold'?undefined:g.status==='correct',g,{expr:x.value,ans:a.value,unit:u.value})},'primary');
+  }else if(e.type==='quiz'||e.type==='history'){
+   let choices=e.q.choices.slice();for(let i=choices.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+   for(const t of choices)btn(area,t,()=>judge(t===e.answer));
+  }else{
+   btn(area,'答えを見る',()=>{area.replaceChildren();el(area,'strong',e.answer,'rvans');btn(area,'できた',()=>judge(true),'primary');btn(area,'もう一度',()=>judge(false))},'primary');return
+  }
+  btn(area,'答えを確認する（採点なし）',()=>judge(null))
+ }
+ $('btn-review-start').onclick=()=>start(recommended(),'tab-review');
+ $('btn-mistakes').onclick=$('btn-mistakes2').onclick=enter;
+ return {book,sync,list}
+})();
+
 function showGrowthReview(q){
 const subj = (DATA.subjects.find(x=>x.id===q.subject) || {}).name || q.subject;
 $("g-review-body").textContent = `${subj} ／ ${q.unit}\n問題： ${q.question}\n答え： ${q.choices[q.answerIndex]}`;
@@ -1492,27 +1520,6 @@ $("rec-detail-toggle").addEventListener("click", ()=>{
 const d = $("rec-detail"); d.classList.toggle("hidden");
 $("rec-detail-toggle").textContent = d.classList.contains("hidden") ? "詳細な記録を見る" : "詳細な記録を閉じる";
 });
-$("btn-mistakes").addEventListener("click", ()=>{
-$("sel-m-subject").innerHTML = '<option value="">（全部）</option>' + DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
-show("mistakes");
-});
-$("sel-m-subject").addEventListener("change", ()=>{
-const sid = $("sel-m-subject").value, subj = DATA.subjects.find(s=>s.id===sid);
-$("sel-m-unit").innerHTML = '<option value="">（全部）</option>' + (subj? subj.units.map(u=>`<option>${u.name}</option>`).join(""): "");
-renderMistakes();
-});
-$("sel-m-unit").addEventListener("change", ()=>{ mPage = 0; renderMistakes(); });
-$("sel-m-mode").addEventListener("change", ()=>{ mPage = 0; renderMistakes(); });
-$("m-tab-open").addEventListener("click", ()=>{ mTab = "open"; mPage = 0; renderMistakes(); });
-$("m-tab-done").addEventListener("click", ()=>{ mTab = "done"; mPage = 0; renderMistakes(); });
-$("m-filter-toggle").addEventListener("click", ()=>{
-const f = $("m-filters"); f.classList.toggle("hidden");
-$("m-filter-toggle").textContent = f.classList.contains("hidden") ? "絞り込み・条件を見る" : "絞り込み・条件を閉じる";
-});
-$("m-sheet").addEventListener("click", ()=>{ mSheet = !mSheet; renderMistakes(); });
-$("m-retest").addEventListener("click", ()=>startRetest(false));
-$("m-retest-hide").addEventListener("click", ()=>startRetest(true));
-$("m-back").addEventListener("click", ()=>show(lastTab));
 $("r-home").addEventListener("click", ()=>show("home"));
 
 $("btn-cards").addEventListener("click", ()=>{

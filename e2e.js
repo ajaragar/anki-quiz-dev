@@ -119,7 +119,7 @@
       check("theme-applied-after-reload", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() === "#ffc6dc");
       check("history-kept-after-reload", state.history.length >= 2, `hist=${state.history.length}`);
       check("growth-goal-shown", document.getElementById("g-goal").textContent.includes("目標"), document.getElementById("g-goal").textContent);
-      check("growth-counts-shown", document.getElementById("g-counts").textContent.includes("苦手克服"), document.getElementById("g-counts").textContent);
+      check("growth-counts-shown", document.getElementById("g-counts").textContent.includes("解き直し達成"), document.getElementById("g-counts").textContent);
       check("unitmap-23-rows", document.querySelectorAll(".unit-row").length === 23, `rows=${document.querySelectorAll(".unit-row").length}`);
       check("unitmap-no-undefined", !document.getElementById("unitmap").textContent.includes("undefined"));
       check("unitmap-calc-zero-shown", document.getElementById("unitmap").textContent.includes("計算 0"));
@@ -182,17 +182,18 @@
       await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
       check("cloze-map-reflected", document.getElementById("unitmap").textContent.includes("穴埋め: 文章"), "");
 
-      // --- まちがいノート ---
+      // --- まちがいノート（新UI: book） ---
       document.getElementById("btn-mistakes").click();
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      check("notebook-open-count", document.getElementById("m-counts").textContent.includes("まだ残っている"), document.getElementById("m-counts").textContent);
-      check("notebook-has-entries", document.querySelectorAll("#m-list .explain").length >= 1, `n=${document.querySelectorAll("#m-list .explain").length}`);
-      const modeSel = document.getElementById("sel-m-mode"); modeSel.value = "cloze"; modeSel.dispatchEvent(new Event("change"));
-      check("notebook-filter-cloze", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes("穴埋め")), "");
-      check("notebook-answer-covered", document.querySelector("#m-list .zshown.covered") !== null || !mSheet, "");
-      document.querySelector("#m-list .zshown").click();
-      check("notebook-answer-reveal", document.querySelector("#m-list .zshown.covered") === null || document.querySelectorAll("#m-list .zshown:not(.covered)").length >= 1, "");
-      document.getElementById("m-back").click();
+      check("notebook-open", document.querySelectorAll("#book article").length >= 1, `n=${document.querySelectorAll("#book article").length}`);
+      check("notebook-start-button", [...document.querySelectorAll("#book button")].some(b => /問だけ解き直す/.test(b.textContent)), "");
+      const histLenA = state.history.length;
+      document.querySelector("#book article .rvrow button").click(); await sleep(60); // 答えを見る（記録しない）
+      check("notebook-answer-toggle-norecord", state.history.length === histLenA && document.querySelector("#book article .rvans").hidden === false, "");
+      document.querySelector("#book details summary").click(); await sleep(60);
+      const modeSel = document.querySelectorAll("#book select")[1]; modeSel.value = "cloze"; modeSel.dispatchEvent(new Event("change")); await sleep(60);
+      check("notebook-filter-cloze", [...document.querySelectorAll("#book article")].some(e => e.textContent.includes("穴埋め")), "");
+      document.querySelector("#book .rvrow button").click(); await sleep(60);
 
       // --- 計算練習: 辞典→記号説明→正解→単位のみ誤り→保留→ゼロ除算 ---
       document.getElementById("btn-dict").click();
@@ -244,11 +245,11 @@
       check("calc-zerodiv-invalid", document.getElementById("k-feedback").textContent.includes("0では割れない") && histCalc() === hc0 + 2, document.getElementById("k-feedback").textContent.slice(0, 40));
       document.getElementById("k-back").click();
       document.getElementById("btn-mistakes").click();
-      const mMode = document.getElementById("sel-m-mode"); mMode.value = ""; mMode.dispatchEvent(new Event("change"));
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      check("calc-notebook-shows-note", document.getElementById("m-list").textContent.includes("前回のつまずき"), "");
-      check("notebook-explanation-also-covered", !mSheet || [...document.querySelectorAll("#m-list .explain")].some(e => e.querySelectorAll(".zshown.covered").length >= 2), "");
-      document.getElementById("m-back").click();
+      document.querySelector("#book details summary").click(); await sleep(60);
+      const cMode = document.querySelectorAll("#book select")[1]; cMode.value = "calc"; cMode.dispatchEvent(new Event("change")); await sleep(60);
+      check("calc-notebook-entry", [...document.querySelectorAll("#book article")].some(e => e.textContent.includes("計算")), "");
+      document.querySelector("#book .rvrow button").click(); await sleep(60);
 
       // --- 資料読み取り: 画像表示（成功か代替導線）・回答・連打防止・拡大・ノート分離 ---
       document.getElementById("btn-history").click();
@@ -291,18 +292,20 @@
       document.getElementById("h-back").click();
       document.getElementById("btn-mistakes").click();
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      const hm = document.getElementById("sel-m-mode"); hm.value = "history"; hm.dispatchEvent(new Event("change"));
-      check("hist-notebook-entry", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes(HSRC[0].questions[1].question)), "");
-      const nbBox = [...document.querySelectorAll("#m-list .explain")].find(e => e.textContent.includes(HSRC[0].questions[1].question));
-      const srcBtn = nbBox && [...nbBox.querySelectorAll("button")].find(b => b.textContent === "資料を見る");
-      check("hist-notebook-source-button", !!srcBtn);
-      if (srcBtn) { srcBtn.click(); await sleep(150); }
-      check("hist-notebook-opens-source", srcBtn && !document.getElementById("history").classList.contains("hidden") && document.getElementById("h-prog").textContent.includes("問題 2"), document.getElementById("h-prog").textContent);
-      document.getElementById("h-back").click();
-      document.getElementById("btn-mistakes").click();
-      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      hm.value = ""; hm.dispatchEvent(new Event("change"));
-      document.getElementById("m-back").click();
+      document.querySelector("#book details summary").click(); await sleep(60);
+      const hm = document.querySelectorAll("#book select")[1]; hm.value = "history"; hm.dispatchEvent(new Event("change")); await sleep(60);
+      check("hist-notebook-entry", [...document.querySelectorAll("#book article")].some(e => e.textContent.includes(HSRC[0].questions[1].question)), "");
+      const nbBox = [...document.querySelectorAll("#book article")].find(e => e.textContent.includes(HSRC[0].questions[1].question));
+      const playBtn = nbBox && [...nbBox.querySelectorAll("button")].find(b => b.textContent === "この問題を解く");
+      check("hist-notebook-play-button", !!playBtn);
+      if (playBtn) { playBtn.click(); await sleep(200); }
+      check("hist-notebook-play-opens", playBtn && !document.getElementById("rvplay").classList.contains("hidden") && document.getElementById("rvplay").textContent.includes(HSRC[0].questions[1].question), document.getElementById("rvplay").textContent.slice(0, 40));
+      const ansBtn = [...document.querySelectorAll("#rvplay button")].find(b => b.textContent === HSRC[0].questions[1].answer);
+      if (ansBtn) { ansBtn.click(); await sleep(500); }
+      const nxBtn = document.querySelector("#rvplay button.primary"); if (nxBtn) { nxBtn.click(); await sleep(300); }
+      const finBtn = [...document.querySelectorAll("#rvplay button")].find(b => b.textContent === "おわる"); if (finBtn) { finBtn.click(); await sleep(200); }
+      check("hist-notebook-play-returns", !document.getElementById("mistakes").classList.contains("hidden"));
+      document.querySelector("#book .rvrow button").click(); await sleep(60);
 
       // --- 全100資料: 表示確認（読み込み・拡大は先頭6件で経路確認。外部到達不可のため画像はローカル差し替え） ---
       document.getElementById("btn-history").click();
@@ -421,12 +424,12 @@
       document.getElementById("pv-quit").click();
       document.getElementById("btn-mistakes").click();
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      const pm = document.getElementById("sel-m-mode"); pm.value = "personal"; pm.dispatchEvent(new Event("change"));
-      const pEntries = [...document.querySelectorAll("#m-list .explain")].map(e => e.textContent).join(" ");
+      document.querySelector("#book details summary").click(); await sleep(60);
+      const pm = document.querySelectorAll("#book select")[1]; pm.value = "personal"; pm.dispatchEvent(new Event("change")); await sleep(60);
+      const pEntries = [...document.querySelectorAll("#book article")].map(e => e.textContent).join(" ");
       check("personal-notebook-entries", pEntries.includes("江戸幕府を開いた人物はだれ？") && pEntries.includes("比例する"), pEntries.slice(0, 80));
-      check("personal-notebook-draft-shown", pEntries.includes("下書き"));
-      pm.value = ""; pm.dispatchEvent(new Event("change"));
-      document.getElementById("m-back").click();
+      check("personal-notebook-draft-hidden", !pEntries.includes("下書き")); // 新仕様: 下書きはノートに出ない
+      document.querySelector("#book .rvrow button").click(); await sleep(60);
       const ocrText = await window.__ocrImageToText("ocr-test.png");
       check("ocr-ondevice-jpn", ocrText.includes("位置エネルギー") && ocrText.includes("高さ"), ocrText.slice(0, 60));
       check("ocr-postprocess-number", ocrText.includes("9.8"), ocrText.slice(0, 80));
@@ -625,6 +628,17 @@
       if (titleChip) { titleChip.click(); await sleep(30); }
       check("records-review-opens", titleChip && !document.getElementById("g-review").classList.contains("hidden") && document.getElementById("g-review-body").textContent.includes("答え："), document.getElementById("g-review-body").textContent.slice(0, 40));
       document.getElementById("g-review-close").click();
+      // --- 復習タブ: おすすめ（期限到来・最大3問）の開始と離脱 ---
+      const dueQ = DATA.questions.find(q => !state.perQuestion[q.id]);
+      QuizCore.recordAnswer(state, dueQ.id, false, "2026-01-01T00:00:00.000Z", null, { mode: "quiz" }); persist();
+      document.querySelector('#tabbar button[data-tab="review"]').click(); await sleep(120);
+      const rvBtn = document.getElementById("btn-review-start");
+      check("review-recommended-shown", !rvBtn.classList.contains("hidden") && /^\d+問だけ復習する$/.test(rvBtn.textContent) && parseInt(rvBtn.textContent) <= 3, rvBtn.textContent);
+      rvBtn.click(); await sleep(250);
+      check("review-play-opens", !document.getElementById("rvplay").classList.contains("hidden") && /1 \/ [123]/.test(document.getElementById("rvplay").textContent), document.getElementById("rvplay").textContent.slice(0, 30));
+      const quitBtn = [...document.querySelectorAll("#rvplay button")].find(b => b.textContent === "ここまで");
+      if (quitBtn) { quitBtn.click(); await sleep(150); }
+      check("review-play-leaves-to-review", !document.getElementById("tab-review").classList.contains("hidden"));
       const aggText = "問題（800問）と習得項目（430項目）は分けて数えています";
       const inFold = [...document.querySelectorAll("#rec-detail div")].some(d => d.textContent === aggText);
       const mapCard = document.getElementById("unitmap").parentElement;
