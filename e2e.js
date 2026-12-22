@@ -165,8 +165,9 @@
       for (let guard = 0; guard < 40; guard++) {
         const blank = document.querySelector(".zblank");
         if (!blank) break;
-        blank.click(); await sleep(30); // ヒント
-        blank.click(); await sleep(30); // 答え表示
+        blank.click(); await sleep(30); // 選択
+        document.getElementById("z-hint-btn").click(); await sleep(30); // ヒント（頭文字）
+        document.getElementById("z-reveal-btn").click(); await sleep(30); // 答え表示
         const judgeVisible = !document.getElementById("z-judge").classList.contains("hidden");
         if (!judgeVisible) break;
         document.getElementById(firstBlank ? "z-again" : "z-known").click(); await sleep(30); // 1件だけ「もう一度」にしてノート登録を作る
@@ -197,6 +198,7 @@
       document.getElementById("btn-dict").click();
       await waitFor(() => !document.getElementById("dict").classList.contains("hidden"));
       check("dict-groups-12", document.querySelectorAll("#d-list .explain").length === 12, `n=${document.querySelectorAll("#d-list .explain").length}`);
+      check("dict-categories-4", document.querySelectorAll("#d-list > button").length === 4, `n=${document.querySelectorAll("#d-list > button").length}`);
       document.querySelector("#d-list .symchip").click(); await sleep(50);
       check("dict-symbol-meaning", document.querySelector("#d-list").textContent.includes("＝"), "");
       document.getElementById("d-back").click();
@@ -238,6 +240,7 @@
       const mMode = document.getElementById("sel-m-mode"); mMode.value = ""; mMode.dispatchEvent(new Event("change"));
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
       check("calc-notebook-shows-note", document.getElementById("m-list").textContent.includes("前回のつまずき"), "");
+      check("notebook-explanation-also-covered", !mSheet || [...document.querySelectorAll("#m-list .explain")].some(e => e.querySelectorAll(".zshown.covered").length >= 2), "");
       document.getElementById("m-back").click();
 
       // --- 資料読み取り: 画像表示（成功か代替導線）・回答・連打防止・拡大・ノート分離 ---
@@ -454,9 +457,23 @@
       check("casual-next-label-on-last", document.getElementById("q-next").textContent === "結果を見る", document.getElementById("q-next").textContent);
       check("casual-quit-label", document.getElementById("q-quit").textContent === "ここまで");
       check("casual-result-no-score", document.getElementById("r-score") === null);
+      // --- ヒント/答えを見る/あとで復習 ---
+      document.getElementById("btn-quick1").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      document.getElementById("q-hint").click();
+      check("quiz-hint-shows", !document.getElementById("q-hint-text").classList.contains("hidden") && document.getElementById("q-hint-text").textContent.includes("ヒント"), document.getElementById("q-hint-text").textContent);
+      const histBeforeReveal = state.history.length;
+      document.getElementById("q-later").click();
+      document.getElementById("q-showans").click();
+      await sleep(60);
+      check("quiz-reveal-records-wrong", state.history.length === histBeforeReveal + 1 && state.history[state.history.length - 1].correct === false);
+      const pqLater = state.perQuestion[session[idx].id];
+      check("quiz-later-review-tomorrow", !!pqLater && pqLater.nextReviewAt > new Date().toISOString(), pqLater && pqLater.nextReviewAt);
       await sleep(450);
       document.getElementById("q-next").click();
       await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      document.getElementById("r-home").click();
       // --- 学習タブ: 科目カードと条件表示 ---
       document.querySelector('#tabbar button[data-tab="study"]').click();
       check("study-subject-cards", document.querySelectorAll("#subj-cards button").length === 4, `n=${document.querySelectorAll("#subj-cards button").length}`);
