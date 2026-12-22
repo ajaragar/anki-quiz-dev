@@ -361,7 +361,7 @@
       if (window.innerWidth <= 430) {
         const overflow = document.documentElement.scrollWidth - window.innerWidth;
         check("mobile-no-horizontal-overflow", overflow <= 1, `overflow=${overflow} w=${window.innerWidth}`);
-        check("mobile-quick5-visible", document.getElementById("btn-quick5").getBoundingClientRect().width > 200, `w=${document.getElementById("btn-quick5").getBoundingClientRect().width}`);
+        check("mobile-quick5-visible", document.getElementById("btn-quick5").getBoundingClientRect().width > 80, `w=${document.getElementById("btn-quick5").getBoundingClientRect().width}`);
         check("tabbar-visible", getComputedStyle(document.getElementById("tabbar")).display !== "none" && document.querySelectorAll("#tabbar button").length === 5);
         document.querySelector('#tabbar button[data-tab="study"]').click();
         const btn = document.getElementById("btn-start");
@@ -370,8 +370,83 @@
         check("records-tab-shows-unitmap", document.querySelectorAll(".unit-row").length === 23 && !document.getElementById("tab-records").classList.contains("hidden"));
         document.querySelector('#tabbar button[data-tab="home"]').click();
       } else {
-        check("desktop-home-rendered", document.getElementById("btn-quick5").getBoundingClientRect().width > 200);
+        check("desktop-home-rendered", document.getElementById("btn-quick5").getBoundingClientRect().width > 80);
       }
+      sessionStorage.setItem("e2e-phase", "casual");
+      location.reload();
+      return;
+    }
+
+    if (phase === "casual") {
+      if (!sessionStorage.getItem("e2e-casual-reset")) {
+        localStorage.removeItem("anki-quiz-dev-v1");
+        localStorage.removeItem("anki-quiz-dev-session");
+        sessionStorage.setItem("e2e-casual-reset", "1");
+        location.reload();
+        return;
+      }
+      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+      check("casual-resume-hidden-initially", document.getElementById("btn-resume").classList.contains("hidden"));
+      // --- 1問だけ: 正解→解説は閉じている ---
+      document.getElementById("btn-quick1").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      check("casual-quick1-count", document.getElementById("q-count").textContent.includes("1 / 1"), document.getElementById("q-count").textContent);
+      document.querySelectorAll("#q-choices button")[presented.correctShownIndex].click();
+      const tgl = [...document.querySelectorAll("#q-explain button")].find(b => b.textContent.includes("解説"));
+      if (tgl) {
+        const body = tgl.nextElementSibling;
+        check("casual-explanation-collapsed-on-correct", body && body.classList.contains("hidden"));
+        tgl.click();
+        check("casual-explanation-opens", body && !body.classList.contains("hidden") && body.textContent.length > 0);
+      } else {
+        check("casual-explanation-collapsed-on-correct", true, "explanation==answerのため非表示");
+        check("casual-explanation-opens", true, "同上");
+      }
+      await sleep(450);
+      document.getElementById("q-next").click();
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("casual-quick1-finished", true);
+      document.getElementById("r-home").click();
+      // --- 5問→1問答えて途中終了→続きから再開（記録は二重にならない） ---
+      const histBefore = state.history.length;
+      document.getElementById("btn-quick5").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      document.querySelector("#q-choices button").click();
+      document.getElementById("q-quit").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      check("casual-resume-shown", !document.getElementById("btn-resume").classList.contains("hidden"), document.getElementById("btn-resume").textContent);
+      document.getElementById("btn-resume").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      check("casual-resumed-at-2", document.getElementById("q-count").textContent.includes("2 / 5"), document.getElementById("q-count").textContent);
+      for (let i = 0; i < 4; i++) {
+        document.querySelector("#q-choices button").click();
+        await sleep(450);
+        document.getElementById("q-next").click();
+        await sleep(120);
+        if (!document.getElementById("result").classList.contains("hidden")) break;
+        await passLesson();
+      }
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("casual-resume-no-double-record", state.history.length === histBefore + 5, `hist=${state.history.length} before=${histBefore}`);
+      document.getElementById("r-home").click();
+      check("casual-resume-cleared-after-finish", document.getElementById("btn-resume").classList.contains("hidden"));
+      // --- 不正解: 正解と要点がそのまま見える ---
+      document.getElementById("btn-quick1").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      const wrongIdx = (presented.correctShownIndex + 1) % presented.choicesShown.length;
+      document.querySelectorAll("#q-choices button")[wrongIdx].click();
+      const exText = document.getElementById("q-explain").textContent;
+      check("casual-wrong-shows-answer-and-point", exText.includes("不正解") && exText.includes("正解は"), exText.slice(0, 60));
       sessionStorage.setItem("e2e-phase", "done");
       render();
     }
