@@ -434,9 +434,11 @@
       check("personal-notebook-entries", pEntries.includes("江戸幕府を開いた人物はだれ？") && pEntries.includes("比例する"), pEntries.slice(0, 80));
       check("personal-notebook-draft-hidden", !pEntries.includes("下書き")); // 新仕様: 下書きはノートに出ない
       document.querySelector("#book .rvrow button").click(); await sleep(60);
-      const ocrText = await window.__ocrImageToText("ocr-test.png");
+      const ocrRes = await window.__ocrImageToText("ocr-test.png");
+      const ocrText = ocrRes.text;
       check("ocr-ondevice-jpn", ocrText.includes("位置エネルギー") && ocrText.includes("高さ"), ocrText.slice(0, 60));
       check("ocr-postprocess-number", ocrText.includes("9.8"), ocrText.slice(0, 80));
+      check("ocr-returns-confidence", typeof ocrRes.conf === "number" && ocrRes.analysis && Array.isArray(ocrRes.analysis.flags), `conf=${ocrRes.conf}`);
 
       // --- スマホ表示（モバイル幅で開いた場合のみ判定） ---
       if (window.innerWidth <= 430) {

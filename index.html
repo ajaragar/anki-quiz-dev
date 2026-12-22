@@ -350,10 +350,21 @@ body.tabbing .wrap{padding-bottom:104px}
 <label>写真から読み取る（端末内処理・画像は保存しない）</label>
 <input type="file" id="add-photo" accept="image/*">
 <div id="add-ocr-status" style="font-size:13px;margin-top:4px"></div>
+<div id="add-crop-wrap" class="hidden" style="margin-top:10px">
+<div style="font-size:13px;color:#333">読み取る範囲の四隅（赤い丸）を指で動かして、紙の四隅に合わせてね。傾きも一緒に直ります。欲しい部分だけに狭めるほど、読み取りが正確になります</div>
+<div id="add-crop-box" style="position:relative;margin-top:6px;touch-action:none;user-select:none;-webkit-user-select:none">
+<img id="add-crop-img" style="width:100%;display:block;border-radius:10px" alt="撮影した画像">
+<svg id="add-crop-svg" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"><polygon id="add-crop-poly" fill="rgba(229,22,38,.10)" stroke="#e51626" stroke-width="2.5"/></svg>
+</div>
+<button id="add-crop-go" class="primary" style="margin-top:10px">この範囲で読み取る</button>
+<button id="add-crop-full" style="margin-top:8px">範囲を指定せず全体を読む</button>
+</div>
 <button id="add-to2" style="margin-top:10px">次へ（読み取り確認）</button>
 </div>
 <div id="add-step2" class="hidden">
 <div style="font-weight:800;margin-top:10px">STEP2 読み取りを確認する</div>
+<img id="add-img-preview" class="hidden" style="width:100%;border-radius:10px;margin-top:8px" alt="読み取った範囲の画像">
+<div id="add-warn" class="hidden" style="margin-top:8px;font-size:13px;background:#fff3f3;border:2px solid #e51626;border-radius:10px;padding:8px;white-space:pre-line"></div>
 <div id="add-target-row" class="hidden"><label>読み取り結果の入先</label><select id="add-target"><option value="text">問題文</option><option value="answer">正答</option></select></div>
 <label id="add-text-label">文章</label>
 <textarea id="add-text" rows="5" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2.6px solid var(--ink);border-radius:14px;background:#fff"></textarea>
@@ -1154,6 +1165,7 @@ function openAdd(kind){
 addStep(1);
 addKind = kind || "text"; addEditId = null;
 $("add-text").value = ""; $("add-answer").value = ""; $("add-photo").value = ""; $("add-ocr-status").textContent = ""; $("add-preview").textContent = "";
+$("add-crop-wrap").classList.add("hidden"); $("add-img-preview").classList.add("hidden"); $("add-img-preview").removeAttribute("src"); $("add-warn").classList.add("hidden"); addImgEl = null; addCorners = null;
 syncAddKind(); renderAddList(); show("addq");
 }
 function syncAddKind(){
@@ -1248,28 +1260,157 @@ return s.replace(/[①-⑳]/g, c=>circled[c] || c)
   .replace(/\n{3,}/g, "\n\n")
   .trim();
 }
-async function ocrImageToText(source){
+async function ocrLoadWorker(){
 if(!window.Tesseract){
   await new Promise((res, rej)=>{ const sc = document.createElement("script"); sc.src = "ocr/tesseract.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
 }
 if(!ocrWorkerPromise){
   ocrWorkerPromise = Tesseract.createWorker("jpn", 1, { workerPath: "ocr/worker.min.js", corePath: "ocr/", langPath: "ocr/", gzip: true, cacheMethod: "none" });
 }
-const worker = await ocrWorkerPromise;
+return ocrWorkerPromise;
+}
+// 数式・表らしい行の検出（推測で直さず、画像で確認してもらうための印付け）
+function ocrAnalyze(raw, conf, lowRatio){
+const flags = [];
+raw.split("\n").forEach((line, i)=>{
+  const s = line.trim(); if(!s) return;
+  if(/[①-⑳√×÷≒^=]/.test(s) || /\d+\.\d+/.test(s) || /\d+\s*\/\s*\d+/.test(s)) flags.push({ line: i + 1, kind: "数式の可能性があります" });
+  else if(((s.match(/\|/g) || []).length >= 2) || ((s.match(/\d/g) || []).length >= 5 && s.length <= 40)) flags.push({ line: i + 1, kind: "表の可能性があります" });
+});
+return { lowConf: conf < 75 || lowRatio > 0.2, flags };
+}
+async function ocrImageToText(source, psm){
+const worker = await ocrLoadWorker();
+await worker.setParameters({ tessedit_pageseg_mode: psm ? String(psm) : "3" });
 const { data } = await worker.recognize(source);
-return ocrPostprocess(data.text);
+const words = data.words || [];
+const lowRatio = words.length ? words.filter(w=>w.confidence < 60).length / words.length : 0;
+const text = ocrPostprocess(data.text);
+return { text, conf: data.confidence, lowRatio, analysis: ocrAnalyze(data.text, data.confidence, lowRatio) };
 }
 window.__ocrImageToText = ocrImageToText; // 検証用
-$("add-photo").addEventListener("change", async ()=>{
-const file = $("add-photo").files[0]; if(!file) return;
-$("add-ocr-status").textContent = "読み取り中…（端末内で処理しています。写真は保存されません）";
-try {
-  const text = await ocrImageToText(file);
-  if(addKind === "test" && $("add-target").value === "answer") $("add-answer").value = text.replace(/\n/g, " ");
-  else $("add-text").value = text;
-  updateAddPreview();
-  $("add-ocr-status").textContent = "読み取りました。数字・単位・記号は間違いやすいので、保存前に直してね";
+/* 範囲指定（四隅ドラッグ）＋透視補正 */
+let addImgEl = null, addCorners = null, addObjectUrl = "";
+function ocrSolveHomography(src, dst){
+const A = [], b = [];
+for(let i = 0; i < 4; i++){
+  const [x, y] = src[i], [u, v] = dst[i];
+  A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u);
+  A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v);
+}
+const n = 8;
+for(let col = 0; col < n; col++){
+  let piv = col; for(let r = col + 1; r < n; r++) if(Math.abs(A[r][col]) > Math.abs(A[piv][col])) piv = r;
+  const ta = A[col]; A[col] = A[piv]; A[piv] = ta; const tb = b[col]; b[col] = b[piv]; b[piv] = tb;
+  const d = A[col][col];
+  for(let j = col; j < n; j++) A[col][j] /= d; b[col] /= d;
+  for(let r = 0; r < n; r++){ if(r === col) continue; const f = A[r][col]; if(!f) continue; for(let j = col; j < n; j++) A[r][j] -= f * A[col][j]; b[r] -= f * b[col]; }
+}
+return [...b, 1];
+}
+function ocrWarp(img, corners){
+const W = img.naturalWidth, H = img.naturalHeight;
+const px = corners.map(c=>[c.x * W, c.y * H]);
+const dist = (a, b2)=>Math.hypot(a[0] - b2[0], a[1] - b2[1]);
+const outW = Math.max(1600, Math.min(2000, Math.round(Math.max(dist(px[0], px[1]), dist(px[3], px[2]))))); // 小さい範囲でも文字を大きくして読む（補間拡大の方が読み取りが安定する）
+const outH = Math.max(400, Math.min(2600, Math.round(outW * Math.max(dist(px[0], px[3]), dist(px[1], px[2])) / Math.max(dist(px[0], px[1]), dist(px[3], px[2])))));
+const sc = document.createElement("canvas"); sc.width = W; sc.height = H; sc.getContext("2d").drawImage(img, 0, 0);
+const sd = sc.getContext("2d").getImageData(0, 0, W, H);
+const Hm = ocrSolveHomography([[0,0],[outW,0],[outW,outH],[0,outH]], px);
+const out = document.createElement("canvas"); out.width = outW; out.height = outH;
+const octx = out.getContext("2d"); const od = octx.createImageData(outW, outH);
+const sdata = sd.data, odata = od.data;
+for(let y = 0; y < outH; y++) for(let x = 0; x < outW; x++){
+  const den = Hm[6] * x + Hm[7] * y + Hm[8];
+  const sx = (Hm[0] * x + Hm[1] * y + Hm[2]) / den, sy = (Hm[3] * x + Hm[4] * y + Hm[5]) / den;
+  const o = (y * outW + x) * 4;
+  if(sx < 0 || sy < 0 || sx >= W - 1 || sy >= H - 1){ odata[o + 3] = 255; continue; }
+  const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0;
+  for(let ch = 0; ch < 3; ch++){
+    const i00 = (y0 * W + x0) * 4 + ch, i10 = i00 + 4, i01 = i00 + W * 4, i11 = i01 + 4;
+    odata[o + ch] = (sdata[i00] * (1 - fx) + sdata[i10] * fx) * (1 - fy) + (sdata[i01] * (1 - fx) + sdata[i11] * fx) * fy;
+  }
+  odata[o + 3] = 255;
+}
+octx.putImageData(od, 0, 0); return out;
+}
+function updateCropGeom(){
+if(!addCorners) return;
+$("add-crop-poly").setAttribute("points", addCorners.map(c=>`${c.x * 100},${c.y * 100}`).join(" "));
+$("add-crop-box").querySelectorAll(".crop-handle").forEach((h, i)=>{ h.style.left = `${addCorners[i].x * 100}%`; h.style.top = `${addCorners[i].y * 100}%`; });
+}
+function drawCrop(){
+if(!addCorners) return;
+const box = $("add-crop-box");
+box.querySelectorAll(".crop-handle").forEach(h=>h.remove());
+$("add-crop-svg").setAttribute("viewBox", "0 0 100 100");
+$("add-crop-svg").setAttribute("preserveAspectRatio", "none");
+addCorners.forEach((c, i)=>{
+  const h = document.createElement("div");
+  h.className = "crop-handle";
+  h.style.cssText = `position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:#e51626;border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.4);touch-action:none;z-index:2`;
+  h.addEventListener("pointerdown", (e)=>{
+    e.preventDefault(); h.setPointerCapture(e.pointerId);
+    const move = (ev)=>{
+      const r = $("add-crop-img").getBoundingClientRect();
+      addCorners[i] = { x: Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height)) };
+      updateCropGeom();
+    };
+    const up = ()=>{ h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); };
+    h.addEventListener("pointermove", move); h.addEventListener("pointerup", up);
+  });
+  box.appendChild(h);
+});
+updateCropGeom();
+}
+function showOcrResult(res, previewUrl){
+if(addKind === "test" && $("add-target").value === "answer") $("add-answer").value = res.text.replace(/\n/g, " ");
+else $("add-text").value = res.text;
+updateAddPreview();
+if(previewUrl){ $("add-img-preview").src = previewUrl; $("add-img-preview").classList.remove("hidden"); }
+const warns = [];
+if(res.analysis.lowConf) warns.push("読み取りの確かさが低めです。上の画像を見ながら、違うところを直してね。");
+for(const f of res.analysis.flags.slice(0, 6)) warns.push(`${f.line}行目：${f.kind}。推測で直さず、画像で見て確認してね。`);
+if(res.analysis.flags.length > 6) warns.push(`ほか${res.analysis.flags.length - 6}行にも数式・表の可能性があります。`);
+if(warns.length){ $("add-warn").textContent = warns.join("\n"); $("add-warn").classList.remove("hidden"); }
+else $("add-warn").classList.add("hidden");
+$("add-ocr-status").textContent = "読み取りました。数字・単位・記号は間違いやすいので、保存前に直してね";
 addStep(2);
+}
+$("add-photo").addEventListener("change", ()=>{
+const file = $("add-photo").files[0]; if(!file) return;
+if(addObjectUrl) URL.revokeObjectURL(addObjectUrl);
+addObjectUrl = URL.createObjectURL(file);
+const img = new Image();
+img.onload = ()=>{
+  addImgEl = img;
+  $("add-crop-img").src = addObjectUrl;
+  addCorners = [{x:.06,y:.06},{x:.94,y:.06},{x:.94,y:.94},{x:.06,y:.94}];
+  $("add-crop-wrap").classList.remove("hidden");
+  $("add-crop-img").onload = ()=>drawCrop();
+  drawCrop();
+  $("add-ocr-status").textContent = "範囲を合わせて「この範囲で読み取る」を押してね（端末内で処理し、写真は保存されません）";
+};
+img.onerror = ()=>{ $("add-ocr-status").textContent = "画像を開けませんでした。別の写真で試してね"; };
+img.src = addObjectUrl;
+});
+$("add-crop-go").addEventListener("click", async ()=>{
+if(!addImgEl || !addCorners) return;
+$("add-ocr-status").textContent = "読み取り中…（端末内で処理しています）";
+try {
+  const canvas = ocrWarp(addImgEl, addCorners);
+  const res = await ocrImageToText(canvas, 6);
+  showOcrResult(res, canvas.toDataURL("image/jpeg", 0.85));
+} catch(e) {
+  $("add-ocr-status").textContent = "読み取れませんでした。範囲を変えて試すか、手入力してね";
+}
+});
+$("add-crop-full").addEventListener("click", async ()=>{
+const file = $("add-photo").files[0]; if(!file) return;
+$("add-ocr-status").textContent = "読み取り中…（端末内で処理しています）";
+try {
+  const res = await ocrImageToText(file);
+  showOcrResult(res, addObjectUrl);
 } catch(e) {
   $("add-ocr-status").textContent = "読み取れませんでした。写真の文字をコピーして貼るか、手入力してね";
 }
