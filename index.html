@@ -216,7 +216,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <button class="primary hidden" id="q-next">次へ</button>
 <button class="hidden" id="q-finish">今日はここまで</button>
 </div>
-<button id="q-quit">ここまで</button>
+<button id="q-quit">中断する</button>
 </div>
 
 <div id="cloze" class="hidden">
@@ -258,7 +258,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="c-finish">今日はここまで</button>
 </div>
 </div>
-<button id="c-quit">ここまで</button>
+<button id="c-quit">中断する</button>
 </div>
 
 <div id="calc" class="hidden">
@@ -641,8 +641,8 @@ DATA = j;
 $("sel-subject").innerHTML = DATA.subjects.map(s=>`<option value="${s.id}">${s.name}</option>`).join("");
 $("sel-cat").innerHTML = QuizCore.CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 $("sel-theme").innerHTML = QuizCore.THEMES.map(th=>`<option value="${th.id}">${th.name}</option>`).join("");
-buildSubjectCards(); selectSubject("");
-fillUnits(); restorePrefs(); renderHome(); applySettings();
+buildSubjectCards(); if(!restorePrefs()) selectSubject("");
+renderHome(); applySettings();
 }).catch(e=>{ document.body.innerHTML = "<p style='padding:20px'>問題データの読み込みに失敗しました。開発サーバー経由で開いてください。</p>";});
 $("sel-subject").addEventListener("change", fillUnits);
 $("sel-unit").addEventListener("change", ()=>{ if($("sel-unit").value) $("sel-mode").value = "unit"; savePrefs(); });
@@ -657,12 +657,13 @@ const PREFS_KEY = "anki-quiz-dev-prefs";
 function savePrefs(){ try{ localStorage.setItem(PREFS_KEY, JSON.stringify({ subject: $("sel-subject").value, unit: $("sel-unit").value, mode: $("sel-mode").value })); }catch(e){} }
 function restorePrefs(){
 try{
-const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if(!p) return;
-if(p.subject !== undefined && [...$("sel-subject").options].some(o=>o.value === p.subject)) selectSubject(p.subject);
+const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if(!p) return false;
+if(p.subject !== undefined) selectSubject(p.subject || "");
 if(p.unit && [...$("sel-unit").options].some(o=>o.value === p.unit)) $("sel-unit").value = p.unit;
 if(p.mode && [...$("sel-mode").options].some(o=>o.value === p.mode)) $("sel-mode").value = p.mode;
 savePrefs();
-}catch(e){}
+return true;
+}catch(e){ return false; }
 }
 function selectSubject(id){
 $("sel-subject").value = id;
@@ -754,7 +755,7 @@ $("q-count").textContent = endless ? `${endless.answered + 1} 問目` : `${idx+1
 $("q-bar").parentElement.style.display = endless ? "none" : "";
 $("q-bar").style.width = (idx/session.length*100)+"%";
 $("q-text").textContent = hide ? toCardQuestion(q.question) : q.question;
-$("q-explain").classList.add("hidden"); $("q-next").classList.add("hidden"); $("q-finish").classList.add("hidden");
+$("q-explain").classList.add("hidden"); $("q-next").classList.add("hidden"); $("q-finish").classList.add("hidden"); $("q-quit").classList.remove("hidden");
 $("q-hint-text").classList.add("hidden"); $("q-hint-text").textContent = "";
 $("q-hint").classList.remove("hidden"); $("q-showans").classList.remove("hidden");
 $("q-later").textContent = laterSet.has(q.id) ? "復習に入れた ✓" : "あとで復習";
@@ -786,6 +787,7 @@ ex.appendChild(tgl); ex.appendChild(body);
 }
 ex.classList.remove("hidden"); $("q-next").textContent = endless ? "次の問題" : (idx === session.length - 1 ? "結果を見る" : "次へ"); $("q-next").classList.remove("hidden");
 $("q-finish").classList.toggle("hidden", !endless);
+if(endless) $("q-quit").classList.add("hidden"); // 回答後は「次の問題」「今日はここまで」のみ
 $("q-hint").classList.add("hidden"); $("q-showans").classList.add("hidden");
 }
 function renderChoices(q){
@@ -1631,7 +1633,7 @@ const q = cardList[cardIdx];
 if(endless && endless.kind === "cards" && !endless.seen.includes(q.id)) endless.seen.push(q.id);
 setCatPose($("c-cat"), "think");
 $("c-count").textContent = endless ? `${endless.answered + 1} 問目` : `${cardIdx+1} / ${cardList.length}`;
-$("c-after").classList.add("hidden");
+$("c-after").classList.add("hidden"); $("c-quit").classList.remove("hidden");
 $("c-front").textContent = toCardQuestion(q.question);
 $("c-back").classList.add("hidden"); $("c-judge").classList.add("hidden"); $("c-flip").classList.remove("hidden");
 $("c-back").innerHTML = "";
@@ -1657,7 +1659,7 @@ if(endless && endless.kind === "cards"){
 endless.answered++;
 if(known) correctCount++; else if(!sessionWrongIds.includes(q.id)) sessionWrongIds.push(q.id);
 pendingAdvance = true; saveSession();
-$("c-judge").classList.add("hidden"); $("c-after").classList.remove("hidden");
+$("c-judge").classList.add("hidden"); $("c-after").classList.remove("hidden"); $("c-quit").classList.add("hidden"); // 判定後は「次の問題」「今日はここまで」のみ
 return;
 }
 cardIdx++; if(cardIdx >= cardList.length){ clearSavedSession(); sessionKind = null; show("home"); } else renderCard();

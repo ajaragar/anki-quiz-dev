@@ -486,6 +486,7 @@
         check("casual-explanation-opens", true, "同上");
       }
       check("casual-next-is-endless", document.getElementById("q-next").textContent === "次の問題" && !document.getElementById("q-finish").classList.contains("hidden"), document.getElementById("q-next").textContent);
+      check("casual-quit-hidden-on-feedback", document.getElementById("q-quit").classList.contains("hidden"));
       await sleep(450);
       document.getElementById("q-finish").click();
       const q1Done = await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
@@ -539,7 +540,8 @@
       const exText = document.getElementById("q-explain").textContent;
       check("casual-wrong-shows-answer-and-point", exText.includes("不正解") && exText.includes("正解は"), exText.slice(0, 60));
       check("casual-next-label-endless", document.getElementById("q-next").textContent === "次の問題", document.getElementById("q-next").textContent);
-      check("casual-quit-label", document.getElementById("q-quit").textContent === "ここまで");
+      check("casual-quit-label", document.getElementById("q-quit").textContent === "中断する");
+      check("casual-quit-hidden-after-answer", document.getElementById("q-quit").classList.contains("hidden"));
       check("casual-result-no-score", document.getElementById("r-score") === null);
       document.getElementById("q-finish").click();
       await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
@@ -620,6 +622,16 @@
       document.getElementById("q-quit").click();
       await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
       [...document.querySelectorAll("#home-subj button")].find(b => b.dataset.subj === "").click(); await sleep(30);
+      // --- 学習条件の永続保存（復元ロジック） ---
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "rekishi").click();
+      const unitSel = document.getElementById("sel-unit"); unitSel.value = "明治日本"; unitSel.dispatchEvent(new Event("change")); await sleep(30);
+      const savedPrefs = JSON.parse(localStorage.getItem("anki-quiz-dev-prefs") || "{}");
+      check("prefs-saved", savedPrefs.subject === "rekishi" && savedPrefs.unit === "明治日本" && savedPrefs.mode === "unit", JSON.stringify(savedPrefs));
+      document.getElementById("sel-subject").value = ""; document.getElementById("sel-unit").value = ""; document.getElementById("sel-mode").value = "random"; // 再読込相当（保存は書き換えない）
+      const restoredOk = restorePrefs();
+      check("prefs-restored", restoredOk && document.getElementById("sel-subject").value === "rekishi" && document.getElementById("sel-unit").value === "明治日本" && document.getElementById("sel-mode").value === "unit", document.getElementById("sel-subject").value + "/" + document.getElementById("sel-unit").value + "/" + document.getElementById("sel-mode").value);
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "").click();
+      document.getElementById("sel-mode").value = "unit"; document.getElementById("sel-mode").dispatchEvent(new Event("change"));
       // --- ホームの「勉強する」は学習タブの設定（科目・単元・方法）を使う ---
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "butsuri").click();
       document.querySelector('#tabbar button[data-tab="home"]').click(); await sleep(60);
