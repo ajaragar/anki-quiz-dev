@@ -152,6 +152,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="rec-detail-toggle" style="width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-top:10px">詳細な記録を見る</button>
 <div id="rec-detail" class="hidden">
 <div id="g-counts" style="font-size:14px;margin-top:8px"></div>
+<div style="font-size:12px;color:#333;margin-top:4px">問題（800問）と習得項目（430項目）は分けて数えています</div>
 <div id="g-goal" style="font-size:14px;margin-top:6px"></div>
 <div class="meter" id="g-meter"><i></i><i></i><i></i><i></i><i></i></div>
 <div id="st-summary" style="font-size:14px;margin-top:8px"></div>
@@ -162,7 +163,6 @@ body.tabbing .wrap{padding-bottom:104px}
 </div>
 <div class="card">
 <div style="font-weight:800;font-size:17px">単元別の達成マップ</div>
-<div style="font-size:12px;color:#333">問題（800問）と習得項目（430項目）は分けて数えています</div>
 <div id="unitmap" style="font-size:13px"></div>
 </div>
 </div>
@@ -441,7 +441,7 @@ let sessionKind = null, pendingAdvance = false, sessionOrigin = "home";
 const SESSION_KEY = "anki-quiz-dev-session"; // 本セッション用（従来キーと同一＝移行不要）
 const SESSION_KEY_QUICK = "anki-quiz-dev-session-quick"; // ホーム単発練習用
 let sessionSlot = "main", sessionOrders = {}, sessionRevealedIds = [];
-function slotKey(){ return sessionSlot === "quick" ? SESSION_KEY_QUICK : SESSION_KEY; }
+function slotKey(){ return (sessionKind === "quiz" && session.length === 1) ? SESSION_KEY_QUICK : SESSION_KEY; } // 1問だけのセッションだけ単発用スロットへ。それ以外は本セッションを上書きしない
 function saveSession(){
 try{
 if(sessionKind === "quiz" && session.length){ localStorage.setItem(slotKey(), JSON.stringify({ kind: "quiz", ids: session.map(q=>q.id), idx, correctCount, wrongIds: sessionWrongIds.slice(), revealedIds: sessionRevealedIds.slice(), orders: sessionOrders, hide: sessionHide, retry: isRetrySession, answeredPending: pendingAdvance })); }

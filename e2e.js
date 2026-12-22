@@ -555,6 +555,10 @@
       if (titleChip) { titleChip.click(); await sleep(30); }
       check("records-review-opens", titleChip && !document.getElementById("g-review").classList.contains("hidden") && document.getElementById("g-review-body").textContent.includes("答え："), document.getElementById("g-review-body").textContent.slice(0, 40));
       document.getElementById("g-review-close").click();
+      const aggText = "問題（800問）と習得項目（430項目）は分けて数えています";
+      const inFold = [...document.querySelectorAll("#rec-detail div")].some(d => d.textContent === aggText);
+      const mapCard = document.getElementById("unitmap").parentElement;
+      check("records-aggregate-in-fold", inFold && !mapCard.textContent.includes(aggText), "inFold=" + inFold);
       document.querySelector('#tabbar button[data-tab="home"]').click();
       sessionStorage.setItem("e2e-phase", "done");
       render();
