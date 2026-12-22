@@ -303,7 +303,10 @@ body.tabbing .wrap{padding-bottom:104px}
 <div class="card">
 <div class="b1-cat small" id="h-cat" data-cat="white" data-pose="read"></div>
 <div style="font-weight:800;font-size:19px">資料読み取り（歴史総合）</div>
+<label>時代で絞り込む</label><select id="h-era"></select>
+<label>種類で絞り込む</label><select id="h-kind"></select>
 <label>資料</label><select id="h-source"></select>
+<div id="h-nomatch" class="hidden" style="font-size:14px;margin-top:6px">この絞り込みに合う資料がありません。<button id="h-clear-filter" style="width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-left:6px">絞り込みを解除</button></div>
 <div id="h-desc" style="font-size:14px;margin-top:6px"></div>
 <div id="h-imgarea" style="margin-top:10px">
 <button class="primary" id="h-load">画像を表示する</button>
@@ -319,6 +322,10 @@ body.tabbing .wrap{padding-bottom:104px}
 <div id="h-credit-detail" class="hidden" style="font-size:12px;color:#333;margin-top:4px"></div>
 <div id="h-questions"></div>
 <div class="meta" style="margin-top:12px"><button id="h-prev" style="width:auto;padding:8px 18px;min-height:44px">← 前の問題</button><span id="h-prog" style="font-weight:800"></span><button id="h-next" style="width:auto;padding:8px 18px;min-height:44px">次の問題 →</button></div>
+<div id="h-done" class="hidden" style="margin-top:10px">
+<div id="h-done-text" style="font-weight:800;font-size:16px"></div>
+<div class="meta" style="margin-top:8px"><button id="h-finish" class="primary" style="flex:1">おわる</button><button id="h-retry-wrong" style="flex:1">間違えた問題だけ</button></div>
+</div>
 <button id="h-reset">この資料を最初から解き直す</button>
 </div>
 <button id="h-back">もどる</button>
@@ -881,34 +888,77 @@ show("result");
 $("btn-cloze").addEventListener("click", ()=>{ sessionOrigin = "tab-study"; startCloze(null); });
 
 /* ===== 歴史 資料読み取り ===== */
-let hSrcIdx = 0, hQIdx = 0, hAnswered = {}; // hAnswered: qid -> {chosen, correct}
+let hSrcIdx = 0, hPos = 0, hViewIds = null, hRetry = false, hFiltersBuilt = false, hState = {}; // hState: sourceId -> {answers, pos, imgShown}
 function hSource(){ return HSRC[hSrcIdx]; }
+function hStore(){ const s = hSource(); if(!hState[s.id]) hState[s.id] = { answers: {}, pos: 0, imgShown: false }; return hState[s.id]; }
+function hFilteredIdx(){ const era = $("h-era").value, kind = $("h-kind").value; return HSRC.map((s,i)=>i).filter(i => (!era || HSRC[i].era === era) && (!kind || HSRC[i].kind === kind)); }
+function buildHistoryFilters(){
+if(hFiltersBuilt) return; hFiltersBuilt = true;
+const eras = [...new Set(HSRC.map(s=>s.era).filter(Boolean))];
+const kinds = [...new Set(HSRC.map(s=>s.kind).filter(Boolean))];
+$("h-era").innerHTML = `<option value="">（全部）</option>` + eras.map(e=>`<option>${e}</option>`).join("");
+$("h-kind").innerHTML = `<option value="">（全部）</option>` + kinds.map(k=>`<option>${k}</option>`).join("");
+}
+function buildHistoryOptions(){
+const idxs = hFilteredIdx();
+$("h-source").innerHTML = idxs.map(i=>`<option value="${i}">${HSRC[i].title}（${HSRC[i].year}）</option>`).join("");
+$("h-nomatch").classList.toggle("hidden", idxs.length > 0);
+$("h-source").disabled = !idxs.length;
+if(idxs.length && !idxs.includes(hSrcIdx)) hSrcIdx = idxs[0];
+if(idxs.length) $("h-source").value = hSrcIdx;
+}
 function openHistory(){
 if(!HSRC){ alert("資料データが読み込めていません"); return; }
-$("h-source").innerHTML = HSRC.map((s,i)=>`<option value="${i}">${s.title}（${s.year}）</option>`).join("");
-$("h-source").value = hSrcIdx;
+buildHistoryFilters(); buildHistoryOptions();
 renderHistorySource(); show("history");
 }
+function loadHistoryImage(){
+const s = hSource(), img = $("h-img"), st = hStore();
+st.imgShown = true;
+$("h-load").classList.add("hidden");
+$("h-loading").classList.remove("hidden");
+img.onload = ()=>{ $("h-loading").classList.add("hidden"); $("h-imgwrap").classList.remove("hidden"); $("h-fallback").classList.add("hidden"); };
+img.onerror = ()=>{
+$("h-loading").classList.add("hidden");
+$("h-imgwrap").classList.add("hidden");
+const fb = $("h-fallback"); fb.classList.remove("hidden"); fb.innerHTML = "";
+fb.appendChild(document.createTextNode("画像を読み込めませんでした。通信環境を確認するか、掲載元ページで画像を見てください。この問題は飛ばしても間違いにはなりません。"));
+};
+img.src = s.image;
+}
 function renderHistorySource(){
-const s = hSource(); hAnswered = {};
+const s = hSource(); const st = hStore();
+hRetry = false; hViewIds = s.questions.map(q=>q.id);
+hPos = Math.min(st.pos || 0, hViewIds.length - 1);
 setCatPose($("h-cat"), "read");
 $("h-desc").textContent = s.description;
-$("h-imgwrap").classList.add("hidden"); $("h-fallback").classList.add("hidden"); $("h-loading").classList.add("hidden"); $("h-load").classList.remove("hidden"); $("h-load").disabled = false;
+$("h-done").classList.add("hidden");
 $("h-credit").innerHTML = "";
-const shortCredit = s.credit.length > 42 ? s.credit.split("。")[0] + "。" : s.credit;
-const cr = document.createElement("div"); cr.textContent = "出典: " + shortCredit; $("h-credit").appendChild(cr);
+const cr = document.createElement("div"); cr.textContent = "出典: " + s.credit; $("h-credit").appendChild(cr);
 const det = $("h-credit-detail"); det.innerHTML = ""; det.classList.add("hidden"); $("h-credit-toggle").textContent = "出典の詳細";
-const full = document.createElement("div"); full.textContent = s.credit; det.appendChild(full);
+const full = document.createElement("div"); full.textContent = s.fullCredit || s.credit; det.appendChild(full);
+const warn = document.createElement("div"); warn.style.marginTop = "4px"; warn.textContent = "※ 掲載元ページやファイル名に、正解が含まれていることがあります。開く前に注意してね。"; det.appendChild(warn);
 const link = document.createElement("a"); link.href = s.sourceUrl; link.target = "_blank"; link.rel = "noopener"; link.textContent = "掲載元ページを開く"; det.appendChild(link);
 if(s.extra){ const ex = document.createElement("div"); const a2 = document.createElement("a"); a2.href = s.extra; a2.target = "_blank"; a2.rel = "noopener"; a2.textContent = "関連資料（訂正文など）"; ex.appendChild(a2); det.appendChild(ex); }
-hQIdx = 0;
+if(st.imgShown) loadHistoryImage();
+else { $("h-imgwrap").classList.add("hidden"); $("h-fallback").classList.add("hidden"); $("h-loading").classList.add("hidden"); $("h-load").classList.remove("hidden"); $("h-load").disabled = false; }
 renderHistoryQuestion();
 }
+function hAllAnswered(){ const st = hStore(); return hSource().questions.every(q=>st.answers[q.id]); }
+function updateHistoryNav(){
+const st = hStore(); const qid = hViewIds[hPos];
+const last = hPos === hViewIds.length - 1;
+$("h-prev").classList.toggle("hidden", hPos === 0);
+const next = $("h-next");
+if(!last){ next.classList.remove("hidden"); next.textContent = "次の問題 →"; next.disabled = !st.answers[qid]; }
+else if(hAllAnswered()){ next.classList.remove("hidden"); next.textContent = "結果を見る"; next.disabled = false; }
+else next.classList.add("hidden");
+}
 function renderHistoryQuestion(){
-const s = hSource(); const q = s.questions[hQIdx];
-$("h-prog").textContent = `問題 ${hQIdx + 1} / ${s.questions.length}`;
-$("h-prev").disabled = hQIdx === 0;
-$("h-next").disabled = hQIdx === s.questions.length - 1;
+const s = hSource(); const st = hStore();
+const q = s.questions.find(x=>x.id===hViewIds[hPos]);
+$("h-prog").textContent = `問題 ${hPos + 1} / ${hViewIds.length}`;
+updateHistoryNav();
 const wrap = $("h-questions"); wrap.innerHTML = "";
 const box = document.createElement("div"); box.className = "hq"; box.dataset.qid = q.id; box.style.marginTop = "4px";
 const focus = document.createElement("div"); focus.style.fontWeight = "800"; focus.textContent = q.focus; box.appendChild(focus);
@@ -923,7 +973,7 @@ ch.appendChild(b);
 box.appendChild(ch);
 const fb = document.createElement("div"); fb.className = "h-fb"; fb.style.marginTop = "6px"; box.appendChild(fb);
 wrap.appendChild(box);
-const prev = hAnswered[q.id];
+const prev = st.answers[q.id];
 if(prev){ // 移動して戻っても回答済みの状態を復元する（再記録はしない）
 for(const b of ch.querySelectorAll("button")){ b.disabled = true; if(b.dataset.value === q.answer) b.style.outline = "3px solid var(--accent)"; if(b.dataset.value === prev.chosen && !prev.correct) b.style.outline = "3px solid #c00"; }
 const head = document.createElement("div"); head.style.fontWeight = "800"; head.textContent = prev.correct ? "⭕ 正解" : `❌ 正解は「${q.answer}」`; fb.appendChild(head);
@@ -931,36 +981,51 @@ const ex = document.createElement("div"); ex.className = "explain"; ex.textConte
 }
 }
 function hAnswer(q, btn, ch){
-if(hAnswered[q.id]) return; // 連打・二重回答を防ぐ
+const st = hStore();
+if(st.answers[q.id]) return; // 連打・二重回答を防ぐ
 const correct = btn.dataset.value === q.answer;
-hAnswered[q.id] = { chosen: btn.dataset.value, correct };
+st.answers[q.id] = { chosen: btn.dataset.value, correct };
 QuizCore.recordAnswer(state, q.id, correct, undefined, `hist-${q.id}-${Date.now()}`, { mode: "history" }); persist();
 for(const b of ch.querySelectorAll("button")){ b.disabled = true; if(b.dataset.value === q.answer) b.style.outline = "3px solid var(--accent)"; }
 const fb = btn.closest(".hq").querySelector(".h-fb");
 fb.innerHTML = "";
 const head = document.createElement("div"); head.style.fontWeight = "800"; head.textContent = correct ? "⭕ 正解" : `❌ 正解は「${q.answer}」`; fb.appendChild(head);
 const ex = document.createElement("div"); ex.className = "explain"; ex.textContent = q.explanation; fb.appendChild(ex);
+updateHistoryNav();
 }
-$("h-prev").addEventListener("click", ()=>{ if(hQIdx > 0){ hQIdx--; renderHistoryQuestion(); } });
-$("h-next").addEventListener("click", ()=>{ if(hQIdx < hSource().questions.length - 1){ hQIdx++; renderHistoryQuestion(); } });
-$("h-source").addEventListener("change", ()=>{ hSrcIdx = Number($("h-source").value); renderHistorySource(); });
-$("h-load").addEventListener("click", ()=>{
-const s = hSource(), img = $("h-img");
-$("h-load").classList.add("hidden");
-$("h-loading").classList.remove("hidden");
-img.onload = ()=>{ $("h-loading").classList.add("hidden"); $("h-imgwrap").classList.remove("hidden"); $("h-fallback").classList.add("hidden"); };
-img.onerror = ()=>{
-$("h-loading").classList.add("hidden");
-$("h-imgwrap").classList.add("hidden");
-const fb = $("h-fallback"); fb.classList.remove("hidden"); fb.innerHTML = "";
-fb.appendChild(document.createTextNode("画像を読み込めませんでした。通信環境を確認するか、掲載元ページで画像を見てください。"));
-};
-img.src = s.image;
+function showHistoryDone(){
+const s = hSource(); const st = hStore();
+const total = s.questions.length;
+const ok = s.questions.filter(q=>st.answers[q.id] && st.answers[q.id].correct).length;
+const wrong = s.questions.filter(q=>st.answers[q.id] && !st.answers[q.id].correct);
+$("h-done-text").textContent = `この資料は ${ok} / ${total} 問できた！`;
+$("h-retry-wrong").classList.toggle("hidden", !wrong.length);
+$("h-done").classList.remove("hidden");
+}
+$("h-prev").addEventListener("click", ()=>{ if(hPos > 0){ hPos--; if(!hRetry) hStore().pos = hPos; $("h-done").classList.add("hidden"); renderHistoryQuestion(); } });
+$("h-next").addEventListener("click", ()=>{
+if($("h-next").textContent === "結果を見る"){ showHistoryDone(); return; }
+if(hPos < hViewIds.length - 1){ hPos++; if(!hRetry) hStore().pos = hPos; renderHistoryQuestion(); }
 });
+$("h-finish").addEventListener("click", ()=>show(lastTab));
+$("h-retry-wrong").addEventListener("click", ()=>{
+const s = hSource(); const st = hStore();
+const wrong = s.questions.filter(q=>st.answers[q.id] && !st.answers[q.id].correct).map(q=>q.id);
+if(!wrong.length) return;
+for(const id of wrong) delete st.answers[id];
+hViewIds = wrong; hRetry = true; hPos = 0;
+$("h-done").classList.add("hidden");
+renderHistoryQuestion();
+});
+$("h-source").addEventListener("change", ()=>{ hSrcIdx = Number($("h-source").value); renderHistorySource(); });
+$("h-era").addEventListener("change", ()=>{ buildHistoryOptions(); renderHistorySource(); });
+$("h-kind").addEventListener("change", ()=>{ buildHistoryOptions(); renderHistorySource(); });
+$("h-clear-filter").addEventListener("click", ()=>{ $("h-era").value = ""; $("h-kind").value = ""; buildHistoryOptions(); renderHistorySource(); });
+$("h-load").addEventListener("click", loadHistoryImage);
 $("h-zoom").addEventListener("click", ()=>{ $("zoom-img").src = $("h-img").src; $("zoom").classList.remove("hidden"); });
 $("zoom-close").addEventListener("click", ()=>$("zoom").classList.add("hidden"));
 $("zoom").addEventListener("click", (e)=>{ if(e.target === $("zoom")) $("zoom").classList.add("hidden"); });
-$("h-reset").addEventListener("click", renderHistorySource);
+$("h-reset").addEventListener("click", ()=>{ delete hState[hSource().id]; renderHistorySource(); });
 $("h-back").addEventListener("click", ()=>show(lastTab));
 $("h-credit-toggle").addEventListener("click", ()=>{ const d = $("h-credit-detail"); d.classList.toggle("hidden"); $("h-credit-toggle").textContent = d.classList.contains("hidden") ? "出典の詳細" : "出典の詳細を閉じる"; });
 $("btn-history").addEventListener("click", openHistory);
@@ -1193,6 +1258,7 @@ $("k-group").value = gi;
 $("k-q").innerHTML = groups[gi].items.map((s,qi)=>`<option value="${STEPS.indexOf(s)}">問${qi+1}</option>`).join("");
 $("k-q").value = calcIdx;
 $("k-problem").textContent = (PROMPTS && PROMPTS[step.id]) || step.problem;
+$("k-next").textContent = calcIdx === STEPS.length - 1 ? "おわる" : "次の問題";
 $("k-guide").classList.toggle("hidden", !calcGuided);
 $("k-guide-btn").textContent = calcGuided ? "公式と単位を見る: ON" : "公式と単位を見る: OFF";
 formulaHTML($("k-formula"), step, $("k-meaning"));
@@ -1278,7 +1344,7 @@ $("k-after").classList.remove("hidden");
 setCatPose($("k-cat"), g.status === "wrong" ? "think" : "cheer");
 });
 $("k-retry").addEventListener("click", ()=>openCalc(calcIdx));
-$("k-next").addEventListener("click", ()=>openCalc((calcIdx + 1) % STEPS.length));
+$("k-next").addEventListener("click", ()=>{ if(calcIdx < STEPS.length - 1) openCalc(calcIdx + 1); else show(lastTab); }); // 末尾では循環せず終了する
 $("k-back").addEventListener("click", ()=>show(lastTab));
 $("btn-calc").addEventListener("click", ()=>openCalc(0));
 function openDict(){
@@ -1375,6 +1441,18 @@ ex.classList.add("hidden");
 const exTgl = document.createElement("button"); exTgl.textContent = "解説を見る"; exTgl.style.cssText = "width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-top:6px";
 exTgl.addEventListener("click", ()=>{ ex.classList.toggle("hidden"); exTgl.textContent = ex.classList.contains("hidden")? "解説を見る": "解説を閉じる"; });
 box.appendChild(exTgl); box.appendChild(ex);
+}
+if(e.kind === "history" && e.sourceId){
+const sb = document.createElement("button"); sb.textContent = "資料を見る"; sb.style.cssText = "width:auto;padding:6px 14px;min-height:40px;font-size:13px;margin-top:6px";
+sb.addEventListener("click", ()=>{
+if(!HSRC) return;
+const i = HSRC.findIndex(x=>x.id===e.sourceId); if(i < 0) return;
+buildHistoryFilters(); $("h-era").value = ""; $("h-kind").value = ""; hSrcIdx = i; buildHistoryOptions();
+const s2 = HSRC[i]; if(!hState[s2.id]) hState[s2.id] = { answers: {}, pos: 0, imgShown: false };
+hState[s2.id].pos = Math.max(0, s2.questions.findIndex(q=>q.id===e.id));
+renderHistorySource(); show("history");
+});
+box.appendChild(sb);
 }
 if(e.calcNote){
 const cn = document.createElement("div"); cn.style.fontSize = "13px"; cn.style.marginTop = "4px";

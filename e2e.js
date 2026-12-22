@@ -293,10 +293,18 @@
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
       const hm = document.getElementById("sel-m-mode"); hm.value = "history"; hm.dispatchEvent(new Event("change"));
       check("hist-notebook-entry", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes(HSRC[0].questions[1].question)), "");
+      const nbBox = [...document.querySelectorAll("#m-list .explain")].find(e => e.textContent.includes(HSRC[0].questions[1].question));
+      const srcBtn = nbBox && [...nbBox.querySelectorAll("button")].find(b => b.textContent === "資料を見る");
+      check("hist-notebook-source-button", !!srcBtn);
+      if (srcBtn) { srcBtn.click(); await sleep(150); }
+      check("hist-notebook-opens-source", srcBtn && !document.getElementById("history").classList.contains("hidden") && document.getElementById("h-prog").textContent.includes("問題 2"), document.getElementById("h-prog").textContent);
+      document.getElementById("h-back").click();
+      document.getElementById("btn-mistakes").click();
+      await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
       hm.value = ""; hm.dispatchEvent(new Event("change"));
       document.getElementById("m-back").click();
 
-      // --- 全6資料: 表示・読み込み中表示・拡大（外部到達不可のため画像はローカル差し替えで経路確認） ---
+      // --- 全100資料: 表示確認（読み込み・拡大は先頭6件で経路確認。外部到達不可のため画像はローカル差し替え） ---
       document.getElementById("btn-history").click();
       await waitFor(() => !document.getElementById("history").classList.contains("hidden"));
       let allSrcOk = true, allLoadOk = true;
@@ -304,21 +312,83 @@
         const sel = document.getElementById("h-source"); sel.value = String(i); sel.dispatchEvent(new Event("change"));
         const n = document.querySelectorAll("#h-questions .hq").length;
         if (n !== 1 || !document.getElementById("h-prog").textContent.includes("/ " + HSRC[i].questions.length)) allSrcOk = false;
-        HSRC[i].image = "assets/white.png"; // 経路確認用（原本データは不変）
-        document.getElementById("h-source").dispatchEvent(new Event("change"));
-        document.getElementById("h-load").click();
-        const loadingShown = !document.getElementById("h-loading").classList.contains("hidden");
-        await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden"), 4000).catch(() => {});
-        const shown = !document.getElementById("h-imgwrap").classList.contains("hidden") && document.getElementById("h-loading").classList.contains("hidden");
-        if (!shown) allLoadOk = false;
-        document.getElementById("h-zoom").click(); await sleep(60);
-        const zOpen = getComputedStyle(document.getElementById("zoom")).display !== "none";
-        document.getElementById("zoom-close").click();
-        const zClosed = getComputedStyle(document.getElementById("zoom")).display === "none";
-        if (!zOpen || !zClosed) allLoadOk = false;
+        if (i < 6) {
+          HSRC[i].image = "assets/white.png"; // 経路確認用（原本データは不変）
+          document.getElementById("h-source").dispatchEvent(new Event("change"));
+          if (!document.getElementById("h-load").classList.contains("hidden")) document.getElementById("h-load").click(); // 表示済みの資料は自動で読み込まれるため、その場合は押さない
+          await waitFor(() => !document.getElementById("h-imgwrap").classList.contains("hidden") && document.getElementById("h-loading").classList.contains("hidden"), 4000).catch(() => {});
+          const shown = !document.getElementById("h-imgwrap").classList.contains("hidden") && document.getElementById("h-loading").classList.contains("hidden");
+          if (!shown) allLoadOk = false;
+          document.getElementById("h-zoom").click(); await sleep(60);
+          const zOpen = getComputedStyle(document.getElementById("zoom")).display !== "none";
+          document.getElementById("zoom-close").click();
+          const zClosed = getComputedStyle(document.getElementById("zoom")).display === "none";
+          if (!zOpen || !zClosed) allLoadOk = false;
+        }
       }
-      check("hist-all6-render", allSrcOk);
-      check("hist-all6-load-zoom", allLoadOk);
+      check("hist-all100-render", allSrcOk && HSRC.length === 100);
+      check("hist-load-zoom-sample", allLoadOk);
+
+      // --- 絞り込み: 種類・時代・該当なし→解除 ---
+      const kindSel = document.getElementById("h-kind"); kindSel.value = "肖像"; kindSel.dispatchEvent(new Event("change"));
+      check("hist-filter-kind", document.getElementById("h-source").options.length === 30, "opts=" + document.getElementById("h-source").options.length);
+      kindSel.value = "ポスター"; kindSel.dispatchEvent(new Event("change"));
+      const eraSel = document.getElementById("h-era"); eraSel.value = "近代"; eraSel.dispatchEvent(new Event("change"));
+      check("hist-filter-nomatch", !document.getElementById("h-nomatch").classList.contains("hidden") && document.getElementById("h-source").options.length === 0);
+      document.getElementById("h-clear-filter").click(); await sleep(60);
+      check("hist-filter-cleared", document.getElementById("h-source").options.length === 100 && document.getElementById("h-nomatch").classList.contains("hidden"));
+
+      // --- 資料切替時の回答・位置の保持 ---
+      const selP = document.getElementById("h-source");
+      const pIdx = HSRC.findIndex(s => s.id === "fish");
+      selP.value = String(pIdx); selP.dispatchEvent(new Event("change"));
+      const fishQ1 = document.querySelector("#h-questions .hq");
+      fishQ1.querySelector(`.choice[data-value="${HSRC[pIdx].questions[0].answer}"]`).click(); await sleep(60);
+      document.getElementById("h-next").click(); await sleep(60);
+      check("hist-keep-pos-before", document.getElementById("h-prog").textContent.includes("問題 2"));
+      selP.value = "0"; selP.dispatchEvent(new Event("change"));
+      selP.value = String(pIdx); selP.dispatchEvent(new Event("change"));
+      check("hist-keep-pos-after", document.getElementById("h-prog").textContent.includes("問題 2"), document.getElementById("h-prog").textContent);
+      document.getElementById("h-prev").click(); await sleep(60);
+      const backQ1 = document.querySelector("#h-questions .hq");
+      check("hist-keep-answer-after", backQ1.querySelector(".h-fb").textContent.includes("正解") && [...backQ1.querySelectorAll(".choice")].every(b => b.disabled), backQ1.querySelector(".h-fb").textContent.slice(0, 20));
+
+      // --- 最終問題: 「次の問題」を出さず、全問回答後に結果→間違えた問題だけ ---
+      const tIdx = HSRC.findIndex(s => s.id === "tokugawa"); // 全2問
+      selP.value = String(tIdx); selP.dispatchEvent(new Event("change"));
+      check("hist-prev-hidden-first", document.getElementById("h-prev").classList.contains("hidden"));
+      const tq1 = document.querySelector("#h-questions .hq");
+      tq1.querySelector(`.choice[data-value="${HSRC[tIdx].questions[0].answer}"]`).click(); await sleep(60);
+      document.getElementById("h-next").click(); await sleep(60);
+      check("hist-next-hidden-at-last", document.getElementById("h-next").classList.contains("hidden"), document.getElementById("h-prog").textContent);
+      const tq2 = document.querySelector("#h-questions .hq");
+      const tWrong = [...tq2.querySelectorAll(".choice")].find(b => b.dataset.value !== HSRC[tIdx].questions[1].answer);
+      tWrong.click(); await sleep(60);
+      check("hist-result-button", document.getElementById("h-next").textContent === "結果を見る" && !document.getElementById("h-next").classList.contains("hidden"));
+      document.getElementById("h-next").click(); await sleep(60);
+      check("hist-done-shown", !document.getElementById("h-done").classList.contains("hidden") && document.getElementById("h-done-text").textContent.includes("1 / 2"), document.getElementById("h-done-text").textContent);
+      check("hist-retry-wrong-shown", !document.getElementById("h-retry-wrong").classList.contains("hidden"));
+      document.getElementById("h-retry-wrong").click(); await sleep(60);
+      check("hist-retry-only-wrong", document.getElementById("h-prog").textContent.includes("問題 1 / 1"), document.getElementById("h-prog").textContent);
+      const rq = document.querySelector("#h-questions .hq");
+      rq.querySelector(`.choice[data-value="${HSRC[tIdx].questions[1].answer}"]`).click(); await sleep(60);
+      document.getElementById("h-next").click(); await sleep(60);
+      check("hist-done-after-retry", document.getElementById("h-done-text").textContent.includes("2 / 2"), document.getElementById("h-done-text").textContent);
+      document.getElementById("h-finish").click(); await sleep(60);
+      check("hist-finish-returns", document.getElementById("history").classList.contains("hidden") && document.querySelectorAll("#home:not(.hidden), #tab-study:not(.hidden)").length > 0);
+
+      // --- 計算の末尾: 「おわる」で終了し、先頭へ循環しない ---
+      openCalc(STEPS.length - 1);
+      await waitFor(() => !document.getElementById("calc").classList.contains("hidden"));
+      const lastStep = STEPS[STEPS.length - 1];
+      document.getElementById("k-expr").value = lastStep.expression;
+      document.getElementById("k-tostep2").click(); await sleep(60);
+      document.getElementById("k-ans").value = String(lastStep.answer);
+      document.getElementById("k-unit").value = lastStep.unit;
+      document.getElementById("k-check").click(); await sleep(60);
+      check("calc-last-next-is-finish", document.getElementById("k-next").textContent === "おわる", document.getElementById("k-next").textContent);
+      document.getElementById("k-next").click(); await sleep(60);
+      check("calc-last-finish-exits", document.getElementById("calc").classList.contains("hidden") && document.querySelectorAll("#home:not(.hidden), #tab-study:not(.hidden)").length > 0);
       document.getElementById("h-back").click();
 
       // --- わたしの問題: 教科書→穴埋め作成・テスト登録・下書き・復習・OCR ---
