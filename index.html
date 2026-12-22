@@ -91,6 +91,8 @@ body.tabbing .wrap{padding-bottom:104px}
 <h1 class="title">暗記クイズ！</h1>
 <div class="card">
 <div class="hero"><div class="b1-cat" id="cat-view" data-cat="white" data-pose="home" role="img" aria-label="相棒の猫"></div><div class="speech" id="cat-msg">ちょっと1問！</div></div>
+<div style="font-weight:800;margin-top:10px">科目を選ぶ</div>
+<div id="home-subj" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px"></div>
 <button class="primary" id="btn-study" style="margin-top:12px">勉強する</button>
 <button class="primary hidden" id="btn-resume" style="margin-top:10px">続きから</button>
 <button id="btn-mistakes">まちがいノート</button>
@@ -539,8 +541,21 @@ requestAnimationFrame(()=>window.scrollTo(0, 0));
 setTimeout(()=>window.scrollTo(0, 0), 50);
 }
 function setCatPose(el, pose){ if(el){ el.dataset.cat = state.settings.cat; el.dataset.pose = pose;}}
+function buildHomeSubjects(){
+const wrap = $("home-subj"); if(!wrap || !DATA) return;
+wrap.innerHTML = "";
+const cur = $("sel-subject").value;
+for(const s of [{ id: "", name: "すべての科目" }, ...DATA.subjects]){
+const b = document.createElement("button"); b.textContent = s.name; b.dataset.subj = s.id;
+const on = cur === s.id;
+b.style.background = on ? "var(--accent)" : "var(--card)"; b.style.color = on ? "#fff" : "var(--ink)";
+b.addEventListener("click", ()=>{ selectSubject(s.id); buildHomeSubjects(); });
+wrap.appendChild(b);
+}
+}
 function renderHome(){
 const s = QuizCore.stats(DATA.questions, state);
+buildHomeSubjects();
 reviewUI.sync();
 const pItems = state.personal || [];
 const pDue = pItems.filter(it=>!it.draft && (!state.perQuestion[it.id] || !state.perQuestion[it.id].nextReviewAt || state.perQuestion[it.id].nextReviewAt <= new Date().toISOString() || !state.perQuestion[it.id].attempts)).length;

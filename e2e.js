@@ -608,6 +608,18 @@
       check("study-subject-cards", document.querySelectorAll("#subj-cards button").length === 4, `n=${document.querySelectorAll("#subj-cards button").length}`);
       check("study-detail-collapsed", document.getElementById("study-detail").classList.contains("hidden"));
       check("study-unit-always-visible", !document.getElementById("study-detail").contains(document.getElementById("sel-unit")));
+      // --- ホームの科目選択 ---
+      document.querySelector('#tabbar button[data-tab="home"]').click(); await sleep(60);
+      check("home-subject-buttons", document.querySelectorAll("#home-subj button").length === 4, `n=${document.querySelectorAll("#home-subj button").length}`);
+      [...document.querySelectorAll("#home-subj button")].find(b => b.dataset.subj === "rekishi").click(); await sleep(30);
+      check("home-subject-syncs-study", document.getElementById("sel-subject").value === "rekishi", document.getElementById("sel-subject").value);
+      document.getElementById("btn-study").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      check("home-subject-applies", document.getElementById("q-meta").textContent.includes("歴史総合"), document.getElementById("q-meta").textContent);
+      document.getElementById("q-quit").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      [...document.querySelectorAll("#home-subj button")].find(b => b.dataset.subj === "").click(); await sleep(30);
       // --- ホームの「勉強する」は学習タブの設定（科目・単元・方法）を使う ---
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "butsuri").click();
       document.querySelector('#tabbar button[data-tab="home"]').click(); await sleep(60);
