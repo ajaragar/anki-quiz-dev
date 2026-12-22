@@ -131,7 +131,7 @@
      opts: {subject, unit, count(5/10/15), nowISO, rng} */
   function buildSession(questions, state, mode, opts) {
     const o = opts || {};
-    const count = [5, 10, 15].includes(o.count) ? o.count : 10;
+    const count = Number.isInteger(o.count) && o.count > 0 ? o.count : 10;
     const now = o.nowISO || new Date().toISOString();
     let pool = questions.filter((q) => q.enabled !== false);
     if (o.subject) pool = pool.filter((q) => q.subject === o.subject);

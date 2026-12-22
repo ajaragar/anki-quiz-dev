@@ -77,7 +77,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <div id="home">
 <h1 class="title">暗記クイズ！</h1>
 <div class="card">
-<div class="hero"><div class="b1-cat" id="cat-view" data-cat="white" data-pose="home" role="img" aria-label="相棒の猫"></div><div class="speech" id="cat-msg">すきま時間に1問どうぞ</div></div>
+<div class="hero"><div class="b1-cat" id="cat-view" data-cat="white" data-pose="home" role="img" aria-label="相棒の猫"></div><div class="speech" id="cat-msg">ちょっと1問！</div></div>
 <div id="home-fact" style="font-size:14px;margin-top:8px"></div>
 <div style="display:flex;gap:8px;margin-top:12px">
 <button id="btn-quick1" style="flex:1">1問だけ</button>
@@ -431,7 +431,7 @@ $("rv-personal").textContent = pItems.length ? `わたしの問題: 全${pItems.
 $("btn-prevq").textContent = `わたしの問題を復習（${pDue}件）`;
 $("btn-prevq2").textContent = `わたしの問題を復習（${pDue}件）`;
 $("st-summary").textContent = `学習済み${s.learned}問 ／ 正答率${Math.round(s.accuracy*100)}%（回答${s.attempts}回）`;
-$("cat-msg").textContent = s.today.answered > 0 ? `今日は${s.today.answered}問できた` : "すきま時間に1問どうぞ";
+$("cat-msg").textContent = s.today.answered > 0 ? `今日は${s.today.answered}問できた` : "ちょっと1問！";
 $("home-fact").textContent = s.today.answered > 0 ? `今日は ${s.today.answered} 問できた` : "今日はこれから。1問だけでもOK";
 const savedS = loadSavedSession();
 if(savedS && savedS.ids && savedS.ids.length){

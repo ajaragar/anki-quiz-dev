@@ -393,7 +393,7 @@
       document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
-      check("casual-quick1-count", document.getElementById("q-count").textContent.includes("1 / 1"), document.getElementById("q-count").textContent);
+      check("casual-quick1-count", document.getElementById("q-count").textContent.trim() === "1 / 1", document.getElementById("q-count").textContent);
       document.querySelectorAll("#q-choices button")[presented.correctShownIndex].click();
       const tgl = [...document.querySelectorAll("#q-explain button")].find(b => b.textContent.includes("解説"));
       if (tgl) {
@@ -407,8 +407,25 @@
       }
       await sleep(450);
       document.getElementById("q-next").click();
-      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
-      check("casual-quick1-finished", true);
+      const q1Done = await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("casual-quick1-finished", q1Done && !document.getElementById("result").classList.contains("hidden"));
+      document.getElementById("r-home").click();
+      // --- 3問ボタン: ちょうど3問で結果へ ---
+      document.getElementById("btn-quick3").click();
+      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
+      document.getElementById("btn-intro-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      check("casual-quick3-count", document.getElementById("q-count").textContent.trim() === "1 / 3", document.getElementById("q-count").textContent);
+      for (let i = 0; i < 3; i++) {
+        document.querySelector("#q-choices button").click();
+        await sleep(450);
+        document.getElementById("q-next").click();
+        await sleep(120);
+        if (!document.getElementById("result").classList.contains("hidden")) break;
+        await passLesson();
+      }
+      check("casual-quick3-finished-at-3", !document.getElementById("result").classList.contains("hidden") && document.getElementById("r-first").textContent.includes("挑戦 3問"), document.getElementById("r-first").textContent);
       document.getElementById("r-home").click();
       // --- 5問→1問答えて途中終了→続きから再開（記録は二重にならない） ---
       const histBefore = state.history.length;
@@ -424,7 +441,7 @@
       document.getElementById("btn-resume").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
-      check("casual-resumed-at-2", document.getElementById("q-count").textContent.includes("2 / 5"), document.getElementById("q-count").textContent);
+      check("casual-resumed-at-2", document.getElementById("q-count").textContent.trim() === "2 / 5", document.getElementById("q-count").textContent);
       for (let i = 0; i < 4; i++) {
         document.querySelector("#q-choices button").click();
         await sleep(450);
