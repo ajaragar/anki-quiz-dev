@@ -46,9 +46,7 @@
       // --- クイズ開始→選択肢を連打（2回同期クリック） ---
       document.getElementById("sel-count").value = "5";
       document.getElementById("btn-start").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      check("intro-shown-before-learning", document.getElementById("i-text").textContent.length > 10, document.getElementById("i-text").textContent);
-      document.getElementById("btn-intro-start").click();
+      check("intro-abolished-starts-directly", document.getElementById("intro") === null);
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       const hadLesson = await passLesson();
       check("quiz-started", document.getElementById("q-count").textContent.includes("1 / 5"), document.getElementById("q-count").textContent + (hadLesson ? " (via lesson)" : ""));
@@ -95,8 +93,6 @@
 
       // --- 暗記カード: 判定ボタンの連打 ---
       document.getElementById("btn-cards").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("cards").classList.contains("hidden"));
       document.getElementById("c-flip").click();
       const histCards = state.history.length;
@@ -134,8 +130,6 @@
       // 1セッション回して結果画面と再挑戦を確認
       document.getElementById("sel-count").value = "5";
       document.getElementById("btn-start").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
       for (let k = 0; k < 5; k++) {
         await passLesson();
@@ -190,7 +184,7 @@
       // --- まちがいノート ---
       document.getElementById("btn-mistakes").click();
       await waitFor(() => !document.getElementById("mistakes").classList.contains("hidden"));
-      check("notebook-open-count", document.getElementById("m-counts").textContent.includes("未克服"), document.getElementById("m-counts").textContent);
+      check("notebook-open-count", document.getElementById("m-counts").textContent.includes("まだ残っている"), document.getElementById("m-counts").textContent);
       check("notebook-has-entries", document.querySelectorAll("#m-list .explain").length >= 1, `n=${document.querySelectorAll("#m-list .explain").length}`);
       const modeSel = document.getElementById("sel-m-mode"); modeSel.value = "cloze"; modeSel.dispatchEvent(new Event("change"));
       check("notebook-filter-cloze", [...document.querySelectorAll("#m-list .explain")].some(e => e.textContent.includes("穴埋め")), "");
@@ -389,11 +383,10 @@
       check("casual-resume-hidden-initially", document.getElementById("btn-resume").classList.contains("hidden"));
       // --- 1問だけ: 正解→解説は閉じている ---
       document.getElementById("btn-quick1").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
       check("casual-quick1-count", document.getElementById("q-count").textContent.trim() === "1 / 1", document.getElementById("q-count").textContent);
+      check("casual-meta-japanese-subject", /家庭基礎|歴史総合|物理基礎/.test(document.getElementById("q-meta").textContent), document.getElementById("q-meta").textContent);
       document.querySelectorAll("#q-choices button")[presented.correctShownIndex].click();
       const tgl = [...document.querySelectorAll("#q-explain button")].find(b => b.textContent.includes("解説"));
       if (tgl) {
@@ -412,8 +405,6 @@
       document.getElementById("r-home").click();
       // --- 3問ボタン: ちょうど3問で結果へ ---
       document.getElementById("btn-quick3").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
       check("casual-quick3-count", document.getElementById("q-count").textContent.trim() === "1 / 3", document.getElementById("q-count").textContent);
@@ -430,8 +421,6 @@
       // --- 5問→1問答えて途中終了→続きから再開（記録は二重にならない） ---
       const histBefore = state.history.length;
       document.getElementById("btn-quick5").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
       document.querySelector("#q-choices button").click();
@@ -456,14 +445,29 @@
       check("casual-resume-cleared-after-finish", document.getElementById("btn-resume").classList.contains("hidden"));
       // --- 不正解: 正解と要点がそのまま見える ---
       document.getElementById("btn-quick1").click();
-      await waitFor(() => !document.getElementById("intro").classList.contains("hidden"));
-      document.getElementById("btn-intro-start").click();
       await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
       await passLesson();
       const wrongIdx = (presented.correctShownIndex + 1) % presented.choicesShown.length;
       document.querySelectorAll("#q-choices button")[wrongIdx].click();
       const exText = document.getElementById("q-explain").textContent;
       check("casual-wrong-shows-answer-and-point", exText.includes("不正解") && exText.includes("正解は"), exText.slice(0, 60));
+      check("casual-next-label-on-last", document.getElementById("q-next").textContent === "結果を見る", document.getElementById("q-next").textContent);
+      check("casual-quit-label", document.getElementById("q-quit").textContent === "ここまで");
+      check("casual-result-no-score", document.getElementById("r-score") === null);
+      await sleep(450);
+      document.getElementById("q-next").click();
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      // --- 学習タブ: 科目カードと条件表示 ---
+      document.querySelector('#tabbar button[data-tab="study"]').click();
+      check("study-subject-cards", document.querySelectorAll("#subj-cards button").length === 4, `n=${document.querySelectorAll("#subj-cards button").length}`);
+      check("study-detail-collapsed", document.getElementById("study-detail").classList.contains("hidden"));
+      check("study-calc-hidden-for-all", document.getElementById("btn-calc").classList.contains("hidden"));
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "butsuri").click();
+      check("study-calc-shown-for-physics", !document.getElementById("btn-calc").classList.contains("hidden") && !document.getElementById("btn-dict").classList.contains("hidden"));
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "rekishi").click();
+      check("study-history-shown-for-history", !document.getElementById("btn-history").classList.contains("hidden") && document.getElementById("btn-calc").classList.contains("hidden"));
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "").click();
+      document.querySelector('#tabbar button[data-tab="home"]').click();
       sessionStorage.setItem("e2e-phase", "done");
       render();
     }
