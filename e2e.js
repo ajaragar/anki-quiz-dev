@@ -249,6 +249,9 @@
       document.querySelector("#book details summary").click(); await sleep(60);
       const cMode = document.querySelectorAll("#book select")[1]; cMode.value = "calc"; cMode.dispatchEvent(new Event("change")); await sleep(60);
       check("calc-notebook-entry", [...document.querySelectorAll("#book article")].some(e => e.textContent.includes("計算")), "");
+      const calcArt = [...document.querySelectorAll("#book article")].find(e => e.textContent.includes("計算"));
+      if (calcArt) { calcArt.querySelector(".rvrow button").click(); await sleep(60); }
+      check("calc-notebook-note-restored", !!calcArt && calcArt.querySelector(".rvans").textContent.includes("前回のつまずき"), calcArt ? calcArt.querySelector(".rvans").textContent.slice(0, 60) : "no article");
       document.querySelector("#book .rvrow button").click(); await sleep(60);
 
       // --- 資料読み取り: 画像表示（成功か代替導線）・回答・連打防止・拡大・ノート分離 ---
@@ -400,10 +403,18 @@
       await waitFor(() => !document.getElementById("addq").classList.contains("hidden"));
       const ta = document.getElementById("add-text");
       ta.value = "物体の位置エネルギーは高さに比例する";
-      ta.setSelectionRange(11, 13); // 「高さ」を選択
+      document.getElementById("add-to2").click(); await sleep(30);
+      document.getElementById("add-to3").click(); await sleep(30);
+      check("camera-step3-shows-text", !document.getElementById("add-step3").classList.contains("hidden") && document.getElementById("add-text3").value === ta.value, document.getElementById("add-text3").value);
+      const ta3 = document.getElementById("add-text3");
+      ta3.focus(); ta3.setSelectionRange(11, 13); // STEP3の元文章で「高さ」を選択
       document.getElementById("add-pick").click();
       check("personal-pick-answer", document.getElementById("add-answer").value === "高さ", document.getElementById("add-answer").value);
+      document.getElementById("add-answer").value = "";
+      document.getElementById("add-answer").value = "高さ"; document.getElementById("add-answer").dispatchEvent(new Event("input")); // 手入力でも同じ答えにできる
+      check("personal-manual-answer", document.getElementById("add-answer").value === "高さ");
       check("personal-preview-blank", document.getElementById("add-preview").textContent.includes("（　）"));
+      document.getElementById("add-to4").click(); await sleep(30);
       document.getElementById("add-save").click(); await sleep(80);
       check("personal-cloze-saved", (state.personal || []).length === 1 && state.personal[0].kind === "cloze");
       document.getElementById("add-kind-test").click();
@@ -608,6 +619,20 @@
       document.querySelector('#tabbar button[data-tab="study"]').click();
       check("study-subject-cards", document.querySelectorAll("#subj-cards button").length === 4, `n=${document.querySelectorAll("#subj-cards button").length}`);
       check("study-detail-collapsed", document.getElementById("study-detail").classList.contains("hidden"));
+      check("study-unit-always-visible", !document.getElementById("study-detail").contains(document.getElementById("sel-unit")));
+      // --- ホームのクイック開始と学習タブ設定の独立 ---
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "butsuri").click();
+      document.getElementById("sel-count").value = "15";
+      document.querySelector('#tabbar button[data-tab="home"]').click(); await sleep(60);
+      document.getElementById("btn-quick3").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      check("quick-independent-count", document.getElementById("q-count").textContent.includes("1 / 3"), document.getElementById("q-count").textContent);
+      document.getElementById("q-quit").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      check("quick-independent-settings-kept", document.getElementById("sel-subject").value === "butsuri" && document.getElementById("sel-count").value === "15", document.getElementById("sel-subject").value + "/" + document.getElementById("sel-count").value);
+      document.querySelector('#tabbar button[data-tab="study"]').click(); await sleep(60);
+      [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "").click();
       check("study-calc-hidden-for-all", document.getElementById("btn-calc").classList.contains("hidden"));
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "butsuri").click();
       check("study-calc-shown-for-physics", !document.getElementById("btn-calc").classList.contains("hidden") && !document.getElementById("btn-dict").classList.contains("hidden"));
@@ -629,6 +654,9 @@
       check("records-review-opens", titleChip && !document.getElementById("g-review").classList.contains("hidden") && document.getElementById("g-review-body").textContent.includes("答え："), document.getElementById("g-review-body").textContent.slice(0, 40));
       document.getElementById("g-review-close").click();
       // --- 復習タブ: おすすめ（期限到来・最大3問）の開始と離脱 ---
+      document.querySelector('#tabbar button[data-tab="review"]').click(); await sleep(120);
+      const rvBtn0 = document.getElementById("btn-review-start"), rvDue0 = document.getElementById("rv-due").textContent;
+      check("review-zero-message", rvBtn0.classList.contains("hidden") ? (rvDue0.includes("期限の来た復習はありません") && rvDue0.includes("件あるよ")) : true, rvDue0);
       const dueQ = DATA.questions.find(q => !state.perQuestion[q.id]);
       QuizCore.recordAnswer(state, dueQ.id, false, "2026-01-01T00:00:00.000Z", null, { mode: "quiz" }); persist();
       document.querySelector('#tabbar button[data-tab="review"]').click(); await sleep(120);

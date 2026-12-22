@@ -106,6 +106,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <div style="font-weight:800;font-size:17px">① 科目をえらぶ</div>
 <div id="subj-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"></div>
 <select id="sel-subject" class="hidden"></select>
+<label>単元（科目全体ならそのまま）</label><select id="sel-unit"></select>
 <div style="font-weight:800;font-size:17px;margin-top:16px">② 学習方法をえらぶ</div>
 <button class="primary" id="btn-start">4択クイズ</button>
 <button id="btn-cards">一問一答</button>
@@ -113,9 +114,8 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="btn-calc" class="hidden">計算練習</button>
 <button id="btn-dict" class="hidden">公式と単位の辞典</button>
 <button id="btn-history" class="hidden">資料読み取り</button>
-<button id="btn-detail-toggle" style="margin-top:10px">詳細設定（単元・出題のしかた・問題数）</button>
+<button id="btn-detail-toggle" style="margin-top:10px">詳細設定（出題のしかた・問題数・穴埋めレベル）</button>
 <div id="study-detail" class="hidden">
-<label>単元（科目で絞る場合）</label><select id="sel-unit"></select>
 <label>出題のしかた</label>
 <select id="sel-mode">
 <option value="unit">単元別</option>
@@ -237,8 +237,8 @@ body.tabbing .wrap{padding-bottom:104px}
 </div>
 <div id="z-sel-note" style="font-size:13px;color:#333;margin-top:4px">空欄をタップして選んでね</div>
 <div class="zjudge hidden" id="z-judge">
-<button id="z-known">覚えた（正解にする）</button>
-<button id="z-again">もう一度（復習に入れる）</button>
+<button id="z-known">答えを見ずに言えた</button>
+<button id="z-again">まだ覚えてない</button>
 </div>
 <button class="primary hidden" id="z-finish">結果を見る</button>
 </div>
@@ -253,7 +253,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <div class="explain hidden" id="c-back"></div>
 <button class="primary" id="c-flip">答えを見る</button>
 <div id="c-judge" class="hidden">
-<button id="c-known">覚えた</button>
+<button id="c-known">答えを見ずに言えた</button>
 <button id="c-unknown">まだ覚えてない</button>
 </div>
 </div>
@@ -360,8 +360,10 @@ body.tabbing .wrap{padding-bottom:104px}
 </div>
 <div id="add-step3" class="hidden">
 <div style="font-weight:800;margin-top:10px">STEP3 問題をつくる</div>
+<label>元の文章（ここでも選べるよ）</label>
+<textarea id="add-text3" rows="4" readonly style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2.6px solid var(--ink);border-radius:14px;background:#fff"></textarea>
 <div id="add-pick-row"><button id="add-pick">文章の中で選んだ言葉を答えにする</button>
-<div style="font-size:12px;color:#333">文章の一部を指でなぞって選んでから押してね</div></div>
+<div style="font-size:12px;color:#333">上の文章の一部を指でなぞって選んでから押してね</div></div>
 <label id="add-answer-label">答えの言葉</label>
 <input type="text" id="add-answer" style="width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:2.6px solid var(--ink);border-radius:14px;background:#fff">
 <div class="meta" style="margin-top:10px"><button id="add-back2" style="flex:1">← もどる</button><button id="add-to4" class="primary" style="flex:1">次へ（保存）</button></div>
@@ -389,7 +391,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="pv-show" style="margin-top:12px">答えを見る</button>
 <div id="pv-answer" class="hidden" style="margin-top:10px">
 <div style="font-size:15px">答え：<strong id="pv-ans-text"></strong></div>
-<div class="meta" style="margin-top:10px"><button id="pv-ok" class="primary" style="flex:1">覚えた</button><button id="pv-ng" style="flex:1">もう一度</button></div>
+<div class="meta" style="margin-top:10px"><button id="pv-ok" class="primary" style="flex:1">答えを見ずに言えた</button><button id="pv-ng" style="flex:1">まだ覚えてない</button></div>
 </div>
 </div>
 <button id="pv-quit">終わる</button>
@@ -550,6 +552,7 @@ buildSubjectCards(); selectSubject("");
 fillUnits(); renderHome(); applySettings();
 }).catch(e=>{ document.body.innerHTML = "<p style='padding:20px'>問題データの読み込みに失敗しました。開発サーバー経由で開いてください。</p>";});
 $("sel-subject").addEventListener("change", fillUnits);
+$("sel-unit").addEventListener("change", ()=>{ if($("sel-unit").value) $("sel-mode").value = "unit"; });
 function buildSubjectCards(){
 const wrap = $("subj-cards"); wrap.innerHTML = "";
 const mk = (id, name) => { const b = document.createElement("button"); b.textContent = name; b.dataset.subj = id; b.style.cssText = "font-size:17px;font-weight:800;min-height:64px"; b.addEventListener("click", ()=>selectSubject(id)); wrap.appendChild(b); };
@@ -579,18 +582,18 @@ if(mode==="unit" && unit && INTROS[`${sid}:${unit}`]) return INTROS[`${sid}:${un
 if(mode==="random" && INTROS._mix){ const n = Number($("sel-count").value); return n === 5 ? INTROS._mix : `まずは${n}問だけ。気軽にどうぞ。わからなかった問題は、まちがいノートで見直せるよ`; }
 return INTROS._default || "";
 }
-function startQuiz(){
-const mode = $("sel-mode").value;
+function startQuiz(override){
+const mode = override ? override.mode : $("sel-mode").value;
 session = QuizCore.buildSession(DATA.questions, state, mode, {
-subject: $("sel-subject").value,
-unit: mode==="unit"? $("sel-unit").value: "",
-count: Number($("sel-count").value),
+subject: override ? override.subject : $("sel-subject").value,
+unit: override ? (override.unit || "") : (mode==="unit"? $("sel-unit").value: ""),
+count: override ? override.count : Number($("sel-count").value),
 });
 if(!session.length){ alert("対象の問題がありません"); return;}
-beginQuiz();
+beginQuiz(override ? false : $("chk-hide").checked);
 }
-function beginQuiz(){
-sessionHide = $("chk-hide").checked;
+function beginQuiz(hideChoices){
+sessionHide = !!hideChoices;
 idx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionOrders = {}; shownLessons = new Set(); isRetrySession = false; sessionKind = "quiz"; pendingAdvance = false; clearSavedSession(); preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
 }
 $("btn-start").addEventListener("click", ()=>{ sessionSlot = "main"; startQuiz(); });
@@ -831,7 +834,7 @@ const b = document.createElement("button"); b.textContent = "対象の段落だ�
 b.addEventListener("click", ()=>{ clozeShowAll = false; renderCloze(); });
 exRow.appendChild(b);
 }
-$("z-sel-note").textContent = clozeFull ? "全文表示中（判定はできないよ）" : clozeRevealed ? "答えを見たら「覚えた」か「もう一度」で判定してね" : clozeSelected ? "ヒントか「答えを見る」を押してね" : "空欄をタップして選んでね";
+$("z-sel-note").textContent = clozeFull ? "全文表示中（判定はできないよ）" : clozeRevealed ? "答えを見たら「答えを見ずに言えた」か「まだ覚えてない」で判定してね" : clozeSelected ? "ヒントか「答えを見る」を押してね" : "空欄をタップして選んでね";
 $("z-judge").classList.toggle("hidden", clozeFull || !clozeRevealed || clozeJudged[clozeRevealed] !== undefined);
 $("z-finish").classList.toggle("hidden", Object.keys(clozeJudged).length < clozeHidden.size);
 }
@@ -1014,7 +1017,7 @@ $("h-back").addEventListener("click", ()=>show(lastTab));
 $("h-credit-toggle").addEventListener("click", ()=>{ const d = $("h-credit-detail"); d.classList.toggle("hidden"); $("h-credit-toggle").textContent = d.classList.contains("hidden") ? "出典の詳細" : "出典の詳細を閉じる"; });
 $("btn-history").addEventListener("click", openHistory);
 document.querySelectorAll("#tabbar button").forEach(b=>b.addEventListener("click", ()=>show(b.dataset.tab === "home" ? "home" : "tab-" + b.dataset.tab)));
-function quickStart(n){ sessionSlot = "quick"; selectSubject(""); $("sel-mode").value = "random"; $("sel-count").value = String(n); startQuiz(); }
+function quickStart(n){ startQuiz({ mode: "random", subject: "", unit: "", count: n }); } // 学習タブの設定（科目・単元・問題数・隠す）には触れない
 $("btn-quick1").addEventListener("click", ()=>quickStart(1));
 $("btn-quick3").addEventListener("click", ()=>quickStart(3));
 $("btn-quick5").addEventListener("click", ()=>quickStart(5));
@@ -1052,6 +1055,7 @@ return personalItems().filter(it=>!it.draft && (!state.perQuestion[it.id] || !st
 }
 function addStep(n){
 for(let i = 1; i <= 4; i++) $("add-step" + i).classList.toggle("hidden", i !== n);
+if(n === 3) $("add-text3").value = $("add-text").value;
 window.scrollTo(0, 0);
 }
 function openAdd(kind){
@@ -1068,7 +1072,7 @@ $("add-guide").textContent = addKind === "text"
   : "間違えた問題を登録するよ。正答が空だと下書き（採点対象外）。";
 $("add-text-label").textContent = addKind === "text" ? "文章" : "問題文";
 $("add-answer-label").textContent = addKind === "text" ? "答えの言葉" : "正答（わからなければ空でOK＝下書き）";
-$("add-pick-row").style.display = addKind === "text" ? "" : "none";
+$("add-pick-row").style.display = "";
 $("add-target-row").classList.toggle("hidden", addKind !== "test");
 updateAddPreview();
 }
@@ -1083,7 +1087,7 @@ $("add-answer").addEventListener("input", updateAddPreview);
 $("add-kind-text").addEventListener("click", ()=>{ addKind = "text"; syncAddKind(); });
 $("add-kind-test").addEventListener("click", ()=>{ addKind = "test"; syncAddKind(); });
 $("add-pick").addEventListener("click", ()=>{
-const ta = $("add-text"), s = ta.selectionStart, e = ta.selectionEnd;
+const ta = $("add-text3"), s = ta.selectionStart, e = ta.selectionEnd;
 if(s === e || s == null){ alert("先に文章の中で答えにしたい言葉を選んでね"); return; }
 $("add-answer").value = ta.value.slice(s, e).trim(); updateAddPreview();
 });
@@ -1385,7 +1389,7 @@ const reviewUI=(()=>{
     Object.assign(e,{q,subject:q.subject,unit:q.unit,question:q.question,answer:q.choices[q.answerIndex],explanation:q.explanation});
     if(e.type==='calc'){
      let st=ss.get(id);if(!st)continue;
-     Object.assign(e,{st,question:PROMPTS[id]||st.problem,answer:st.answer+' '+st.unit,explanation:st.expression+' ＝ '+st.answer+' '+st.unit});
+     Object.assign(e,{st,question:PROMPTS[id]||st.problem,answer:st.answer+' '+st.unit,explanation:st.expression+' ＝ '+st.answer+' '+st.unit,note:(state.calcNotes||{})[id]||null});
     }
    }
    e.label=(DATA.subjects.find(z=>z.id===e.subject)?.name||'わたしの問題')+' ・ '+names[e.type];
@@ -1402,7 +1406,7 @@ const reviewUI=(()=>{
   const n=recommended().length, open=list().filter(e=>e.p.streak<2).length;
   $('btn-review-start').classList.toggle('hidden',!n);
   $('btn-review-start').textContent=n+'問だけ復習する';
-  $('rv-due').textContent=n?'':'今日の分はおしまい！';
+  $('rv-due').textContent=n?'':(open?'今日は期限の来た復習はありません。まだ覚えきれていない問題が'+open+'件あるよ。下のボタンから見直せるよ':'今日は期限の来た復習はありません');
   $('st-due').textContent=n?'復習できる問題があるよ':'今日の復習はありません';
   for(let k of ['btn-mistakes','btn-mistakes2'])$(k).textContent='まちがいノート'+(open?'（'+open+'）':'');
  }
@@ -1451,6 +1455,7 @@ const reviewUI=(()=>{
    }else el(box,'p',e.question);
    const ans=el(box,'div','','rvans');ans.hidden=true;
    el(ans,'strong',e.pid?zAnswers(group):e.answer);
+   if(e.note)el(ans,'div','前回のつまずき：'+e.note.expr+' ＝ '+e.note.ans+' '+e.note.unit+'（見直す点：'+e.note.why+'）');
    if(e.explanation){const det=el(ans,'details');el(det,'summary','解説を見る');el(det,'div',e.explanation)}
    let row=el(box,'div','','rvrow'),toggle=btn(row,'答えを見る',()=>{ans.hidden=!ans.hidden;toggle.textContent=ans.hidden?'答えを見る':'隠す'});
    btn(row,e.pid?'穴を解く（'+group.length+'）':'この問題を解く',()=>start(group,'mistakes'));
@@ -1501,7 +1506,7 @@ const reviewUI=(()=>{
    let choices=e.q.choices.slice();for(let i=choices.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
    for(const t of choices)btn(area,t,()=>judge(t===e.answer));
   }else{
-   btn(area,'答えを見る',()=>{area.replaceChildren();el(area,'strong',e.answer,'rvans');btn(area,'できた',()=>judge(true),'primary');btn(area,'もう一度',()=>judge(false))},'primary');return
+   btn(area,'答えを見る',()=>{area.replaceChildren();el(area,'strong',e.answer,'rvans');btn(area,'答えを見ずに言えた',()=>judge(true),'primary');btn(area,'まだ覚えてない',()=>judge(false))},'primary');return
   }
   btn(area,'答えを確認する（採点なし）',()=>judge(null))
  }
