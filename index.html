@@ -349,6 +349,9 @@ body.tabbing .wrap{padding-bottom:104px}
 <div style="font-size:13px;color:#333;margin-top:6px" id="add-guide"></div>
 <label>写真から読み取る（端末内処理・画像は保存しない）</label>
 <input type="file" id="add-photo" accept="image/*">
+<label>読み取りエンジン</label>
+<select id="add-engine"><option value="tesseract">従来エンジン</option><option value="rapid">新エンジン（試作）</option></select>
+<div style="font-size:12px;color:#555">新エンジンは初回だけ読み込みに時間がかかります（約40MB・端末内処理・外部送信なし）</div>
 <div id="add-ocr-status" style="font-size:13px;margin-top:4px"></div>
 <div id="add-crop-wrap" class="hidden" style="margin-top:10px">
 <div style="font-size:13px;color:#333">読み取る範囲の四隅（赤い丸）を指で動かして、紙の四隅に合わせてね。傾きも一緒に直ります。欲しい部分だけに狭めるほど、読み取りが正確になります</div>
@@ -1289,6 +1292,45 @@ const text = ocrPostprocess(data.text);
 return { text, conf: data.confidence, lowRatio, analysis: ocrAnalyze(data.text, data.confidence, lowRatio) };
 }
 window.__ocrImageToText = ocrImageToText; // 検証用
+/* 新エンジン（RapidOCR / PP-OCRv6）: 試作。正式採用は実機確認後 */
+let rapidScriptPromise = null;
+function loadRapidScript(){
+if(window.RapidOCR) return Promise.resolve();
+if(rapidScriptPromise) return rapidScriptPromise;
+rapidScriptPromise = new Promise((res, rej)=>{
+  const s = document.createElement("script");
+  s.src = "ocr-rapid/rapid-ocr.js";
+  s.onload = res; s.onerror = rej;
+  document.head.appendChild(s);
+});
+return rapidScriptPromise;
+}
+async function rapidOcr(source){
+await loadRapidScript();
+let canvas = source;
+if(!(source instanceof HTMLCanvasElement)){
+  const img = source instanceof HTMLImageElement ? source : await new Promise((res, rej)=>{
+    const i = new Image();
+    i.onload = ()=>res(i); i.onerror = rej;
+    i.src = URL.createObjectURL(source);
+  });
+  canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+  canvas.getContext("2d").drawImage(img, 0, 0);
+}
+const r = await RapidOCR.recognize(canvas);
+const conf = r.lines.length ? Math.round(r.lines.reduce((a, l)=>a + l.score, 0) / r.lines.length * 100) : 0;
+const lowRatio = r.lines.length ? r.lines.filter(l=>l.score < 0.75).length / r.lines.length : 1;
+return { text: ocrPostprocess(r.text), conf, lowRatio, analysis: ocrAnalyze(r.text, conf, lowRatio) };
+}
+async function runOcr(source, psm){
+if($("add-engine") && $("add-engine").value === "rapid"){
+  $("add-ocr-status").textContent = "新エンジンで読み取り中…（初回は読み込みに時間がかかります。端末内で処理しています）";
+  return rapidOcr(source);
+}
+return ocrImageToText(source, psm);
+}
+window.__rapidOcr = rapidOcr; // 検証用
 /* 範囲指定（四隅ドラッグ）＋透視補正 */
 let addImgEl = null, addCorners = null, addObjectUrl = "";
 function ocrSolveHomography(src, dst){
@@ -1399,7 +1441,7 @@ if(!addImgEl || !addCorners) return;
 $("add-ocr-status").textContent = "読み取り中…（端末内で処理しています）";
 try {
   const canvas = ocrWarp(addImgEl, addCorners);
-  const res = await ocrImageToText(canvas, 6);
+  const res = await runOcr(canvas, 6);
   showOcrResult(res, canvas.toDataURL("image/jpeg", 0.85));
 } catch(e) {
   $("add-ocr-status").textContent = "読み取れませんでした。範囲を変えて試すか、手入力してね";
@@ -1409,7 +1451,7 @@ $("add-crop-full").addEventListener("click", async ()=>{
 const file = $("add-photo").files[0]; if(!file) return;
 $("add-ocr-status").textContent = "読み取り中…（端末内で処理しています）";
 try {
-  const res = await ocrImageToText(file);
+  const res = await runOcr(file);
   showOcrResult(res, addObjectUrl);
 } catch(e) {
   $("add-ocr-status").textContent = "読み取れませんでした。写真の文字をコピーして貼るか、手入力してね";
