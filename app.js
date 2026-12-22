@@ -84,6 +84,14 @@
     const now = nowISO || new Date().toISOString();
     const pq = state.perQuestion[qid] ||
       (state.perQuestion[qid] = { attempts: 0, correct: 0, wrong: 0, streak: 0, stage: 0, lastAnsweredAt: null, nextReviewAt: null });
+    if (opts && opts.revealed) {
+      /* 「答えを見る」: 誤答とは区別する。正答率・習得判定（attempts/correct/wrong/stage）には
+         一切影響させず、復習対象として翌日を期限に設定するだけ。 */
+      pq.nextReviewAt = jstReviewDateISO(now, REVIEW_INTERVALS_DAYS[0]);
+      const rmode = MODES.includes(opts.mode) ? opts.mode : null;
+      state.history.push({ id: qid, correct: false, revealed: true, at: now, ...(rmode ? { mode: rmode } : {}) });
+      return { nextReviewAt: pq.nextReviewAt, duplicate: false };
+    }
     pq.attempts++; pq.lastAnsweredAt = now;
     if (correct) {
       pq.correct++; pq.streak++;
@@ -391,7 +399,7 @@
     // モード別の学習済み問題数（履歴のモードから集計）
     const seenByUnitMode = new Map();
     for (const h of state.history) {
-      if (!h.mode) continue;
+      if (!h.mode || h.revealed) continue;
       const q = questions.find((x) => x.id === h.id);
       if (!q) continue;
       const k = q.subject + "||" + q.unit + "||" + h.mode;
@@ -414,14 +422,14 @@
 
   function stats(questions, state, nowISO) {
     const total = questions.filter((q) => q.enabled !== false).length;
-    const learned = Object.keys(state.perQuestion).length;
+    const learned = Object.values(state.perQuestion).filter((p) => p.attempts > 0).length;
     const mastered = Object.values(state.perQuestion).filter((p) => p.stage >= REVIEW_INTERVALS_DAYS.length).length;
-    const attempts = state.history.length;
+    const attempts = state.history.filter((h) => !h.revealed).length;
     const correct = state.history.filter((h) => h.correct).length;
     const byMode = {};
     for (const m of MODES) byMode[m] = { attempts: 0, correct: 0, learnedIds: new Set() };
     for (const h of state.history) {
-      if (!h.mode || !byMode[h.mode]) continue;
+      if (!h.mode || !byMode[h.mode] || h.revealed) continue;
       byMode[h.mode].attempts++;
       if (h.correct) byMode[h.mode].correct++;
       byMode[h.mode].learnedIds.add(h.id);
@@ -438,7 +446,7 @@
     const overcome = Object.values(state.perQuestion).filter((p) => p.wrong > 0 && p.streak >= 2).length;
     // 今日（JST）の成長
     const today = jstDateStr(nowISO || new Date().toISOString());
-    const todayHist = state.history.filter((h) => jstDateStr(h.at) === today);
+    const todayHist = state.history.filter((h) => !h.revealed && jstDateStr(h.at) === today);
     const firstCorrect = new Map();
     for (const h of state.history) if (h.correct && !firstCorrect.has(h.id)) firstCorrect.set(h.id, h.at);
     const todayFirstCorrectIds = [...firstCorrect.entries()].filter(([, at]) => jstDateStr(at) === today).map(([id]) => id);

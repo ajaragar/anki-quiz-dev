@@ -211,7 +211,13 @@
       document.getElementById("btn-calc").click();
       await waitFor(() => !document.getElementById("calc").classList.contains("hidden"));
       check("calc-problem-shown", document.getElementById("k-problem").textContent.includes("100"), document.getElementById("k-problem").textContent);
+      check("calc-step1-only", !document.getElementById("k-step1").classList.contains("hidden") && document.getElementById("k-step2").classList.contains("hidden"));
       await padType("expr", ["1", "0", "0", "÷", "2", "0"]);
+      document.getElementById("k-tostep2").click(); await sleep(30);
+      check("calc-step2-shown", !document.getElementById("k-step2").classList.contains("hidden") && document.getElementById("k-step1").classList.contains("hidden"));
+      document.getElementById("k-back-step").click(); await sleep(30);
+      check("calc-back-preserves-expr", !document.getElementById("k-step1").classList.contains("hidden") && document.getElementById("k-expr").value.replace(/\s/g, "").includes("100"), document.getElementById("k-expr").value);
+      document.getElementById("k-tostep2").click(); await sleep(30);
       await padType("ans", ["5"]);
       document.getElementById("k-unit").value = "m/s";
       const hc0 = histCalc();
@@ -464,11 +470,16 @@
       document.getElementById("q-hint").click();
       check("quiz-hint-shows", !document.getElementById("q-hint-text").classList.contains("hidden") && document.getElementById("q-hint-text").textContent.includes("ヒント"), document.getElementById("q-hint-text").textContent);
       const histBeforeReveal = state.history.length;
+      const pqBeforeReveal = state.perQuestion[session[idx].id] ? { ...state.perQuestion[session[idx].id] } : null;
       document.getElementById("q-later").click();
       document.getElementById("q-showans").click();
       await sleep(60);
-      check("quiz-reveal-records-wrong", state.history.length === histBeforeReveal + 1 && state.history[state.history.length - 1].correct === false);
-      const pqLater = state.perQuestion[session[idx].id];
+      const lastHist = state.history[state.history.length - 1];
+      check("quiz-reveal-flagged-not-wrong", state.history.length === histBeforeReveal + 1 && lastHist.revealed === true && lastHist.correct === false);
+      const pqAfterReveal = state.perQuestion[session[idx].id];
+      check("quiz-reveal-no-stats-impact", !!pqAfterReveal && pqAfterReveal.wrong === (pqBeforeReveal ? pqBeforeReveal.wrong : 0) && pqAfterReveal.attempts === (pqBeforeReveal ? pqBeforeReveal.attempts : 0) && pqAfterReveal.stage === (pqBeforeReveal ? pqBeforeReveal.stage : 0));
+      check("quiz-reveal-review-target", !!pqAfterReveal && pqAfterReveal.nextReviewAt === QuizCore.jstReviewDateISO(new Date().toISOString(), 1), pqAfterReveal && pqAfterReveal.nextReviewAt);
+      const pqLater = pqAfterReveal;
       check("quiz-later-review-tomorrow", !!pqLater && pqLater.nextReviewAt > new Date().toISOString(), pqLater && pqLater.nextReviewAt);
       await sleep(450);
       document.getElementById("q-next").click();
@@ -484,6 +495,14 @@
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "rekishi").click();
       check("study-history-shown-for-history", !document.getElementById("btn-history").classList.contains("hidden") && document.getElementById("btn-calc").classList.contains("hidden"));
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "").click();
+      check("brexit-explanation-redundant", explRedundant(DATA.questions.find(q => q.id === "rekishi-global-050")) === true && explRedundant(DATA.questions.find(q => q.id === "rekishi-global-049")) === true);
+      check("calc-explanation-never-redundant", DATA.questions.filter(q => q.tags.includes("calc")).every(q => !explRedundant(q)));
+      check("card-question-simplified", toCardQuestion("「ブレグジット」の説明として正しいのはどれ？") === "「ブレグジット」とは？", toCardQuestion("「ブレグジット」の説明として正しいのはどれ？"));
+      // 一問一答の「ここまで」は開始元の学習タブへ戻る
+      document.getElementById("btn-cards").click();
+      await waitFor(() => !document.getElementById("cards").classList.contains("hidden"));
+      document.getElementById("c-quit").click();
+      check("cards-quit-returns-to-study", !document.getElementById("tab-study").classList.contains("hidden"));
       document.querySelector('#tabbar button[data-tab="home"]').click();
       sessionStorage.setItem("e2e-phase", "done");
       render();
