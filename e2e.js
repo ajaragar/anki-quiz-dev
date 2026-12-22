@@ -211,6 +211,7 @@
       document.getElementById("btn-calc").click();
       await waitFor(() => !document.getElementById("calc").classList.contains("hidden"));
       check("calc-problem-shown", document.getElementById("k-problem").textContent.includes("100"), document.getElementById("k-problem").textContent);
+      check("calc-prompt-applied", document.getElementById("k-problem").textContent === PROMPTS[STEPS[0].id], document.getElementById("k-problem").textContent);
       check("calc-step1-only", !document.getElementById("k-step1").classList.contains("hidden") && document.getElementById("k-step2").classList.contains("hidden"));
       await padType("expr", ["1", "0", "0", "÷", "2", "0"]);
       document.getElementById("k-tostep2").click(); await sleep(30);
@@ -485,6 +486,51 @@
       document.getElementById("q-next").click();
       await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
       document.getElementById("r-home").click();
+      // --- 最終調整: 1問・閲覧のみの結果表示 ---
+      document.getElementById("btn-quick1").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      document.getElementById("q-showans").click();
+      await sleep(500);
+      document.getElementById("q-next").click();
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      check("result-reveal-only-message", document.getElementById("r-gain").textContent.includes("1問確認できたね"), document.getElementById("r-gain").textContent);
+      check("result-no-zero-emphasis", !document.getElementById("r-first").textContent.includes("一度でできた"), document.getElementById("r-first").textContent);
+      document.getElementById("r-home").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+
+      // --- 最終調整: 本セッションと単発の二重保存 ---
+      document.querySelector('#tabbar button[data-tab="study"]').click();
+      document.getElementById("sel-count").value = "5";
+      document.getElementById("btn-start").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      document.querySelectorAll("#q-choices button")[presented.correctShownIndex].click();
+      await sleep(500);
+      document.getElementById("q-next").click();
+      await waitFor(() => document.getElementById("q-count").textContent.includes("2 / 5"));
+      const orderBefore = [...document.querySelectorAll("#q-choices button")].map(b => b.textContent).join("|");
+      document.getElementById("q-quit").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      document.getElementById("btn-quick1").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden") || !document.getElementById("lesson").classList.contains("hidden"));
+      await passLesson();
+      document.querySelectorAll("#q-choices button")[presented.correctShownIndex].click();
+      await sleep(500);
+      document.getElementById("q-next").click();
+      await waitFor(() => !document.getElementById("result").classList.contains("hidden"));
+      document.getElementById("r-home").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      check("dual-resume-button-main", document.getElementById("btn-resume").textContent.includes("全5問"), document.getElementById("btn-resume").textContent);
+      document.getElementById("btn-resume").click();
+      await waitFor(() => !document.getElementById("quiz").classList.contains("hidden"));
+      check("dual-resume-at-q2", document.getElementById("q-count").textContent.trim() === "2 / 5", document.getElementById("q-count").textContent);
+      const orderAfter = [...document.querySelectorAll("#q-choices button")].map(b => b.textContent).join("|");
+      check("dual-choice-order-preserved", orderBefore === orderAfter);
+      document.getElementById("q-quit").click();
+      await waitFor(() => !document.getElementById("home").classList.contains("hidden"));
+      check("v3-no-double-transform", DATA.questions.every(q => toCardQuestion(q.question) === q.question));
+
       // --- 学習タブ: 科目カードと条件表示 ---
       document.querySelector('#tabbar button[data-tab="study"]').click();
       check("study-subject-cards", document.querySelectorAll("#subj-cards button").length === 4, `n=${document.querySelectorAll("#subj-cards button").length}`);
@@ -495,7 +541,7 @@
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "rekishi").click();
       check("study-history-shown-for-history", !document.getElementById("btn-history").classList.contains("hidden") && document.getElementById("btn-calc").classList.contains("hidden"));
       [...document.querySelectorAll("#subj-cards button")].find(b => b.dataset.subj === "").click();
-      check("brexit-explanation-redundant", explRedundant(DATA.questions.find(q => q.id === "rekishi-global-050")) === true && explRedundant(DATA.questions.find(q => q.id === "rekishi-global-049")) === true);
+      check("brexit-explanation-redundant", explRedundant(DATA.questions.find(q => q.id === "rekishi-global-050")) === true); // v3で049は設問自体が短文式に改訂され、解説は初期非表示（UI-2）で重複表示しない
       check("calc-explanation-never-redundant", DATA.questions.filter(q => q.tags.includes("calc")).every(q => !explRedundant(q)));
       check("card-question-simplified", toCardQuestion("「ブレグジット」の説明として正しいのはどれ？") === "「ブレグジット」とは？", toCardQuestion("「ブレグジット」の説明として正しいのはどれ？"));
       // 一問一答の「ここまで」は開始元の学習タブへ戻る
@@ -503,6 +549,12 @@
       await waitFor(() => !document.getElementById("cards").classList.contains("hidden"));
       document.getElementById("c-quit").click();
       check("cards-quit-returns-to-study", !document.getElementById("tab-study").classList.contains("hidden"));
+      document.querySelector('#tabbar button[data-tab="records"]').click();
+      const titleChip = [...document.querySelectorAll("#g-today button")][0];
+      check("records-titles-shown", !!titleChip && Object.values(TITLES).includes(titleChip.textContent.replace("✅ ", "")), titleChip && titleChip.textContent);
+      if (titleChip) { titleChip.click(); await sleep(30); }
+      check("records-review-opens", titleChip && !document.getElementById("g-review").classList.contains("hidden") && document.getElementById("g-review-body").textContent.includes("答え："), document.getElementById("g-review-body").textContent.slice(0, 40));
+      document.getElementById("g-review-close").click();
       document.querySelector('#tabbar button[data-tab="home"]').click();
       sessionStorage.setItem("e2e-phase", "done");
       render();
