@@ -91,11 +91,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <h1 class="title">暗記クイズ！</h1>
 <div class="card">
 <div class="hero"><div class="b1-cat" id="cat-view" data-cat="white" data-pose="home" role="img" aria-label="相棒の猫"></div><div class="speech" id="cat-msg">ちょっと1問！</div></div>
-<div style="display:flex;gap:8px;margin-top:12px">
-<button id="btn-quick1" style="flex:1">1問だけ</button>
-<button id="btn-quick3" style="flex:1">3問</button>
-<button class="primary" id="btn-quick5" style="flex:1">5問</button>
-</div>
+<button class="primary" id="btn-study" style="margin-top:12px">勉強する</button>
 <button class="primary hidden" id="btn-resume" style="margin-top:10px">続きから</button>
 <button id="btn-mistakes">まちがいノート</button>
 </div>
@@ -114,7 +110,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <button id="btn-calc" class="hidden">計算練習</button>
 <button id="btn-dict" class="hidden">公式と単位の辞典</button>
 <button id="btn-history" class="hidden">資料読み取り</button>
-<button id="btn-detail-toggle" style="margin-top:10px">詳細設定（出題のしかた・問題数・穴埋めレベル）</button>
+<button id="btn-detail-toggle" style="margin-top:10px">詳細設定（出題のしかた・穴埋めレベル）</button>
 <div id="study-detail" class="hidden">
 <label>出題のしかた</label>
 <select id="sel-mode">
@@ -123,8 +119,6 @@ body.tabbing .wrap{padding-bottom:104px}
 <option value="unlearned">未学習</option>
 <option value="review">復習（期限が来た問題）</option>
 </select>
-<label>問題数</label>
-<select id="sel-count"><option>1</option><option>3</option><option selected>5</option><option>10</option><option>15</option></select>
 <label>穴埋めレベル</label>
 <select id="sel-cloze-level"><option value="1" selected>レベル1（1か所だけ隠す）</option><option value="2">レベル2（半分隠す）</option><option value="3">レベル3（全箇所隠す）</option></select>
 <label><input type="checkbox" id="chk-hide" style="width:auto"> 選択肢を隠して思い出す練習</label>
@@ -218,6 +212,7 @@ body.tabbing .wrap{padding-bottom:104px}
 <div id="q-hint-text" class="hidden" style="font-size:14px;margin-top:6px"></div>
 <div class="explain hidden" id="q-explain"></div>
 <button class="primary hidden" id="q-next">次へ</button>
+<button class="hidden" id="q-finish">今日はここまで</button>
 </div>
 <button id="q-quit">ここまで</button>
 </div>
@@ -255,6 +250,10 @@ body.tabbing .wrap{padding-bottom:104px}
 <div id="c-judge" class="hidden">
 <button id="c-known">答えを見ずに言えた</button>
 <button id="c-unknown">まだ覚えてない</button>
+</div>
+<div id="c-after" class="hidden">
+<button class="primary" id="c-next">次の問題</button>
+<button id="c-finish">今日はここまで</button>
 </div>
 </div>
 <button id="c-quit">ここまで</button>
@@ -437,12 +436,87 @@ let sessionKind = null, pendingAdvance = false, sessionOrigin = "home";
 const SESSION_KEY = "anki-quiz-dev-session"; // 本セッション用（従来キーと同一＝移行不要）
 const SESSION_KEY_QUICK = "anki-quiz-dev-session-quick"; // ホーム単発練習用
 let sessionSlot = "main", sessionOrders = {}, sessionRevealedIds = [];
+let endless = null; // {kind, mode, subject, unit, queue:[id], answered, seen:[id]} 1問ずつ続ける方式の状態
 function slotKey(){ return (sessionKind === "quiz" && session.length === 1) ? SESSION_KEY_QUICK : SESSION_KEY; } // 1問だけのセッションだけ単発用スロットへ。それ以外は本セッションを上書きしない
 function saveSession(){
 try{
+if(endless){
+const cur = endless.kind === "quiz" ? (session[0] && session[0].id) : (cardList[0] && cardList[0].id);
+localStorage.setItem(SESSION_KEY, JSON.stringify({ endless: true, kind: endless.kind, mode: endless.mode, subject: endless.subject, unit: endless.unit, queue: endless.queue.slice(), current: cur || null, answeredCurrent: pendingAdvance, answered: endless.answered, correct: correctCount, wrongIds: sessionWrongIds.slice(), revealedIds: sessionRevealedIds.slice(), seen: endless.seen.slice(), orders: sessionOrders, hide: sessionHide }));
+return;
+}
 if(sessionKind === "quiz" && session.length){ localStorage.setItem(slotKey(), JSON.stringify({ kind: "quiz", ids: session.map(q=>q.id), idx, correctCount, wrongIds: sessionWrongIds.slice(), revealedIds: sessionRevealedIds.slice(), orders: sessionOrders, hide: sessionHide, retry: isRetrySession, answeredPending: pendingAdvance })); }
 else if(sessionKind === "cards" && cardList.length){ localStorage.setItem(SESSION_KEY, JSON.stringify({ kind: "cards", ids: cardList.map(q=>q.id), idx: cardIdx })); }
 }catch(e){}
+}
+function endlessPool(){
+return QuizCore.buildSession(DATA.questions, state, endless.mode, { subject: endless.subject, unit: endless.mode === "unit" ? endless.unit : "", count: 100000 });
+}
+function endlessNext(){
+if(!endless) return null;
+const byId = Object.fromEntries(DATA.questions.map(q=>[q.id, q]));
+while(!endless.queue.length){
+const ids = endlessPool().map(q=>q.id).filter(id=>byId[id]);
+if(!ids.length) return null;
+if(endless.mode !== "unlearned" && endless.mode !== "review"){
+const cur = endless.kind === "quiz" ? (session[0] && session[0].id) : (cardList[0] && cardList[0].id);
+if(ids.length > 1 && ids[0] === cur) ids.push(ids.shift());
+}
+endless.queue = ids;
+}
+const id = endless.queue.shift();
+return byId[id] || endlessNext();
+}
+function composeResult(total, seenQs){
+const wrongCount = sessionWrongIds.length, revealedCount = sessionRevealedIds.length;
+if(total === 1 && revealedCount === 1 && correctCount === 0 && !isRetrySession){
+$("r-gain").textContent = "1問確認できたね！";
+$("r-first").innerHTML = "答えを見て確認したよ。明日の復習に入れておいた";
+} else {
+$("r-gain").textContent = (total > 0 && correctCount === total) ? "全部できた！" : "おつかれさま！";
+if(isRetrySession){
+$("r-first").innerHTML = `解き直してできた ${correctCount}問 ／ 挑戦 ${total}問`;
+} else {
+const parts = [];
+if(correctCount > 0) parts.push(`一度でできた ${correctCount}問`);
+if(revealedCount > 0) parts.push(`答えを見た ${revealedCount}問`);
+parts.push(endless ? `今回の学習 ${total}問` : `挑戦 ${total}問`);
+$("r-first").innerHTML = parts.join(" ／ ") + (wrongCount ? `<br>もう一度やってみよう：${wrongCount}問` : "");
+}
+}
+const newOnes = seenQs.filter(q=>!preFirstCorrect.has(q.id) && state.perQuestion[q.id] && state.perQuestion[q.id].correct > 0 && !sessionWrongIds.includes(q.id));
+if(isRetrySession){
+const got = seenQs.filter(q=>!sessionWrongIds.includes(q.id) && !sessionRevealedIds.includes(q.id)).map(q=>TITLES[q.id] || q.choices[q.answerIndex]);
+$("r-growth").textContent = got.length ? `🌱 覚えた： ${got.slice(0,5).join("、")}${got.length > 5 ? ` ほか${got.length-5}件` : ""}` : "";
+} else {
+$("r-growth").textContent = newOnes.length ? `🌱 今日できるようになったこと +${newOnes.length}件` : "🌱 今日もがんばった";
+}
+$("r-retry").classList.toggle("hidden", !!endless || isRetrySession || wrongCount === 0);
+setCatPose($("r-cat"), "cheer");
+}
+function finishEndless(){
+if(!endless) return;
+const byId = Object.fromEntries(DATA.questions.map(q=>[q.id, q]));
+const seenQs = endless.seen.map(id=>byId[id]).filter(Boolean);
+composeResult(endless.answered, seenQs);
+try{ localStorage.removeItem(SESSION_KEY); }catch(e){}
+endless = null; sessionKind = null;
+show("result");
+}
+function resumeEndless(sv){
+const byId = Object.fromEntries(DATA.questions.map(q=>[q.id, q]));
+endless = { kind: sv.kind, mode: sv.mode || "random", subject: sv.subject || "", unit: sv.unit || "", queue: (sv.queue || []).filter(id=>byId[id]), answered: sv.answered || 0, seen: sv.seen || [] };
+correctCount = sv.correct || 0; sessionWrongIds = (sv.wrongIds || []).filter(id=>byId[id]); sessionRevealedIds = (sv.revealedIds || []).filter(id=>byId[id]);
+sessionOrders = sv.orders || {}; sessionHide = !!sv.hide; isRetrySession = false; sessionKind = sv.kind;
+preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++;
+let cur = sv.current ? byId[sv.current] : null;
+if(cur && sv.answeredCurrent) cur = endlessNext();
+if(!cur) cur = endlessNext();
+if(!cur){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} endless = null; sessionKind = null; renderHome(); show("home"); return; }
+pendingAdvance = false;
+shownLessons = new Set(endless.seen.filter(id=>LESSONS[id]));
+if(sv.kind === "cards"){ cardList = [cur]; cardIdx = 0; show("cards"); renderCard(); }
+else { session = [cur]; idx = 0; show("quiz"); renderQ(); }
 }
 function clearSavedSession(){ try{ localStorage.removeItem(slotKey()); }catch(e){} }
 function loadSavedSession(slot){ try{ return JSON.parse(localStorage.getItem(slot === "quick" ? SESSION_KEY_QUICK : SESSION_KEY) || "null"); }catch(e){ return null; } }
@@ -478,8 +552,12 @@ const todayStr = QuizCore.jstDateStr(new Date().toISOString());
 const todayWrong = state.history.filter(h=>QuizCore.jstDateStr(h.at) === todayStr && !h.correct).length;
 $("cat-msg").textContent = s.today.answered === 0 ? "ちょっと1問！" : todayWrong > 0 ? `今日は${s.today.answered}問チャレンジ！` : `今日は${s.today.answered}問できた`;
 const svM = loadSavedSession("main"), svQ = loadSavedSession("quick");
-const savedS = (svM && svM.ids && svM.ids.length) ? svM : ((svQ && svQ.ids && svQ.ids.length) ? svQ : null);
-if(savedS && savedS.ids && savedS.ids.length){
+const savedS = (svM && (svM.endless || (svM.ids && svM.ids.length))) ? svM : ((svQ && svQ.ids && svQ.ids.length) ? svQ : null);
+if(savedS && savedS.endless){
+const subjName = savedS.subject ? ((DATA.subjects.find(s=>s.id===savedS.subject) || {}).name || savedS.subject) : "全科目";
+$("btn-resume").textContent = `続きから（${subjName}${savedS.unit ? "・" + savedS.unit : ""}／${savedS.answered || 0}問やった）`;
+$("btn-resume").classList.remove("hidden");
+} else if(savedS && savedS.ids && savedS.ids.length){
 const pos = Math.min(savedS.idx + (savedS.answeredPending? 1: 0), savedS.ids.length - 1);
 $("btn-resume").textContent = `続きから（${pos + 1}問目／全${savedS.ids.length}問）`;
 $("btn-resume").classList.remove("hidden");
@@ -549,19 +627,32 @@ $("sel-subject").innerHTML = DATA.subjects.map(s=>`<option value="${s.id}">${s.n
 $("sel-cat").innerHTML = QuizCore.CATS.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 $("sel-theme").innerHTML = QuizCore.THEMES.map(th=>`<option value="${th.id}">${th.name}</option>`).join("");
 buildSubjectCards(); selectSubject("");
-fillUnits(); renderHome(); applySettings();
+fillUnits(); restorePrefs(); renderHome(); applySettings();
 }).catch(e=>{ document.body.innerHTML = "<p style='padding:20px'>問題データの読み込みに失敗しました。開発サーバー経由で開いてください。</p>";});
 $("sel-subject").addEventListener("change", fillUnits);
-$("sel-unit").addEventListener("change", ()=>{ if($("sel-unit").value) $("sel-mode").value = "unit"; });
+$("sel-unit").addEventListener("change", ()=>{ if($("sel-unit").value) $("sel-mode").value = "unit"; savePrefs(); });
+$("sel-mode").addEventListener("change", savePrefs);
 function buildSubjectCards(){
 const wrap = $("subj-cards"); wrap.innerHTML = "";
 const mk = (id, name) => { const b = document.createElement("button"); b.textContent = name; b.dataset.subj = id; b.style.cssText = "font-size:17px;font-weight:800;min-height:64px"; b.addEventListener("click", ()=>selectSubject(id)); wrap.appendChild(b); };
 mk("", "すべての科目");
 DATA.subjects.forEach(s=>mk(s.id, s.name));
 }
+const PREFS_KEY = "anki-quiz-dev-prefs";
+function savePrefs(){ try{ localStorage.setItem(PREFS_KEY, JSON.stringify({ subject: $("sel-subject").value, unit: $("sel-unit").value, mode: $("sel-mode").value })); }catch(e){} }
+function restorePrefs(){
+try{
+const p = JSON.parse(localStorage.getItem(PREFS_KEY) || "null"); if(!p) return;
+if(p.subject !== undefined && [...$("sel-subject").options].some(o=>o.value === p.subject)) selectSubject(p.subject);
+if(p.unit && [...$("sel-unit").options].some(o=>o.value === p.unit)) $("sel-unit").value = p.unit;
+if(p.mode && [...$("sel-mode").options].some(o=>o.value === p.mode)) $("sel-mode").value = p.mode;
+savePrefs();
+}catch(e){}
+}
 function selectSubject(id){
 $("sel-subject").value = id;
 fillUnits();
+savePrefs();
 document.querySelectorAll("#subj-cards button").forEach(b=>{
 const on = b.dataset.subj === id;
 b.style.background = on ? "var(--accent)" : "var(--card)";
@@ -573,30 +664,26 @@ $("btn-history").classList.toggle("hidden", id !== "rekishi");
 }
 $("btn-detail-toggle").addEventListener("click", ()=>{
 const d = $("study-detail"); d.classList.toggle("hidden");
-$("btn-detail-toggle").textContent = d.classList.contains("hidden") ? "詳細設定（単元・出題のしかた・問題数）" : "詳細設定を閉じる";
+$("btn-detail-toggle").textContent = d.classList.contains("hidden") ? "詳細設定（出題のしかた・穴埋めレベル）" : "詳細設定を閉じる";
 });
 
 function introText(){
 const sid = $("sel-subject").value, mode = $("sel-mode").value, unit = $("sel-unit").value;
 if(mode==="unit" && unit && INTROS[`${sid}:${unit}`]) return INTROS[`${sid}:${unit}`];
-if(mode==="random" && INTROS._mix){ const n = Number($("sel-count").value); return n === 5 ? INTROS._mix : `まずは${n}問だけ。気軽にどうぞ。わからなかった問題は、まちがいノートで見直せるよ`; }
+if(mode==="random" && INTROS._mix){ return INTROS._mix; }
 return INTROS._default || "";
 }
 function startQuiz(override){
 const mode = override ? override.mode : $("sel-mode").value;
-session = QuizCore.buildSession(DATA.questions, state, mode, {
-subject: override ? override.subject : $("sel-subject").value,
-unit: override ? (override.unit || "") : (mode==="unit"? $("sel-unit").value: ""),
-count: override ? override.count : Number($("sel-count").value),
-});
-if(!session.length){ alert("対象の問題がありません"); return;}
-beginQuiz(override ? false : $("chk-hide").checked);
-}
-function beginQuiz(hideChoices){
-sessionHide = !!hideChoices;
-idx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionOrders = {}; shownLessons = new Set(); isRetrySession = false; sessionKind = "quiz"; pendingAdvance = false; clearSavedSession(); preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
+const subject = override ? override.subject : $("sel-subject").value;
+const unit = override ? (override.unit || "") : (mode === "unit" ? $("sel-unit").value : "");
+const pool = QuizCore.buildSession(DATA.questions, state, mode, { subject, unit, count: 100000 });
+if(!pool.length){ alert("対象の問題がありません"); return; }
+endless = { kind: "quiz", mode, subject, unit, queue: pool.slice(1).map(q=>q.id), answered: 0, seen: [] };
+session = [pool[0]]; idx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionOrders = {}; shownLessons = new Set(); isRetrySession = false; sessionKind = "quiz"; sessionHide = override ? false : $("chk-hide").checked; pendingAdvance = false; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
 }
 $("btn-start").addEventListener("click", ()=>{ sessionSlot = "main"; startQuiz(); });
+$("btn-study").addEventListener("click", ()=>{ sessionSlot = "main"; startQuiz(); });
 function bigramsOf(t){ const set = new Set(); const x = String(t || "").replace(/\s/g, ""); for(let i = 0; i < x.length - 1; i++) set.add(x.slice(i, i + 2)); return set; }
 function explRedundant(q){
 if(q.tags && q.tags.includes("calc")) return false; // 計算問題の解説（公式・代入）は常時表示
@@ -629,6 +716,7 @@ laterSet.clear(); beforeLater.clear();
 const q = session[idx];
 if(LESSONS[q.id] &&!shownLessons.has(q.id)){
 shownLessons.add(q.id);
+saveSession();
 $("l-title").textContent = LESSONS[q.id].title;
 $("l-body").textContent = LESSONS[q.id].body;
 $("l-point").textContent = LESSONS[q.id].point || q.mnemonic || "";
@@ -640,16 +728,18 @@ renderQuestion(sessionHide);
 }
 function renderQuestion(hide){
 const q = session[idx];
-answeredFlag = false; nextGuard = false;
+answeredFlag = false; nextGuard = false; pendingAdvance = false;
+if(endless && !endless.seen.includes(q.id)) endless.seen.push(q.id);
 answerToken = `s${sessionSeq}-${idx}-${q.id}-${Date.now()}`;
 if(sessionOrders[q.id]){ const ord = sessionOrders[q.id]; presented = { id: q.id, choicesShown: ord.map(i=>q.choices[i]), correctShownIndex: ord.indexOf(q.answerIndex), originalAnswerIndex: q.answerIndex }; }
 else { presented = QuizCore.presentQuestion(q); sessionOrders[q.id] = presented.choicesShown.map(c=>q.choices.indexOf(c)); }
 setCatPose($("q-cat"), "think");
 $("q-meta").textContent = `${(DATA.subjects.find(s=>s.id===q.subject) || {}).name || q.subject} ／ ${q.unit}${q.subunit? "・"+q.subunit:""}`;
-$("q-count").textContent = `${idx+1} / ${session.length}`;
+$("q-count").textContent = endless ? `${endless.answered + 1} 問目` : `${idx+1} / ${session.length}`;
+$("q-bar").parentElement.style.display = endless ? "none" : "";
 $("q-bar").style.width = (idx/session.length*100)+"%";
 $("q-text").textContent = hide ? toCardQuestion(q.question) : q.question;
-$("q-explain").classList.add("hidden"); $("q-next").classList.add("hidden");
+$("q-explain").classList.add("hidden"); $("q-next").classList.add("hidden"); $("q-finish").classList.add("hidden");
 $("q-hint-text").classList.add("hidden"); $("q-hint-text").textContent = "";
 $("q-hint").classList.remove("hidden"); $("q-showans").classList.remove("hidden");
 $("q-later").textContent = laterSet.has(q.id) ? "復習に入れた ✓" : "あとで復習";
@@ -679,7 +769,8 @@ tgl.addEventListener("click", ()=>{ body.classList.toggle("hidden"); tgl.textCon
 ex.appendChild(tgl); ex.appendChild(body);
 }
 }
-ex.classList.remove("hidden"); $("q-next").textContent = idx === session.length - 1 ? "結果を見る" : "次へ"; $("q-next").classList.remove("hidden");
+ex.classList.remove("hidden"); $("q-next").textContent = endless ? "次の問題" : (idx === session.length - 1 ? "結果を見る" : "次へ"); $("q-next").classList.remove("hidden");
+$("q-finish").classList.toggle("hidden", !endless);
 $("q-hint").classList.add("hidden"); $("q-showans").classList.add("hidden");
 }
 function renderChoices(q){
@@ -693,6 +784,7 @@ if(answeredFlag) return; answeredFlag = true;
 const ok = QuizCore.grade(presented, i);
 const r = QuizCore.recordAnswer(state, q.id, ok, undefined, answerToken, { mode: "quiz" }); persist();
 if(r.duplicate){ return;}
+if(endless) endless.answered++;
 if(ok) correctCount++; else if(!sessionWrongIds.includes(q.id)) sessionWrongIds.push(q.id);
 if(laterSet.has(q.id)) applyLater(q.id);
 pendingAdvance = true; saveSession();
@@ -720,6 +812,7 @@ $("q-showans").addEventListener("click", ()=>{
 const q = session[idx]; if(!q || answeredFlag) return; answeredFlag = true;
 const r = QuizCore.recordAnswer(state, q.id, false, undefined, answerToken, { mode: "quiz", revealed: true }); persist();
 if(r.duplicate){ return; }
+if(endless) endless.answered++;
 if(!sessionRevealedIds.includes(q.id)) sessionRevealedIds.push(q.id);
 if(laterSet.has(q.id)) applyLater(q.id);
 pendingAdvance = true; saveSession();
@@ -730,45 +823,30 @@ $("q-next").addEventListener("click", ()=>{
 if(nextGuard) return;
 if(Date.now() - lastNextAt < 400) return; lastNextAt = Date.now(); nextGuard = true;
 pendingAdvance = false;
+if(endless && endless.kind === "quiz"){
+const nxt = endlessNext();
+if(!nxt){ finishEndless(); return; }
+session = [nxt]; idx = 0; renderQ();
+return;
+}
 idx++;
 if(idx >= session.length){
 clearSavedSession(); sessionKind = null;
-const wrongCount = sessionWrongIds.length;
-const revealedCount = sessionRevealedIds.length;
-if(session.length === 1 && revealedCount === 1 && correctCount === 0 && !isRetrySession){
-$("r-gain").textContent = "1問確認できたね！";
-$("r-first").innerHTML = "答えを見て確認したよ。明日の復習に入れておいた";
-} else {
-$("r-gain").textContent = correctCount === session.length? "全部できた！": "おつかれさま！";
-if(isRetrySession){
-$("r-first").innerHTML = `解き直してできた ${correctCount}問 ／ 挑戦 ${session.length}問`;
-} else {
-const parts = [];
-if(correctCount > 0) parts.push(`一度でできた ${correctCount}問`);
-if(revealedCount > 0) parts.push(`答えを見た ${revealedCount}問`);
-parts.push(`挑戦 ${session.length}問`);
-$("r-first").innerHTML = parts.join(" ／ ") + (wrongCount? `<br>もう一度やってみよう：${wrongCount}問`: "");
-}
-}
-const newOnes = session.filter(q=>!preFirstCorrect.has(q.id) && state.perQuestion[q.id] && state.perQuestion[q.id].correct>0 &&!sessionWrongIds.includes(q.id));
-if(isRetrySession){
-const got = session.filter(q=>!sessionWrongIds.includes(q.id) && !sessionRevealedIds.includes(q.id)).map(q=>TITLES[q.id] || q.choices[q.answerIndex]);
-$("r-growth").textContent = got.length? `🌱 覚えた： ${got.slice(0,5).join("、")}${got.length>5? ` ほか${got.length-5}件`: ""}`: "";
-} else {
-$("r-growth").textContent = newOnes.length? `🌱 今日できるようになったこと +${newOnes.length}件`: "🌱 今日もがんばった";
-}
-$("r-retry").classList.toggle("hidden", isRetrySession || wrongCount===0);
-setCatPose($("r-cat"), "cheer");
+composeResult(session.length, session);
 show("result");
 } else renderQ();
 });
+$("q-finish").addEventListener("click", ()=>finishEndless());
 $("r-retry").addEventListener("click", ()=>{
 if(clozeRetryPending.length && clozeP){ const keys = clozeRetryPending.slice(); clozeRetryPending = []; clozeHidden = new Set(keys); clozeJudged = {}; clozeWrong = []; clozeRevealed = null; clozeHinted = new Set(); clozeSelected = null; clozeFull = false; clozeShowAll = false; $("z-full-btn").textContent = "全文を見る"; renderCloze(); show("cloze"); return; }
 const retry = QuizCore.buildRetrySession(DATA.questions, sessionWrongIds);
 if(!retry.length) return;
 session = retry; idx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionOrders = {}; shownLessons = new Set(); isRetrySession = true; sessionKind = "quiz"; pendingAdvance = false; clearSavedSession(); preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); sessionSeq++; show("quiz"); renderQ();
 });
-$("q-quit").addEventListener("click", ()=>show("home"));
+$("q-quit").addEventListener("click", ()=>{
+if(endless) saveSession(); // 途中終了: 履歴・次の問題・条件を保持して再開できるようにする（サマリーは「今日はここまで」）
+show("home");
+});
 
 /* ===== 長文穴埋め ===== */
 function startCloze(onlyKeys){
@@ -1017,12 +1095,9 @@ $("h-back").addEventListener("click", ()=>show(lastTab));
 $("h-credit-toggle").addEventListener("click", ()=>{ const d = $("h-credit-detail"); d.classList.toggle("hidden"); $("h-credit-toggle").textContent = d.classList.contains("hidden") ? "出典の詳細" : "出典の詳細を閉じる"; });
 $("btn-history").addEventListener("click", openHistory);
 document.querySelectorAll("#tabbar button").forEach(b=>b.addEventListener("click", ()=>show(b.dataset.tab === "home" ? "home" : "tab-" + b.dataset.tab)));
-function quickStart(n){ startQuiz({ mode: "random", subject: "", unit: "", count: n }); } // 学習タブの設定（科目・単元・問題数・隠す）には触れない
-$("btn-quick1").addEventListener("click", ()=>quickStart(1));
-$("btn-quick3").addEventListener("click", ()=>quickStart(3));
-$("btn-quick5").addEventListener("click", ()=>quickStart(5));
-
 $("btn-resume").addEventListener("click", ()=>{
+const svM0 = loadSavedSession("main");
+if(svM0 && svM0.endless){ resumeEndless(svM0); return; }
 const svM2 = loadSavedSession("main"), svQ2 = loadSavedSession("quick");
 const useQuick = !(svM2 && svM2.ids && svM2.ids.length) && !!(svQ2 && svQ2.ids && svQ2.ids.length);
 const sv = useQuick ? svQ2 : svM2;
@@ -1530,15 +1605,18 @@ $("r-home").addEventListener("click", ()=>show("home"));
 $("btn-cards").addEventListener("click", ()=>{
 sessionSlot = "main";
 sessionOrigin = "tab-study";
-cardList = QuizCore.buildSession(DATA.questions, state, "random", {subject: $("sel-subject").value, count: Number($("sel-count").value)});
-if(!cardList.length){ alert("対象の問題がありません"); return;}
-cardIdx = 0; sessionKind = "cards"; clearSavedSession(); show("cards"); renderCard();
+const pool = QuizCore.buildSession(DATA.questions, state, "random", { subject: $("sel-subject").value, count: 100000 });
+if(!pool.length){ alert("対象の問題がありません"); return; }
+endless = { kind: "cards", mode: "random", subject: $("sel-subject").value, unit: "", queue: pool.slice(1).map(q=>q.id), answered: 0, seen: [] };
+cardList = [pool[0]]; cardIdx = 0; correctCount = 0; sessionWrongIds = []; sessionRevealedIds = []; sessionKind = "cards"; pendingAdvance = false; preFirstCorrect = new Set(state.history.filter(h=>h.correct).map(h=>h.id)); show("cards"); renderCard();
 });
 function renderCard(){
-cardGuard = false;
+cardGuard = false; pendingAdvance = false;
 const q = cardList[cardIdx];
+if(endless && endless.kind === "cards" && !endless.seen.includes(q.id)) endless.seen.push(q.id);
 setCatPose($("c-cat"), "think");
-$("c-count").textContent = `${cardIdx+1} / ${cardList.length}`;
+$("c-count").textContent = endless ? `${endless.answered + 1} 問目` : `${cardIdx+1} / ${cardList.length}`;
+$("c-after").classList.add("hidden");
 $("c-front").textContent = toCardQuestion(q.question);
 $("c-back").classList.add("hidden"); $("c-judge").classList.add("hidden"); $("c-flip").classList.remove("hidden");
 $("c-back").innerHTML = "";
@@ -1558,12 +1636,30 @@ $("c-flip").addEventListener("click", ()=>{ setCatPose($("c-cat"), "read"); $("c
 function cardJudge(known){
 if(cardGuard) return;
 if(Date.now() - lastCardAt < 400) return; lastCardAt = Date.now(); cardGuard = true;
-QuizCore.recordAnswer(state, cardList[cardIdx].id, known, undefined, `card-${cardList[cardIdx].id}-${cardIdx}-${Date.now()}`, { mode: "card" }); persist();
+const q = cardList[cardIdx];
+QuizCore.recordAnswer(state, q.id, known, undefined, `card-${q.id}-${cardIdx}-${Date.now()}`, { mode: "card" }); persist();
+if(endless && endless.kind === "cards"){
+endless.answered++;
+if(known) correctCount++; else if(!sessionWrongIds.includes(q.id)) sessionWrongIds.push(q.id);
+pendingAdvance = true; saveSession();
+$("c-judge").classList.add("hidden"); $("c-after").classList.remove("hidden");
+return;
+}
 cardIdx++; if(cardIdx >= cardList.length){ clearSavedSession(); sessionKind = null; show("home"); } else renderCard();
 }
 $("c-known").addEventListener("click", ()=>cardJudge(true));
 $("c-unknown").addEventListener("click", ()=>cardJudge(false));
-$("c-quit").addEventListener("click", ()=>show(sessionOrigin));
+$("c-next").addEventListener("click", ()=>{
+pendingAdvance = false;
+const nxt = endlessNext();
+if(!nxt){ finishEndless(); return; }
+cardList = [nxt]; cardIdx = 0; renderCard();
+});
+$("c-finish").addEventListener("click", ()=>finishEndless());
+$("c-quit").addEventListener("click", ()=>{
+if(endless) saveSession(); // 途中終了: 保持して再開可能に（サマリーは「今日はここまで」）
+show(sessionOrigin);
+});
 
 $("btn-export").addEventListener("click", ()=>{
 const blob = new Blob([QuizCore.exportBackup(state)], {type:"application/json"});
