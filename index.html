@@ -489,7 +489,7 @@ $("sel-subject").addEventListener("change", fillUnits);
 function introText(){
 const sid = $("sel-subject").value, mode = $("sel-mode").value, unit = $("sel-unit").value;
 if(mode==="unit" && unit && INTROS[`${sid}:${unit}`]) return INTROS[`${sid}:${unit}`];
-if(mode==="random" && INTROS._mix) return INTROS._mix;
+if(mode==="random" && INTROS._mix){ const n = Number($("sel-count").value); return n === 5 ? INTROS._mix : `まずは${n}問だけ。気軽にどうぞ。わからなかった問題は、まちがいノートで見直せるよ`; }
 return INTROS._default || "";
 }
 function startQuiz(){
