@@ -1,334 +1,5328 @@
 [
- {
-  "id": "turtle",
-  "title": "亀の正体は？",
-  "year": "1908年",
-  "image": "https://stat.ameba.jp/user_images/20181109/15/connect-hitomi/fa/78/j/o1536146614299991361.jpg",
-  "sourceUrl": "https://ameblo.jp/connect-hitomi/entry-12417859297.html",
-  "credit": "『東京パック』第4巻31号「鵺亀」（1908年11月1日号）。図版はさいたま市立漫画会館提供で、文部科学省資料に掲載。画像掲載先は「東アジアの近代の歴史ー日本27」。",
-  "description": "人の顔をした亀。背中には文字があり、腕には本を読む人物がいる。尾の先にも目を向けよう。",
-  "questions": [
-   {
-    "id": "hist-turtle-01",
-    "focus": "① 甲羅の文字",
-    "question": "甲羅には、どんな政治を表す言葉が書かれている？",
-    "answer": "統監政治",
-    "choices": [
-     "統監政治",
-     "大正デモクラシー",
-     "武家政治",
-     "摂関政治"
+  {
+    "id": "turtle",
+    "title": "亀の正体は？",
+    "year": "1908年",
+    "image": "data/history/turtle.png",
+    "sourceUrl": "https://www.mext.go.jp/content/20250528-app_dev04-000042816_30.pdf#page=14",
+    "credit": "『東京パック』第4巻31号をもとに作成",
+    "description": "原画の構図を整理した模式図です。",
+    "questions": [
+      {
+        "id": "hist-turtle-01",
+        "focus": "① 甲羅の文字",
+        "question": "1908年、日本が韓国に置いた役職から、甲羅の「？？政治」を補うと？",
+        "answer": "統監政治",
+        "choices": [
+          "統監政治",
+          "大正デモクラシー",
+          "武家政治",
+          "摂関政治"
+        ],
+        "explanation": "原画の甲羅には「統監政治」とある。"
+      },
+      {
+        "id": "hist-turtle-02",
+        "focus": "② 亀の顔",
+        "question": "初代の韓国統監を務めた人物は？",
+        "answer": "伊藤博文",
+        "choices": [
+          "伊藤博文",
+          "板垣退助",
+          "大隈重信",
+          "徳川慶喜"
+        ],
+        "explanation": "伊藤博文は初代の韓国統監。"
+      },
+      {
+        "id": "hist-turtle-03",
+        "focus": "③ 腕の中の人物",
+        "question": "1907年に日本へ渡った、韓国の王位継承者にあたる少年は？",
+        "answer": "韓国の皇太子",
+        "choices": [
+          "韓国の皇太子",
+          "日本の天皇",
+          "清の皇帝",
+          "ロシアの皇帝"
+        ],
+        "explanation": "当時の大韓帝国で、皇位を継ぐ立場の少年。"
+      },
+      {
+        "id": "hist-turtle-04",
+        "focus": "④ 尾の先",
+        "question": "蛇にかまれる人は、支配を受ける側の誰を表すと読める？",
+        "answer": "朝鮮の人",
+        "choices": [
+          "朝鮮の人",
+          "米国の外交官",
+          "清の皇帝",
+          "日本の将軍"
+        ],
+        "explanation": "日本の支配を受ける朝鮮の人々と読める。"
+      },
+      {
+        "id": "hist-turtle-05",
+        "focus": "⑤ 絵全体と年代",
+        "question": "抱きかかえる姿と、尾が人をかむ姿を合わせると何が読み取れる？",
+        "answer": "保護を掲げた日本が韓国への支配を強めた",
+        "choices": [
+          "保護を掲げた日本が韓国への支配を強めた",
+          "日本が韓国から統監を引き揚げた",
+          "日本が清に台湾を返した",
+          "韓国が日本の外交を管理した"
+        ],
+        "explanation": "腕は保護を、かみつく尾は支配の厳しさを表すと読める。"
+      }
     ],
-    "explanation": "甲羅の「統監政治（とうかんせいじ）」が手がかり。日本が韓国に置いた統監が政治に深く関与した時代の絵だよ。"
-   },
-   {
-    "id": "hist-turtle-02",
-    "focus": "② 亀の顔",
-    "question": "亀に描かれた、初代の韓国統監は誰？",
-    "answer": "伊藤博文",
-    "choices": [
-     "伊藤博文",
-     "板垣退助",
-     "大隈重信",
-     "徳川慶喜"
+    "era": "近代",
+    "kind": "風刺画",
+    "fullCredit": "『東京パック』第4巻31号「鵺亀」（1908年11月1日号）。文部科学省掲載資料参照。"
+  },
+  {
+    "id": "ito",
+    "title": "人物 01",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0012_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/12/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "id": "hist-ito-01",
+        "focus": "① 人物",
+        "question": "この写真の人物は誰？",
+        "answer": "伊藤博文",
+        "choices": [
+          "伊藤博文",
+          "原敬",
+          "板垣退助",
+          "大隈重信"
+        ],
+        "explanation": "伊藤博文。『鵺亀』では、人の顔をした亀として描かれている。"
+      },
+      {
+        "id": "hist-ito-02",
+        "focus": "② 二つの「初代」",
+        "question": "1885年、内閣制度の発足とともに、この人物が初代を務めた役職は？",
+        "answer": "内閣総理大臣",
+        "choices": [
+          "内閣総理大臣",
+          "征夷大将軍",
+          "韓国統監",
+          "朝鮮総督"
+        ],
+        "explanation": "1885年に内閣制度が始まった。初代内閣総理大臣になったのが先で、初代韓国統監になるのは後だよ。"
+      },
+      {
+        "id": "hist-ito-03",
+        "focus": "③ 憲法との関係",
+        "question": "この人物が制定を主導し、1889年に発布されたものは？",
+        "answer": "大日本帝国憲法",
+        "choices": [
+          "大日本帝国憲法",
+          "日本国憲法",
+          "五箇条の御誓文",
+          "普通選挙法"
+        ],
+        "explanation": "1889年に発布され、翌年に施行されたのは大日本帝国憲法。日本国憲法の施行は1947年だよ。"
+      }
     ],
-    "explanation": "伊藤博文は初代韓国統監。顔と甲羅の文字が手がかりだ。"
-   },
-   {
-    "id": "hist-turtle-03",
-    "focus": "③ 腕の中の人物",
-    "question": "亀に抱かれて本を読む人物は誰？",
-    "answer": "韓国の皇太子",
-    "choices": [
-     "韓国の皇太子",
-     "日本の天皇",
-     "清の皇帝",
-     "ロシアの皇帝"
+    "era": "近代",
+    "kind": "肖像",
+    "fullCredit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。"
+  },
+  {
+    "id": "fish",
+    "title": "魚をねらうのは誰？",
+    "year": "1887年",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Une_partie_de_peche.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Une_partie_de_peche.jpg",
+    "credit": "ジョルジュ・ビゴー《魚釣り遊び》／Wikimedia Commons",
+    "description": "魚と人物の視線に注目。",
+    "questions": [
+      {
+        "id": "hist-fish-01",
+        "focus": "① 水中の魚",
+        "question": "水辺の二人がねらう魚は、どの地域を表している？",
+        "answer": "朝鮮半島",
+        "choices": [
+          "朝鮮半島",
+          "インド",
+          "アフリカ南部",
+          "バルカン半島"
+        ],
+        "explanation": "魚は朝鮮を表す。同じ魚をねらう姿は、朝鮮をめぐる競争を示している。"
+      },
+      {
+        "id": "hist-fish-02",
+        "focus": "② 水辺の二人",
+        "question": "魚を挟んで向かい合う二人の組み合わせは？",
+        "answer": "日本と清",
+        "choices": [
+          "日本と清",
+          "日本と米国",
+          "英国とフランス",
+          "清とドイツ"
+        ],
+        "explanation": "1887年当時、日本と清は朝鮮をめぐって対立していた。"
+      },
+      {
+        "id": "hist-fish-03",
+        "focus": "③ 橋の上の人物",
+        "question": "水辺の二人を上からうかがう国は？",
+        "answer": "ロシア",
+        "choices": [
+          "ロシア",
+          "米国",
+          "スペイン",
+          "オランダ"
+        ],
+        "explanation": "橋の上の人物はロシア。水辺の二人と同じ魚をねらっている。"
+      },
+      {
+        "id": "hist-fish-04",
+        "focus": "④ 絵の発表年",
+        "question": "この風刺画の発表より後、1894年に始まった戦争は？",
+        "answer": "日清戦争",
+        "choices": [
+          "日清戦争",
+          "日露戦争",
+          "第一次世界大戦",
+          "アヘン戦争"
+        ],
+        "explanation": "風刺画は1887年。日清戦争は1894年、日露戦争は1904年に始まった。絵が描かれた年と開戦の年は別だよ。"
+      }
     ],
-    "explanation": "亀の腕の中で本を読むのは韓国の皇太子。腕と尾の描き方を比べよう。"
-   },
-   {
-    "id": "hist-turtle-04",
-    "focus": "④ 尾の先",
-    "question": "尾の蛇にかまれているのは誰？",
-    "answer": "朝鮮の人",
-    "choices": [
-     "朝鮮の人",
-     "米国の外交官",
-     "清の皇帝",
-     "日本の将軍"
+    "era": "近代",
+    "kind": "風刺画",
+    "fullCredit": "ジョルジュ・ビゴー《魚釣り遊び》／Wikimedia Commons"
+  },
+  {
+    "id": "china",
+    "title": "切り分けられるのは？",
+    "year": "1898年",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/China_imperialism_cartoon.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_imperialism_cartoon.jpg",
+    "credit": "1898年の風刺画 ／ Wikimedia Commons",
+    "description": "食べ物と、その後ろの人物に注目。",
+    "questions": [
+      {
+        "id": "hist-china-01",
+        "focus": "① テーブルの文字",
+        "question": "丸い食べ物の上の「CHINE」はどの国を指す？",
+        "answer": "中国（当時の清）",
+        "choices": [
+          "中国（当時の清）",
+          "インド",
+          "日本",
+          "ロシア"
+        ],
+        "explanation": "CHINEはフランス語で中国。当時の王朝は清。"
+      },
+      {
+        "id": "hist-china-02",
+        "focus": "② ナイフ",
+        "question": "切り分けようとする動きは、何をたとえたもの？",
+        "answer": "列強が勢力範囲や利権を取り合うこと",
+        "choices": [
+          "列強が勢力範囲や利権を取り合うこと",
+          "清が外国へ食料を援助すること",
+          "列強が植民地を手放すこと",
+          "世界恐慌で失業者が増えること"
+        ],
+        "explanation": "鉄道の建設や鉱山の開発などの権利を、列強が競って求めた。"
+      },
+      {
+        "id": "hist-china-03",
+        "focus": "③ 後ろの人物",
+        "question": "切り分ける人々の後ろで、両手を上げているのはどの立場の人物？",
+        "answer": "清の側",
+        "choices": [
+          "清の側",
+          "列強の軍事同盟の代表",
+          "米国大統領",
+          "国際連盟の職員"
+        ],
+        "explanation": "自分の国をめぐる話なのに、取り分を決める輪に入れない。絵の中の位置も読み取りの手がかりだよ。"
+      },
+      {
+        "id": "hist-china-04",
+        "focus": "④ ほかの絵と比較",
+        "question": "ビゴーの魚とこの絵の食べ物に共通する表現は？",
+        "answer": "争いの対象となる地域を物に置き換えている",
+        "choices": [
+          "争いの対象となる地域を物に置き換えている",
+          "戦争の死者数を示している",
+          "輸出品の量を比較している",
+          "実際の食事を記録している"
+        ],
+        "explanation": "魚は朝鮮、切り分ける食べ物は中国。風刺画では、人物だけでなく物が何を表すかにも注目しよう。"
+      }
     ],
-    "explanation": "抱かれた皇太子と、尾にかまれた人は別の人物。表と裏で何が起きているか比べよう。"
-   },
-   {
-    "id": "hist-turtle-05",
-    "focus": "⑤ 絵全体と年代",
-    "question": "抱きかかえる姿と、尾が人をかむ姿を合わせると何が読み取れる？",
-    "answer": "保護を掲げた日本が韓国への支配を強めた",
-    "choices": [
-     "保護を掲げた日本が韓国への支配を強めた",
-     "日本が韓国から統監を引き揚げた",
-     "日本が清に台湾を返した",
-     "韓国が日本の外交を管理した"
+    "era": "近代",
+    "kind": "風刺画",
+    "fullCredit": "フランスの風刺画《中国の分割》1898年／Wikimedia Commons"
+  },
+  {
+    "id": "tokugawa",
+    "title": "人物 02",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0147_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/147/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "id": "hist-tokugawa-01",
+        "focus": "① 人物",
+        "question": "この写真の人物は誰？",
+        "answer": "徳川慶喜",
+        "choices": [
+          "徳川慶喜",
+          "徳川家康",
+          "徳川吉宗",
+          "徳川家光"
+        ],
+        "explanation": "徳川慶喜（とくがわよしのぶ）は第15代将軍。初代は徳川家康だよ。"
+      },
+      {
+        "id": "hist-tokugawa-02",
+        "focus": "② 行動",
+        "question": "この人物が1867年に政権を朝廷に返したことを何という？",
+        "answer": "大政奉還",
+        "choices": [
+          "大政奉還",
+          "版籍奉還",
+          "廃藩置県",
+          "地租改正"
+        ],
+        "explanation": "大政奉還で返したのは政権。版籍奉還で藩主が返したのは土地と人民だよ。"
+      }
     ],
-    "explanation": "腕は保護を、かみつく尾は支配の厳しさを表すと読める。"
-   }
-  ],
-  "extra": "https://www.mext.go.jp/a_menu/shotou/kyoukasho/kentei/020601/12-348/12-348-5.pdf#page=2"
- },
- {
-  "id": "ito",
-  "title": "亀と写真を見比べよう",
-  "year": "人物写真",
-  "image": "https://www.ndl.go.jp/portrait/img/portrait/0012_1.jpg",
-  "sourceUrl": "https://www.ndl.go.jp/portrait/datas/12/",
-  "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
-  "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
-  "questions": [
-   {
-    "id": "hist-ito-01",
-    "focus": "① 肖像と肩書",
-    "question": "初代韓国統監を務めた写真の人物は？",
-    "answer": "伊藤博文",
-    "choices": [
-     "伊藤博文",
-     "原敬",
-     "板垣退助",
-     "大隈重信"
+    "era": "近代",
+    "kind": "肖像",
+    "fullCredit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。"
+  },
+  {
+    "id": "itagaki",
+    "title": "人物 03",
+    "year": "人物写真",
+    "image": "https://www.ndl.go.jp/portrait/img/portrait/0010_1.jpg",
+    "sourceUrl": "https://www.ndl.go.jp/portrait/datas/10/",
+    "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "id": "hist-itagaki-01",
+        "focus": "① 人物",
+        "question": "この写真の人物は誰？",
+        "answer": "板垣退助",
+        "choices": [
+          "板垣退助",
+          "伊藤博文",
+          "原敬",
+          "陸奥宗光"
+        ],
+        "explanation": "板垣退助（いたがきたいすけ）。自由党の総理と、内閣総理大臣は別の役職だよ。"
+      },
+      {
+        "id": "hist-itagaki-02",
+        "focus": "② 政治運動",
+        "question": "この人物らが国会の開設や国民の政治参加を求めた運動は？",
+        "answer": "自由民権運動",
+        "choices": [
+          "自由民権運動",
+          "洋務運動",
+          "五・四運動",
+          "三・一独立運動"
+        ],
+        "explanation": "板垣らは1874年、民撰議院設立建白書を提出し、国民が代表を選ぶ議会を求めた。"
+      }
     ],
-    "explanation": "伊藤博文。『鵺亀』では、人の顔をした亀として描かれている。"
-   },
-   {
-    "id": "hist-ito-02",
-    "focus": "② 二つの「初代」",
-    "question": "1885年、内閣制度の発足とともに、この人物が初代を務めた役職は？",
-    "answer": "内閣総理大臣",
-    "choices": [
-     "内閣総理大臣",
-     "征夷大将軍",
-     "韓国統監",
-     "朝鮮総督"
-    ],
-    "explanation": "1885年に内閣制度が始まった。初代内閣総理大臣になったのが先で、初代韓国統監になるのは後だよ。"
-   },
-   {
-    "id": "hist-ito-03",
-    "focus": "③ 憲法との関係",
-    "question": "この人物が制定を主導し、1889年に発布されたものは？",
-    "answer": "大日本帝国憲法",
-    "choices": [
-     "大日本帝国憲法",
-     "日本国憲法",
-     "五箇条の御誓文",
-     "普通選挙法"
-    ],
-    "explanation": "1889年に発布され、翌年に施行されたのは大日本帝国憲法。日本国憲法の施行は1947年だよ。"
-   }
-  ],
-  "extra": ""
- },
- {
-  "id": "fish",
-  "title": "魚をねらうのは誰？",
-  "year": "1887年",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Une_partie_de_peche.jpg",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:Une_partie_de_peche.jpg",
-  "credit": "ジョルジュ・ビゴー《魚釣り遊び》／Wikimedia Commons",
-  "description": "水辺で釣りざおを出す二人。さらに、橋の上にも一人いる。魚と視線に注目。",
-  "questions": [
-   {
-    "id": "hist-fish-01",
-    "focus": "① 水中の魚",
-    "question": "水辺の二人がねらう魚は、どの地域を表している？",
-    "answer": "朝鮮半島",
-    "choices": [
-     "朝鮮半島",
-     "インド",
-     "アフリカ南部",
-     "バルカン半島"
-    ],
-    "explanation": "魚は朝鮮を表す。同じ魚をねらう姿は、朝鮮をめぐる競争を示している。"
-   },
-   {
-    "id": "hist-fish-02",
-    "focus": "② 水辺の二人",
-    "question": "魚を挟んで向かい合う二人の組み合わせは？",
-    "answer": "日本と清",
-    "choices": [
-     "日本と清",
-     "日本と米国",
-     "英国とフランス",
-     "清とドイツ"
-    ],
-    "explanation": "1887年当時、日本と清は朝鮮をめぐって対立していた。"
-   },
-   {
-    "id": "hist-fish-03",
-    "focus": "③ 橋の上の人物",
-    "question": "水辺の二人を上からうかがう国は？",
-    "answer": "ロシア",
-    "choices": [
-     "ロシア",
-     "米国",
-     "スペイン",
-     "オランダ"
-    ],
-    "explanation": "橋の上の人物はロシア。水辺の二人と同じ魚をねらっている。"
-   },
-   {
-    "id": "hist-fish-04",
-    "focus": "④ 絵の発表年",
-    "question": "この風刺画の発表より後、1894年に始まった戦争は？",
-    "answer": "日清戦争",
-    "choices": [
-     "日清戦争",
-     "日露戦争",
-     "第一次世界大戦",
-     "アヘン戦争"
-    ],
-    "explanation": "風刺画は1887年。日清戦争は1894年、日露戦争は1904年に始まった。絵が描かれた年と開戦の年は別だよ。"
-   }
-  ],
-  "extra": "https://inventory.yokohama.art.museum/1703"
- },
- {
-  "id": "china",
-  "title": "切り分けられるのは？",
-  "year": "1898年",
-  "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/China_imperialism_cartoon.jpg",
-  "sourceUrl": "https://commons.wikimedia.org/wiki/File:China_imperialism_cartoon.jpg",
-  "credit": "フランスの風刺画《中国の分割》1898年／Wikimedia Commons",
-  "description": "テーブルの周りに複数の人物が集まり、丸い食べ物を切り分けようとしている。後ろには両手を上げた人物がいる。",
-  "questions": [
-   {
-    "id": "hist-china-01",
-    "focus": "① テーブルの文字",
-    "question": "丸い食べ物の上の「CHINE」はどの国を指す？",
-    "answer": "中国（当時の清）",
-    "choices": [
-     "中国（当時の清）",
-     "インド",
-     "日本",
-     "ロシア"
-    ],
-    "explanation": "CHINEはフランス語で中国。当時の王朝は清。"
-   },
-   {
-    "id": "hist-china-02",
-    "focus": "② ナイフ",
-    "question": "切り分けようとする動きは、何をたとえたもの？",
-    "answer": "列強が勢力範囲や利権を取り合うこと",
-    "choices": [
-     "列強が勢力範囲や利権を取り合うこと",
-     "清が外国へ食料を援助すること",
-     "列強が植民地を手放すこと",
-     "世界恐慌で失業者が増えること"
-    ],
-    "explanation": "鉄道の建設や鉱山の開発などの権利を、列強が競って求めた。"
-   },
-   {
-    "id": "hist-china-03",
-    "focus": "③ 後ろの人物",
-    "question": "切り分ける人々の後ろで、両手を上げているのはどの立場の人物？",
-    "answer": "清の側",
-    "choices": [
-     "清の側",
-     "列強の軍事同盟の代表",
-     "米国大統領",
-     "国際連盟の職員"
-    ],
-    "explanation": "自分の国をめぐる話なのに、取り分を決める輪に入れない。絵の中の位置も読み取りの手がかりだよ。"
-   },
-   {
-    "id": "hist-china-04",
-    "focus": "④ ほかの絵と比較",
-    "question": "ビゴーの魚とこの絵の食べ物に共通する表現は？",
-    "answer": "争いの対象となる地域を物に置き換えている",
-    "choices": [
-     "争いの対象となる地域を物に置き換えている",
-     "戦争の死者数を示している",
-     "輸出品の量を比較している",
-     "実際の食事を記録している"
-    ],
-    "explanation": "魚は朝鮮、切り分ける食べ物は中国。風刺画では、人物だけでなく物が何を表すかにも注目しよう。"
-   }
-  ],
-  "extra": ""
- },
- {
-  "id": "tokugawa",
-  "title": "幕末の政権交代",
-  "year": "人物写真",
-  "image": "https://www.ndl.go.jp/portrait/img/portrait/0147_1.jpg",
-  "sourceUrl": "https://www.ndl.go.jp/portrait/datas/147/",
-  "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
-  "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
-  "questions": [
-   {
-    "id": "hist-tokugawa-01",
-    "focus": "① 人物",
-    "question": "写真の人物は江戸幕府最後の将軍。名前は？",
-    "answer": "徳川慶喜",
-    "choices": [
-     "徳川慶喜",
-     "徳川家康",
-     "徳川吉宗",
-     "徳川家光"
-    ],
-    "explanation": "徳川慶喜（とくがわよしのぶ）は第15代将軍。初代は徳川家康だよ。"
-   },
-   {
-    "id": "hist-tokugawa-02",
-    "focus": "② 行動",
-    "question": "この人物が1867年に政権を朝廷に返したことを何という？",
-    "answer": "大政奉還",
-    "choices": [
-     "大政奉還",
-     "版籍奉還",
-     "廃藩置県",
-     "地租改正"
-    ],
-    "explanation": "大政奉還で返したのは政権。版籍奉還で藩主が返したのは土地と人民だよ。"
-   }
-  ],
-  "extra": ""
- },
- {
-  "id": "itagaki",
-  "title": "国会を求めた人",
-  "year": "人物写真",
-  "image": "https://www.ndl.go.jp/portrait/img/portrait/0010_1.jpg",
-  "sourceUrl": "https://www.ndl.go.jp/portrait/datas/10/",
-  "credit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。",
-  "description": "顔立ちや服装を観察しよう。役職や出来事は写真の見た目だけで決めず、問題文と合わせて考えよう。",
-  "questions": [
-   {
-    "id": "hist-itagaki-01",
-    "focus": "① 人物",
-    "question": "この人物は自由党の初代総理。名前は？",
-    "answer": "板垣退助",
-    "choices": [
-     "板垣退助",
-     "伊藤博文",
-     "原敬",
-     "陸奥宗光"
-    ],
-    "explanation": "板垣退助（いたがきたいすけ）。自由党の総理と、内閣総理大臣は別の役職だよ。"
-   },
-   {
-    "id": "hist-itagaki-02",
-    "focus": "② 政治運動",
-    "question": "この人物らが国会の開設や国民の政治参加を求めた運動は？",
-    "answer": "自由民権運動",
-    "choices": [
-     "自由民権運動",
-     "洋務運動",
-     "五・四運動",
-     "三・一独立運動"
-    ],
-    "explanation": "板垣らは1874年、民撰議院設立建白書を提出し、国民が代表を選ぶ議会を求めた。"
-   }
-  ],
-  "extra": ""
- }
+    "era": "近代",
+    "kind": "肖像",
+    "fullCredit": "国立国会図書館「近代日本人の肖像」掲載の第1画像。"
+  },
+  {
+    "id": "p01",
+    "title": "人物 04",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Watt_James_von_Breda.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Watt_James_von_Breda.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Watt James von Breda.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "リンカン",
+          "ワット",
+          "モンテスキュー",
+          "マルクス"
+        ],
+        "answer": "ワット",
+        "explanation": "ワットの肖像。",
+        "id": "hist-p01-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "この人物が改良した動力機関は？",
+        "choices": [
+          "紡績機",
+          "力織機",
+          "蒸気機関",
+          "内燃機関"
+        ],
+        "answer": "蒸気機関",
+        "explanation": "蒸気の力を回転運動に利用した。",
+        "id": "hist-p01-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "工場の立地への影響は？",
+        "choices": [
+          "農村にしか建てられなくなった",
+          "高地だけに限られた",
+          "水車が必須になった",
+          "川沿い以外にも建てやすくなった"
+        ],
+        "answer": "川沿い以外にも建てやすくなった",
+        "explanation": "石炭があれば水力に頼らずに動かせた。",
+        "id": "hist-p01-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p02",
+    "title": "人物 05",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Adam_Smith_The_Muir_portrait.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Adam Smith The Muir portrait.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ウィルソン",
+          "アダム・スミス",
+          "リンカン",
+          "ルソー"
+        ],
+        "answer": "アダム・スミス",
+        "explanation": "アダム・スミスの肖像。",
+        "id": "hist-p02-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "分業を論じた著書は？",
+        "choices": [
+          "『社会契約論』",
+          "『資本論』",
+          "『法の精神』",
+          "『国富論』"
+        ],
+        "answer": "『国富論』",
+        "explanation": "ピン工場を例に挙げた。",
+        "id": "hist-p02-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "分業の利点は？",
+        "choices": [
+          "商品を運ぶ必要がなくなる",
+          "原料が不要になる",
+          "一人で全工程を覚えられる",
+          "作業に慣れ、生産量が増える"
+        ],
+        "answer": "作業に慣れ、生産量が増える",
+        "explanation": "担当を分けると作業の切り替えも減る。",
+        "id": "hist-p02-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p03",
+    "title": "人物 06",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/db/Godfrey_Kneller_-_Portrait_of_John_Locke_%28Hermitage%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Godfrey_Kneller_-_Portrait_of_John_Locke_%28Hermitage%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Godfrey Kneller - Portrait of John Locke (Hermitage).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "レーニン",
+          "孫文",
+          "モンテスキュー",
+          "ロック"
+        ],
+        "answer": "ロック",
+        "explanation": "ロックの肖像。",
+        "id": "hist-p03-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "政府が人々の権利を侵したときに認めた権利は？",
+        "choices": [
+          "抵抗権",
+          "王位継承権",
+          "領事裁判権",
+          "関税自主権"
+        ],
+        "answer": "抵抗権",
+        "explanation": "政府の権力には限界があるとした。",
+        "id": "hist-p03-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この思想の影響を受けた北米の文書は？",
+        "choices": [
+          "マグナ・カルタ",
+          "権利の章典",
+          "ナポレオン法典",
+          "独立宣言"
+        ],
+        "answer": "独立宣言",
+        "explanation": "政府を変える人民の権利を掲げた。",
+        "id": "hist-p03-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p04",
+    "title": "人物 07",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Charles_Montesquieu.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Montesquieu.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Charles Montesquieu.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ナポレオン",
+          "モンテスキュー",
+          "ワット",
+          "孫文"
+        ],
+        "answer": "モンテスキュー",
+        "explanation": "モンテスキューの肖像。",
+        "id": "hist-p04-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "『法の精神』で説いた仕組みは？",
+        "choices": [
+          "三権分立",
+          "絶対王政",
+          "一党独裁",
+          "身分制議会"
+        ],
+        "answer": "三権分立",
+        "explanation": "立法・行政・司法を分ける。",
+        "id": "hist-p04-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この仕組みのねらいは？",
+        "choices": [
+          "身分を固定する",
+          "植民地を広げる",
+          "権力の集中を防ぐ",
+          "王の権力を強める"
+        ],
+        "answer": "権力の集中を防ぐ",
+        "explanation": "互いに抑え合うことで自由を守る。",
+        "id": "hist-p04-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p05",
+    "title": "人物 08",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Maurice_Quentin_de_La_Tour_-_Portrait_of_Jean-Jacques_Rousseau_-_adjusted.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maurice_Quentin_de_La_Tour_-_Portrait_of_Jean-Jacques_Rousseau_-_adjusted.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Maurice Quentin de La Tour - Portrait of Jean-Jacques Rousseau - adjusted.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "フランクリン・ローズヴェルト",
+          "ウィルソン",
+          "ルソー",
+          "レーニン"
+        ],
+        "answer": "ルソー",
+        "explanation": "ルソーの肖像。",
+        "id": "hist-p05-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "『社会契約論』で説いた政治の原理は？",
+        "choices": [
+          "重商主義",
+          "帝国主義",
+          "王権神授説",
+          "人民主権"
+        ],
+        "answer": "人民主権",
+        "explanation": "政治の主役を人民と考えた。",
+        "id": "hist-p05-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "社会全体の共通の利益を目指す意思を何と呼んだ？",
+        "choices": [
+          "王権神授説",
+          "一般意志",
+          "勢力均衡",
+          "自由放任"
+        ],
+        "answer": "一般意志",
+        "explanation": "個々の希望を単純に足したものとは区別した。",
+        "id": "hist-p05-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p06",
+    "title": "人物 09",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg/960px-Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Jacques-Louis David - The Emperor Napoleon in His Study at the Tuileries - Google Art Project.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ナポレオン",
+          "アダム・スミス",
+          "モンテスキュー",
+          "ウィルソン"
+        ],
+        "answer": "ナポレオン",
+        "explanation": "ナポレオンの肖像。",
+        "id": "hist-p06-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1804年にフランスで制定させた法典の種類は？",
+        "choices": [
+          "刑事訴訟法典",
+          "民法典",
+          "刑法典",
+          "商法典"
+        ],
+        "answer": "民法典",
+        "explanation": "私有財産を保障した。",
+        "id": "hist-p06-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この人物の敗北後、欧州の秩序を話し合った会議は？",
+        "choices": [
+          "ヤルタ会談",
+          "ワシントン会議",
+          "パリ講和会議",
+          "ウィーン会議"
+        ],
+        "answer": "ウィーン会議",
+        "explanation": "戦争後の国境や王朝の扱いを決めた。",
+        "id": "hist-p06-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p07",
+    "title": "人物 10",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png/330px-Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Karl_Marx_by_John_Jabez_Edwin_Mayall_1875_-_Restored.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Karl Marx by John Jabez Edwin Mayall 1875 - Restored.png ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "マルクス",
+          "ナポレオン",
+          "ビスマルク",
+          "ワット"
+        ],
+        "answer": "マルクス",
+        "explanation": "マルクスの肖像。",
+        "id": "hist-p07-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "エンゲルスと共同で書いた文書は？",
+        "choices": [
+          "『社会契約論』",
+          "『国富論』",
+          "『共産党宣言』",
+          "『人権宣言』"
+        ],
+        "answer": "『共産党宣言』",
+        "explanation": "1848年に発表した。",
+        "id": "hist-p07-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "工場を所有する側と賃金で働く側の対立を何と捉えた？",
+        "choices": [
+          "民族対立",
+          "階級対立",
+          "王位継承争い",
+          "宗派対立"
+        ],
+        "answer": "階級対立",
+        "explanation": "生産手段を持つかどうかに注目した。",
+        "id": "hist-p07-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p08",
+    "title": "人物 11",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Otto_von_Bismarck_1885_%28cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Otto_von_Bismarck_1885_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Otto von Bismarck 1885 (cropped).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ペリー",
+          "孫文",
+          "ビスマルク",
+          "レーニン"
+        ],
+        "answer": "ビスマルク",
+        "explanation": "ビスマルクの肖像。",
+        "id": "hist-p08-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "軍備を強化し統一を進めた政策は？",
+        "choices": [
+          "鉄血政策",
+          "大陸封鎖令",
+          "門戸開放政策",
+          "宥和政策"
+        ],
+        "answer": "鉄血政策",
+        "explanation": "軍事力を重視した。",
+        "id": "hist-p08-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この人物が首相を務め、ドイツ統一の中心になった国は？",
+        "choices": [
+          "プロイセン",
+          "サルデーニャ",
+          "オーストリア",
+          "バイエルン"
+        ],
+        "answer": "プロイセン",
+        "explanation": "1871年にドイツ帝国が成立した。",
+        "id": "hist-p08-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p09",
+    "title": "人物 12",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Garibaldi_%281866%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garibaldi_%281866%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Garibaldi (1866).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ガンディー",
+          "孫文",
+          "ウィルソン",
+          "ガリバルディ"
+        ],
+        "answer": "ガリバルディ",
+        "explanation": "ガリバルディの肖像。",
+        "id": "hist-p09-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "南イタリアに遠征した義勇軍の通称は？",
+        "choices": [
+          "義和団",
+          "赤軍",
+          "黒シャツ隊",
+          "赤シャツ隊"
+        ],
+        "answer": "赤シャツ隊",
+        "explanation": "隊員の服の色が由来。",
+        "id": "hist-p09-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "占領した南部をどの国の王に引き渡した？",
+        "choices": [
+          "プロイセン王国",
+          "スペイン王国",
+          "フランス王国",
+          "サルデーニャ王国"
+        ],
+        "answer": "サルデーニャ王国",
+        "explanation": "北の王国と南部が結びつき統一が進んだ。",
+        "id": "hist-p09-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p10",
+    "title": "人物 13",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg/960px-Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Abraham Lincoln O-77 matte collodion print.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ナポレオン",
+          "孫文",
+          "リンカン",
+          "フランクリン・ローズヴェルト"
+        ],
+        "answer": "リンカン",
+        "explanation": "リンカンの肖像。",
+        "id": "hist-p10-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "南北戦争中に出した宣言は？",
+        "choices": [
+          "人権宣言",
+          "独立宣言",
+          "奴隷解放宣言",
+          "大西洋憲章"
+        ],
+        "answer": "奴隷解放宣言",
+        "explanation": "1863年に発効した。",
+        "id": "hist-p10-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この宣言が直接対象とした地域は？",
+        "choices": [
+          "英国の全植民地",
+          "北部の自由州だけ",
+          "米国全土",
+          "反乱を続ける南部の指定地域"
+        ],
+        "answer": "反乱を続ける南部の指定地域",
+        "explanation": "全米での廃止は憲法修正第13条による。",
+        "id": "hist-p10-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p11",
+    "title": "人物 14",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Commodore_Matthew_Calbraith_Perry.png/250px-Commodore_Matthew_Calbraith_Perry.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Commodore_Matthew_Calbraith_Perry.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Commodore Matthew Calbraith Perry.png ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ウィルソン",
+          "アダム・スミス",
+          "ペリー",
+          "モンテスキュー"
+        ],
+        "answer": "ペリー",
+        "explanation": "ペリーの肖像。",
+        "id": "hist-p11-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1853年、艦隊を率いて来航した場所は？",
+        "choices": [
+          "神戸",
+          "箱館",
+          "長崎",
+          "浦賀"
+        ],
+        "answer": "浦賀",
+        "explanation": "江戸湾の入口に近い。",
+        "id": "hist-p11-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "翌年の条約で開いた港の組み合わせは？",
+        "choices": [
+          "長崎・新潟",
+          "大阪・江戸",
+          "横浜・神戸",
+          "下田・箱館"
+        ],
+        "answer": "下田・箱館",
+        "explanation": "船への燃料や食料の補給が目的だった。",
+        "id": "hist-p11-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p12",
+    "title": "人物 15",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Saigo_Takamori_%28b%29.jpg/250px-Saigo_Takamori_%28b%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saigo_Takamori_%28b%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Saigo Takamori (b).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "陸奥宗光",
+          "津田梅子",
+          "小村寿太郎",
+          "西郷隆盛"
+        ],
+        "answer": "西郷隆盛",
+        "explanation": "西郷隆盛の肖像。",
+        "id": "hist-p12-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1877年、この人物を中心に起きた反乱は？",
+        "choices": [
+          "日清戦争",
+          "西南戦争",
+          "戊辰戦争",
+          "日露戦争"
+        ],
+        "answer": "西南戦争",
+        "explanation": "鹿児島の士族らが挙兵した。",
+        "id": "hist-p12-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この反乱と政府軍の戦いの結果は？",
+        "choices": [
+          "幕府が復活した",
+          "藩が復活した",
+          "士族が政権を取った",
+          "政府軍が勝利した"
+        ],
+        "answer": "政府軍が勝利した",
+        "explanation": "大規模な士族反乱はこれを最後に収まった。",
+        "id": "hist-p12-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p13",
+    "title": "人物 16",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/%C5%8Ckubo_Toshimichi_1872_%28cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%C5%8Ckubo_Toshimichi_1872_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Ōkubo Toshimichi 1872 (cropped).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "福沢諭吉",
+          "木戸孝允",
+          "大久保利通",
+          "岩倉具視"
+        ],
+        "answer": "大久保利通",
+        "explanation": "大久保利通の肖像。",
+        "id": "hist-p13-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "内務卿として進めた近代産業を育てる政策は？",
+        "choices": [
+          "鎖国",
+          "財閥解体",
+          "殖産興業",
+          "農地改革"
+        ],
+        "answer": "殖産興業",
+        "explanation": "産業の育成を国が支えた。",
+        "id": "hist-p13-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この政策の具体例は？",
+        "choices": [
+          "参勤交代の実施",
+          "刀狩の実施",
+          "官営模範工場の設置",
+          "株仲間の解散"
+        ],
+        "answer": "官営模範工場の設置",
+        "explanation": "新しい技術を民間に広げる役割があった。",
+        "id": "hist-p13-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p14",
+    "title": "人物 17",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Takayoshi_Kido_suit.jpg/250px-Takayoshi_Kido_suit.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takayoshi_Kido_suit.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Takayoshi Kido suit.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "小村寿太郎",
+          "原敬",
+          "大久保利通",
+          "木戸孝允"
+        ],
+        "answer": "木戸孝允",
+        "explanation": "木戸孝允の肖像。",
+        "id": "hist-p14-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "幕末に桂小五郎と呼ばれたこの人物の出身藩は？",
+        "choices": [
+          "肥前藩",
+          "土佐藩",
+          "長州藩",
+          "薩摩藩"
+        ],
+        "answer": "長州藩",
+        "explanation": "今の山口県にあたる。",
+        "id": "hist-p14-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "1866年、倒幕への動きを強めるきっかけとなった提携は？",
+        "choices": [
+          "三国同盟",
+          "日英同盟",
+          "奥羽越列藩同盟",
+          "薩長同盟"
+        ],
+        "answer": "薩長同盟",
+        "explanation": "対立していた二つの藩が協力した。",
+        "id": "hist-p14-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p15",
+    "title": "人物 18",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Tomomi_Iwakura_3_%28cropped%29_%282%29.jpg/250px-Tomomi_Iwakura_3_%28cropped%29_%282%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tomomi_Iwakura_3_%28cropped%29_%282%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Tomomi Iwakura 3 (cropped) (2).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "岩倉具視",
+          "渋沢栄一",
+          "津田梅子",
+          "原敬"
+        ],
+        "answer": "岩倉具視",
+        "explanation": "岩倉具視の肖像。",
+        "id": "hist-p15-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1871年、欧米使節団での役割は？",
+        "choices": [
+          "特命全権大使",
+          "陸軍大臣",
+          "留学生",
+          "駐日総領事"
+        ],
+        "answer": "特命全権大使",
+        "explanation": "使節団を率いた。",
+        "id": "hist-p15-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "欧米での目的の一つは？",
+        "choices": [
+          "国際連盟への加盟",
+          "日露戦争の講和",
+          "条約改正の予備交渉",
+          "鎖国の通告"
+        ],
+        "answer": "条約改正の予備交渉",
+        "explanation": "制度や産業の視察も行った。",
+        "id": "hist-p15-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p16",
+    "title": "人物 19",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Fukuzawa_Yukichi_1891_%28cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fukuzawa_Yukichi_1891_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Fukuzawa Yukichi 1891 (cropped).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "渋沢栄一",
+          "岩倉具視",
+          "福沢諭吉",
+          "小村寿太郎"
+        ],
+        "answer": "福沢諭吉",
+        "explanation": "福沢諭吉の肖像。",
+        "id": "hist-p16-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "人の自立と学問の大切さを説いた著作は？",
+        "choices": [
+          "『解体新書』",
+          "『国富論』",
+          "『日本開化小史』",
+          "『学問のすゝめ』"
+        ],
+        "answer": "『学問のすゝめ』",
+        "explanation": "実生活に役立つ学びを重視した。",
+        "id": "hist-p16-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この人物が創設した学校は？",
+        "choices": [
+          "同志社英学校",
+          "女子英学塾",
+          "東京専門学校",
+          "慶應義塾"
+        ],
+        "answer": "慶應義塾",
+        "explanation": "出発点は江戸の蘭学塾だった。",
+        "id": "hist-p16-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p17",
+    "title": "人物 20",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Shigenobu_Okuma_2_%28cropped%29.JPG/250px-Shigenobu_Okuma_2_%28cropped%29.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shigenobu_Okuma_2_%28cropped%29.JPG",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Shigenobu Okuma 2 (cropped).JPG ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "大隈重信",
+          "木戸孝允",
+          "陸奥宗光",
+          "西郷隆盛"
+        ],
+        "answer": "大隈重信",
+        "explanation": "大隈重信の肖像。",
+        "id": "hist-p17-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1882年に結成した政党は？",
+        "choices": [
+          "日本社会党",
+          "立憲改進党",
+          "立憲政友会",
+          "自由党"
+        ],
+        "answer": "立憲改進党",
+        "explanation": "イギリス式の議会政治を目指した。",
+        "id": "hist-p17-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この人物が創立した東京専門学校は今の何大学？",
+        "choices": [
+          "津田塾大学",
+          "慶應義塾大学",
+          "同志社大学",
+          "早稲田大学"
+        ],
+        "answer": "早稲田大学",
+        "explanation": "政党結成と同じ年に開校した。",
+        "id": "hist-p17-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p18",
+    "title": "人物 21",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/Mutsu_Munemitsu.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mutsu_Munemitsu.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Mutsu Munemitsu.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "木戸孝允",
+          "渋沢栄一",
+          "大隈重信",
+          "陸奥宗光"
+        ],
+        "answer": "陸奥宗光",
+        "explanation": "陸奥宗光の肖像。",
+        "id": "hist-p18-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1894年、英国との条約改正で実現が決まったのは？",
+        "choices": [
+          "関税自主権の完全回復",
+          "日英同盟の締結",
+          "台湾の割譲",
+          "領事裁判権の撤廃"
+        ],
+        "answer": "領事裁判権の撤廃",
+        "explanation": "改正条約は1899年に発効した。",
+        "id": "hist-p18-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "改正後、国内で英国人が起こした犯罪を裁くのは？",
+        "choices": [
+          "国際連盟",
+          "英国議会",
+          "日本の裁判所",
+          "英国領事"
+        ],
+        "answer": "日本の裁判所",
+        "explanation": "日本の司法権が及ぶようになった。",
+        "id": "hist-p18-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p19",
+    "title": "人物 22",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Portrait_of_Komura_Jutaro.jpg/250px-Portrait_of_Komura_Jutaro.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Komura_Jutaro.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Portrait of Komura Jutaro.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "大久保利通",
+          "小村寿太郎",
+          "西郷隆盛",
+          "渋沢栄一"
+        ],
+        "answer": "小村寿太郎",
+        "explanation": "小村寿太郎の肖像。",
+        "id": "hist-p19-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1911年、条約改正で実現したのは？",
+        "choices": [
+          "国際連盟への加盟",
+          "領事裁判権の撤廃",
+          "日英同盟の締結",
+          "関税自主権の完全回復"
+        ],
+        "answer": "関税自主権の完全回復",
+        "explanation": "税率を日本が自分で決められるようになった。",
+        "id": "hist-p19-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "この人物が日本全権として結んだ日露戦争の講和条約は？",
+        "choices": [
+          "下関条約",
+          "ベルサイユ条約",
+          "南京条約",
+          "ポーツマス条約"
+        ],
+        "answer": "ポーツマス条約",
+        "explanation": "1905年、米国の仲介で結ばれた。",
+        "id": "hist-p19-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p20",
+    "title": "人物 23",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Portrait_of_Shibusawa_Eiichi.jpg/250px-Portrait_of_Shibusawa_Eiichi.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_of_Shibusawa_Eiichi.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Portrait of Shibusawa Eiichi.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "大隈重信",
+          "陸奥宗光",
+          "福沢諭吉",
+          "渋沢栄一"
+        ],
+        "answer": "渋沢栄一",
+        "explanation": "渋沢栄一の肖像。",
+        "id": "hist-p20-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "設立に携わった日本最初の国立銀行は？",
+        "choices": [
+          "横浜正金銀行",
+          "日本興業銀行",
+          "第一国立銀行",
+          "日本銀行"
+        ],
+        "answer": "第一国立銀行",
+        "explanation": "近代的な金融の仕組みを整えた。",
+        "id": "hist-p20-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "株式会社が大きな資金を集められるのはなぜ？",
+        "choices": [
+          "多くの人が出資できるから",
+          "通貨を自由に発行できるから",
+          "税金だけで運営するから",
+          "借金が禁止されるから"
+        ],
+        "answer": "多くの人が出資できるから",
+        "explanation": "株式を通じて資金を集める。",
+        "id": "hist-p20-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p21",
+    "title": "人物 24",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Tsuda_Umeko_Portrait_c1900.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tsuda_Umeko_Portrait_c1900.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Tsuda Umeko Portrait c1900.png ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "樋口一葉",
+          "津田梅子",
+          "平塚らいてう",
+          "与謝野晶子"
+        ],
+        "answer": "津田梅子",
+        "explanation": "津田梅子の肖像。",
+        "id": "hist-p21-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1900年に創設した学校は？",
+        "choices": [
+          "日本女子大学校",
+          "女子英学塾",
+          "女子美術学校",
+          "東京女子大学"
+        ],
+        "answer": "女子英学塾",
+        "explanation": "女性の高等教育に力を注いだ。",
+        "id": "hist-p21-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "幼いとき、使節団と一緒に出発して留学した国は？",
+        "choices": [
+          "フランス",
+          "米国",
+          "ドイツ",
+          "英国"
+        ],
+        "answer": "米国",
+        "explanation": "1871年、女子留学生の一人として渡米した。",
+        "id": "hist-p21-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p22",
+    "title": "人物 25",
+    "year": "近代",
+    "era": "近代",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AD%99%E4%B8%AD%E5%B1%B1%E8%82%96%E5%83%8F.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "孙中山肖像.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "フランクリン・ローズヴェルト",
+          "孫文",
+          "レーニン",
+          "ペリー"
+        ],
+        "answer": "孫文",
+        "explanation": "孫文の肖像。",
+        "id": "hist-p22-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "民族・民権・民生をまとめた思想は？",
+        "choices": [
+          "三民主義",
+          "三権分立",
+          "文化大革命",
+          "大躍進政策"
+        ],
+        "answer": "三民主義",
+        "explanation": "三つの原則を革命の柱にした。",
+        "id": "hist-p22-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "1912年、南京で臨時大総統に就いた国は？",
+        "choices": [
+          "中華民国",
+          "中華人民共和国",
+          "清",
+          "満州国"
+        ],
+        "answer": "中華民国",
+        "explanation": "辛亥革命を経て共和国が誕生した。",
+        "id": "hist-p22-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p23",
+    "title": "人物 26",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Mahatma-Gandhi%2C_studio%2C_1931.jpg/960px-Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mahatma-Gandhi%2C_studio%2C_1931.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Mahatma-Gandhi, studio, 1931.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "マルクス",
+          "アダム・スミス",
+          "ビスマルク",
+          "ガンディー"
+        ],
+        "answer": "ガンディー",
+        "explanation": "ガンディーの肖像。",
+        "id": "hist-p23-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "インド独立運動で重視した方針は？",
+        "choices": [
+          "鎖国",
+          "植民地拡大",
+          "武力による統一",
+          "非暴力・不服従"
+        ],
+        "answer": "非暴力・不服従",
+        "explanation": "暴力を使わず不当な支配に抵抗した。",
+        "id": "hist-p23-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "1930年に海岸まで歩いて抗議したのは何の専売？",
+        "choices": [
+          "綿花",
+          "茶",
+          "塩",
+          "香辛料"
+        ],
+        "answer": "塩",
+        "explanation": "生活に欠かせない品を自分たちで作った。",
+        "id": "hist-p23-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p24",
+    "title": "人物 27",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg/250px-President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:President_Woodrow_Wilson_Harris_%26_Ewing_%283x4_cropped_b%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "President Woodrow Wilson Harris & Ewing (3x4 cropped b).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ウィルソン",
+          "ナポレオン",
+          "孫文",
+          "レーニン"
+        ],
+        "answer": "ウィルソン",
+        "explanation": "ウィルソンの肖像。",
+        "id": "hist-p24-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1918年に提案した戦後構想は？",
+        "choices": [
+          "大西洋憲章",
+          "マーシャル・プラン",
+          "ポツダム宣言",
+          "十四カ条の平和原則"
+        ],
+        "answer": "十四カ条の平和原則",
+        "explanation": "秘密外交の廃止などを掲げた。",
+        "id": "hist-p24-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "提唱したのに自国が参加しなかった組織は？",
+        "choices": [
+          "NATO",
+          "国際連合",
+          "EU",
+          "国際連盟"
+        ],
+        "answer": "国際連盟",
+        "explanation": "米国上院が条約の批准に同意しなかった。",
+        "id": "hist-p24-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p25",
+    "title": "人物 28",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Lenin_in_1920_%28cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lenin_in_1920_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Lenin in 1920 (cropped).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "ウィルソン",
+          "ガリバルディ",
+          "レーニン",
+          "マルクス"
+        ],
+        "answer": "レーニン",
+        "explanation": "レーニンの肖像。",
+        "id": "hist-p25-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1917年、臨時政府を倒した革命は？",
+        "choices": [
+          "七月革命",
+          "十月革命",
+          "二月革命",
+          "辛亥革命"
+        ],
+        "answer": "十月革命",
+        "explanation": "ボリシェヴィキを率いた。",
+        "id": "hist-p25-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "1921年に市場取引を一部認めた政策は？",
+        "choices": [
+          "五カ年計画",
+          "ネップ",
+          "改革開放",
+          "ペレストロイカ"
+        ],
+        "answer": "ネップ",
+        "explanation": "戦時共産主義から方針を転換した。",
+        "id": "hist-p25-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p26",
+    "title": "人物 29",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "肖像",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Takashi_Hara_formal.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takashi_Hara_formal.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Takashi Hara formal.jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "津田梅子",
+          "小村寿太郎",
+          "大隈重信",
+          "原敬"
+        ],
+        "answer": "原敬",
+        "explanation": "原敬の肖像。",
+        "id": "hist-p26-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "1918年に内閣を組織したとき率いていた政党は？",
+        "choices": [
+          "日本社会党",
+          "立憲政友会",
+          "自由党",
+          "立憲改進党"
+        ],
+        "answer": "立憲政友会",
+        "explanation": "衆議院での政党の力を背景にした。",
+        "id": "hist-p26-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "華族の爵位を持たない首相としての呼び名は？",
+        "choices": [
+          "平民宰相",
+          "独眼竜",
+          "鉄血宰相",
+          "維新の三傑"
+        ],
+        "answer": "平民宰相",
+        "explanation": "衆議院に議席を持った初の首相でもある。",
+        "id": "hist-p26-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "p27",
+    "title": "人物 30",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "肖像",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg/250px-FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "FDR-1944-Campaign-Portrait (3x4 retouched, cropped).jpg ／ Wikimedia Commons",
+    "description": "顔立ちや服装に注目。",
+    "questions": [
+      {
+        "question": "この肖像の人物は誰？",
+        "choices": [
+          "レーニン",
+          "フランクリン・ローズヴェルト",
+          "孫文",
+          "マルクス"
+        ],
+        "answer": "フランクリン・ローズヴェルト",
+        "explanation": "フランクリン・ローズヴェルトの肖像。",
+        "id": "hist-p27-01",
+        "focus": "① 人物"
+      },
+      {
+        "question": "世界恐慌への対策として進めた政策は？",
+        "choices": [
+          "ドッジ・ライン",
+          "五カ年計画",
+          "ブロック経済",
+          "ニューディール"
+        ],
+        "answer": "ニューディール",
+        "explanation": "政府が積極的に経済に関わった。",
+        "id": "hist-p27-02",
+        "focus": "② 関連"
+      },
+      {
+        "question": "ダム建設などの公共事業を進めた目的は？",
+        "choices": [
+          "農地をすべて国有化する",
+          "働く場を増やす",
+          "輸入を全面禁止する",
+          "失業者を増やす"
+        ],
+        "answer": "働く場を増やす",
+        "explanation": "仕事をつくり、消費の回復を目指した。",
+        "id": "hist-p27-03",
+        "focus": "③ 背景"
+      }
+    ]
+  },
+  {
+    "id": "v028",
+    "title": "切れた体",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Benjamin_Franklin_-_Join_or_Die.jpg/250px-Benjamin_Franklin_-_Join_or_Die.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Benjamin_Franklin_-_Join_or_Die.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Benjamin Franklin - Join or Die.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "どんな生き物を分けて描いている？",
+        "choices": [
+          "魚",
+          "クジラ",
+          "ワシ",
+          "ヘビ"
+        ],
+        "answer": "ヘビ",
+        "explanation": "体の各部分に植民地などの略号がある。",
+        "id": "hist-v028-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "「結びつけ、さもなくば死だ」という呼びかけの目的は？",
+        "choices": [
+          "本国への分割統治の要請",
+          "南北の分離",
+          "植民地同士の協力",
+          "王政の復活"
+        ],
+        "answer": "植民地同士の協力",
+        "explanation": "1754年、共通の脅威に対する団結を促した。",
+        "id": "hist-v028-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "アメリカがイギリスからの独立を宣言した文書は？",
+        "choices": [
+          "権利の章典",
+          "ナポレオン法典",
+          "ウィーン議定書",
+          "独立宣言"
+        ],
+        "answer": "独立宣言",
+        "explanation": "アメリカがイギリスからの独立を宣言",
+        "id": "hist-v028-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v029",
+    "title": "二人の食卓",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/97/Caricature_gillray_plumpudding.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caricature_gillray_plumpudding.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Caricature gillray plumpudding.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "皿の上の料理に重ねて描かれたのは？",
+        "choices": [
+          "機関車",
+          "王冠",
+          "地球",
+          "硬貨"
+        ],
+        "answer": "地球",
+        "explanation": "大陸や海の線を探そう。",
+        "id": "hist-v029-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "英国の首相とフランスの皇帝が切り分けているのは？",
+        "choices": [
+          "議会の任期",
+          "農民の税率",
+          "工場の賃金",
+          "世界の勢力圏"
+        ],
+        "answer": "世界の勢力圏",
+        "explanation": "食事の場面で大国の野心を皮肉った。",
+        "id": "hist-v029-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ナポレオンが制定し、私有財産を保障した法典は？",
+        "choices": [
+          "独立宣言",
+          "ウィーン議定書",
+          "ナポレオン法典",
+          "権利の章典"
+        ],
+        "answer": "ナポレオン法典",
+        "explanation": "フランスの民法典。私有財産を保障",
+        "id": "hist-v029-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v031",
+    "title": "議場の後ろ",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/The_Bosses_of_the_Senate_by_Joseph_Keppler.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Bosses_of_the_Senate_by_Joseph_Keppler.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "The Bosses of the Senate by Joseph Keppler.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "議員よりも大きく描かれたものは？",
+        "choices": [
+          "歯車",
+          "新聞紙",
+          "大砲",
+          "顔のある金袋"
+        ],
+        "answer": "顔のある金袋",
+        "explanation": "後ろの袋には産業の名前が並ぶ。",
+        "id": "hist-v031-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この大小の差が批判しているのは？",
+        "choices": [
+          "議会の廃止",
+          "農村の人口増加",
+          "巨大企業の政治への影響",
+          "軍人の不足"
+        ],
+        "answer": "巨大企業の政治への影響",
+        "explanation": "富を持つ側が議員を圧倒している。",
+        "id": "hist-v031-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "この時期、少数の大企業が市場を支配する状態は？",
+        "choices": [
+          "自由放任",
+          "自給自足",
+          "寡占",
+          "物々交換"
+        ],
+        "answer": "寡占",
+        "explanation": "少数の企業に市場が集中する。",
+        "id": "hist-v031-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v032",
+    "title": "坂を上る二人",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/%22The_White_Man%27s_Burden%22_Judge_1899_%28cropped%29.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22The_White_Man%27s_Burden%22_Judge_1899_%28cropped%29.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "\"The White Man's Burden\" Judge 1899 (cropped).png ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人物たちが背中に載せているのは？",
+        "choices": [
+          "石炭の袋",
+          "投票箱",
+          "人が入ったかご",
+          "武器だけ"
+        ],
+        "answer": "人が入ったかご",
+        "explanation": "登る人と運ばれる人が区別されている。",
+        "id": "hist-v032-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "植民地支配を「文明を届ける負担」とした見方の問題点は？",
+        "choices": [
+          "完全な対等を前提とする",
+          "支配される側を劣った存在と決めつける",
+          "支配者の利益を強調しすぎる",
+          "植民地の独立を最優先する"
+        ],
+        "answer": "支配される側を劣った存在と決めつける",
+        "explanation": "人々に優劣をつけて支配を正当化する表現だ。",
+        "id": "hist-v032-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "南アフリカで行われた人種隔離政策は？",
+        "choices": [
+          "京都議定書",
+          "アパルトヘイト",
+          "世界人権宣言",
+          "パリ協定"
+        ],
+        "answer": "アパルトヘイト",
+        "explanation": "南アフリカの人種隔離政策",
+        "id": "hist-v032-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v037",
+    "title": "入口に立つ人",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/The_Open_Door_With_a_Vengeance_-_DPLA_-_9530674dd7727b8885e960ef33aa546d.jpg/250px-The_Open_Door_With_a_Vengeance_-_DPLA_-_9530674dd7727b8885e960ef33aa546d.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Open_Door_With_a_Vengeance_-_DPLA_-_9530674dd7727b8885e960ef33aa546d.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "The Open Door With a Vengeance - DPLA - 9530674dd7727b8885e960ef33aa546d.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "右側の人物の頭は何の形？",
+        "choices": [
+          "地球儀",
+          "金庫",
+          "歯車",
+          "王冠"
+        ],
+        "answer": "地球儀",
+        "explanation": "経線と緯線のような線に注目。",
+        "id": "hist-v037-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "中国との貿易で各国の機会均等を求めた国は？",
+        "choices": [
+          "清",
+          "イタリア",
+          "米国",
+          "オスマン帝国"
+        ],
+        "answer": "米国",
+        "explanation": "国務長官ヘイが各国に提案した。",
+        "id": "hist-v037-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国が中国での貿易機会の平等を求めた宣言は？",
+        "choices": [
+          "南アフリカ戦争",
+          "ベルリン会議",
+          "ファショダ事件",
+          "門戸開放宣言"
+        ],
+        "answer": "門戸開放宣言",
+        "explanation": "アメリカが中国での貿易機会の平等を要求",
+        "id": "hist-v037-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v042",
+    "title": "大陸をまたぐ巨人",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Punch_Rhodes_Colossus.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punch_Rhodes_Colossus.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Punch Rhodes Colossus.png ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人物が両手で広げているのは？",
+        "choices": [
+          "長い線",
+          "刀",
+          "望遠鏡",
+          "国旗"
+        ],
+        "answer": "長い線",
+        "explanation": "遠く離れた地点をつなぐ線だ。",
+        "id": "hist-v042-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この風刺画が示す英国のアフリカ進出の方向は？",
+        "choices": [
+          "東西",
+          "沿岸の東西だけ",
+          "南北",
+          "島から島だけ"
+        ],
+        "answer": "南北",
+        "explanation": "カイロとケープタウンを結ぶ構想に重なる。",
+        "id": "hist-v042-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "アフリカのスーダンで英仏両軍が対立した事件は？",
+        "choices": [
+          "門戸開放宣言",
+          "南アフリカ戦争",
+          "ファショダ事件",
+          "ベルリン会議"
+        ],
+        "answer": "ファショダ事件",
+        "explanation": "アフリカでイギリスとフランスが対立",
+        "id": "hist-v042-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v045",
+    "title": "広場の混乱",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Peterloo_Massacre.png",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peterloo_Massacre.png",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Peterloo Massacre.png ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "集まった人々の中に突入しているのは？",
+        "choices": [
+          "蒸気機関車",
+          "戦車",
+          "軍艦",
+          "騎兵"
+        ],
+        "answer": "騎兵",
+        "explanation": "馬の高さから群衆との力の差が分かる。",
+        "id": "hist-v045-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1819年のマンチェスターで弾圧された集会の要求は？",
+        "choices": [
+          "王政の復活",
+          "議会改革",
+          "対米宣戦",
+          "植民地の拡大"
+        ],
+        "answer": "議会改革",
+        "explanation": "工業都市の住民の声が政治に届きにくかった。",
+        "id": "hist-v045-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "19世紀の英国で労働者が男子普通選挙などを求めた運動は？",
+        "choices": [
+          "義和団運動",
+          "禁酒運動",
+          "チャーティスト運動",
+          "非協力運動"
+        ],
+        "answer": "チャーティスト運動",
+        "explanation": "人民憲章を掲げて参政権を求めた。",
+        "id": "hist-v045-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v082",
+    "title": "雑誌の表紙",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Tokyo-puck.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tokyo-puck.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Tokyo-puck.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "倒れかけた人物と小さな人物の違いで目立つのは？",
+        "choices": [
+          "体格の差",
+          "同じ背丈",
+          "同じ服装",
+          "同じ姿勢"
+        ],
+        "answer": "体格の差",
+        "explanation": "体の大きさと優勢な側が一致しない描き方だ。",
+        "id": "hist-v082-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "絵だけで相手国を断定する前に確認したいのは？",
+        "choices": [
+          "発行時期と当時の国際関係",
+          "画像の縦横比だけ",
+          "所蔵館の開館時間",
+          "印刷紙の重さだけ"
+        ],
+        "answer": "発行時期と当時の国際関係",
+        "explanation": "風刺画は発行時の出来事と照らし合わせて読む。",
+        "id": "hist-v082-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "日露戦争後、講和条件への不満から東京で起きた事件は？",
+        "choices": [
+          "大逆事件",
+          "日比谷焼打ち事件",
+          "五・一五事件",
+          "二・二六事件"
+        ],
+        "answer": "日比谷焼打ち事件",
+        "explanation": "賠償金が得られず反発が強まった。",
+        "id": "hist-v082-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v117",
+    "title": "地図から伸びる足",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Kisabur%C5%8D_Ohara%2C_Europe_and_Asia_Octopus_Map%2C_1904_Cornell_CUL_PJM_1145_01.jpg/330px-Kisabur%C5%8D_Ohara%2C_Europe_and_Asia_Octopus_Map%2C_1904_Cornell_CUL_PJM_1145_01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kisabur%C5%8D_Ohara%2C_Europe_and_Asia_Octopus_Map%2C_1904_Cornell_CUL_PJM_1145_01.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Kisaburō Ohara, Europe and Asia Octopus Map, 1904 Cornell CUL PJM 1145 01.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "国の広がりをどんな生き物で表した？",
+        "choices": [
+          "竜",
+          "ヘビ",
+          "ライオン",
+          "タコ"
+        ],
+        "answer": "タコ",
+        "explanation": "複数の方向へ足が伸びる。",
+        "id": "hist-v117-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1904年の日本の作者が警戒した大国は？",
+        "choices": [
+          "米国",
+          "フランス",
+          "ドイツ",
+          "ロシア"
+        ],
+        "answer": "ロシア",
+        "explanation": "東アジアへの進出を脅威として描いた。",
+        "id": "hist-v117-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ロシアの南下を警戒し、1902年に日本とイギリスが結んだ同盟は？",
+        "choices": [
+          "日比谷焼打ち事件",
+          "日英同盟",
+          "韓国併合",
+          "関税自主権の完全回復"
+        ],
+        "answer": "日英同盟",
+        "explanation": "ロシアの南下を警戒し、日英が協力",
+        "id": "hist-v117-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v118",
+    "title": "切り取られる地図",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/PUCK-Monopoly_Millionaires_Dividing_the_Country.jpg/500px-PUCK-Monopoly_Millionaires_Dividing_the_Country.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:PUCK-Monopoly_Millionaires_Dividing_the_Country.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "PUCK-Monopoly Millionaires Dividing the Country.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "大きな人物が地図に向けた道具は？",
+        "choices": [
+          "望遠鏡",
+          "釣りざお",
+          "天びん",
+          "刃物"
+        ],
+        "answer": "刃物",
+        "explanation": "地図を切り分けるような動作をしている。",
+        "id": "hist-v118-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "米国の大資本家が国土を切り分ける表現は何を批判した？",
+        "choices": [
+          "少数の富豪への富の集中",
+          "普通選挙の普及",
+          "移民の帰国",
+          "奴隷解放"
+        ],
+        "answer": "少数の富豪への富の集中",
+        "explanation": "経済力を持つ少数者の取り分を誇張した。",
+        "id": "hist-v118-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "エンゲルスと『共産党宣言』を書いたのは誰？",
+        "choices": [
+          "アダム・スミス",
+          "モンテスキュー",
+          "マルクス",
+          "ルソー"
+        ],
+        "answer": "マルクス",
+        "explanation": "階級の対立に注目",
+        "id": "hist-v118-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v119",
+    "title": "教室の最前列",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/School_Begins_%28Puck_Magazine_1-25-1899%29.jpg/500px-School_Begins_%28Puck_Magazine_1-25-1899%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:School_Begins_%28Puck_Magazine_1-25-1899%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "School Begins (Puck Magazine 1-25-1899).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "教壇の人物が手にしているのは？",
+        "choices": [
+          "銃",
+          "花束",
+          "金袋",
+          "長い棒"
+        ],
+        "answer": "長い棒",
+        "explanation": "前列の子どもたちに注意を向けている。",
+        "id": "hist-v119-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "米国を教師、支配下の地域を生徒にした絵が示す関係は？",
+        "choices": [
+          "対等な同盟",
+          "貿易の停止",
+          "植民地の完全独立",
+          "一方が他方を指導する上下関係"
+        ],
+        "answer": "一方が他方を指導する上下関係",
+        "explanation": "教室に例えて支配関係を描いた。",
+        "id": "hist-v119-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1898年、米国とスペインが戦った戦争は？",
+        "choices": [
+          "米西戦争",
+          "南アフリカ戦争",
+          "ベルリン会議",
+          "ファショダ事件"
+        ],
+        "answer": "米西戦争",
+        "explanation": "アメリカとスペインの戦争",
+        "id": "hist-v119-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v120",
+    "title": "壁に並ぶ絵",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/SubstanceandShadow.jpg/250px-SubstanceandShadow.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SubstanceandShadow.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "SubstanceandShadow.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人々の背後の壁に並ぶのは？",
+        "choices": [
+          "工具",
+          "時計",
+          "額入りの絵",
+          "軍旗"
+        ],
+        "answer": "額入りの絵",
+        "explanation": "絵の中と会場の人々の服装を比べよう。",
+        "id": "hist-v120-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "貧しい人々を美術展に置くことで示されるずれは？",
+        "choices": [
+          "海軍と陸軍",
+          "選挙区と人口",
+          "文化事業と生活の困窮",
+          "軍備と平和条約"
+        ],
+        "answer": "文化事業と生活の困窮",
+        "explanation": "生活に困る人々に何が必要かを問いかける。",
+        "id": "hist-v120-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "繊維から糸を作る機械は？",
+        "choices": [
+          "囲い込み",
+          "紡績機",
+          "力織機",
+          "工場制機械工業"
+        ],
+        "answer": "紡績機",
+        "explanation": "繊維から糸を作る",
+        "id": "hist-v120-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v121",
+    "title": "地峡を横切る線",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Victor_Gillam_A_Thing_Well_Begun_Is_Half_Done_1899_Cornell_CUL_PJM_1136_01.jpg/250px-Victor_Gillam_A_Thing_Well_Begun_Is_Half_Done_1899_Cornell_CUL_PJM_1136_01.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Victor_Gillam_A_Thing_Well_Begun_Is_Half_Done_1899_Cornell_CUL_PJM_1136_01.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Victor Gillam A Thing Well Begun Is Half Done 1899 Cornell CUL PJM 1136 01.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "地図の上で、陸地のくびれの両側にあるのは？",
+        "choices": [
+          "海",
+          "氷河",
+          "山頂",
+          "砂漠"
+        ],
+        "answer": "海",
+        "explanation": "陸地の細い所で両側の海が接近する。",
+        "id": "hist-v121-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "中米の地峡に運河を造る利点は？",
+        "choices": [
+          "南米の南端を回らずに済む",
+          "シベリアを横断できる",
+          "地中海と紅海を結べる",
+          "アフリカの南端を回らずに済む"
+        ],
+        "answer": "南米の南端を回らずに済む",
+        "explanation": "大西洋と太平洋の航路が短くなる。",
+        "id": "hist-v121-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国が建設を引き継ぎ、1914年に開通した運河は？",
+        "choices": [
+          "スエズ運河",
+          "パナマ運河",
+          "キール運河",
+          "大運河"
+        ],
+        "answer": "パナマ運河",
+        "explanation": "中米の地峡を横断する。",
+        "id": "hist-v121-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v124",
+    "title": "地図に足を置く男",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Putting_his_foot_down.jpg/250px-Putting_his_foot_down.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Putting_his_foot_down.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Putting his foot down.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "中央の人物がほかの人々より大きいのはなぜ？",
+        "choices": [
+          "実際の身長を記録するため",
+          "年齢を表すため",
+          "人口比を正確に示すため",
+          "強い影響力を印象づけるため"
+        ],
+        "answer": "強い影響力を印象づけるため",
+        "explanation": "風刺画は力関係を体の大きさで示すことがある。",
+        "id": "hist-v124-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "米国が列強による中国市場の独占を嫌った理由は？",
+        "choices": [
+          "自国も貿易に参加したいから",
+          "海外貿易を禁じたいから",
+          "清に米国を統治させたいから",
+          "欧州だけに市場を譲りたいから"
+        ],
+        "answer": "自国も貿易に参加したいから",
+        "explanation": "自国の商業上の機会を確保しようとした。",
+        "id": "hist-v124-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1922年、中国の主権尊重と門戸開放を確認したのは？",
+        "choices": [
+          "不戦条約",
+          "日英同盟",
+          "四カ国条約",
+          "九カ国条約"
+        ],
+        "answer": "九カ国条約",
+        "explanation": "ワシントン会議で結ばれた。",
+        "id": "hist-v124-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v125",
+    "title": "向かい合う二者",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Another_hide_to_be_taken_-_Dalrymple._LCCN2012648714.jpg/250px-Another_hide_to_be_taken_-_Dalrymple._LCCN2012648714.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Another_hide_to_be_taken_-_Dalrymple._LCCN2012648714.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Another hide to be taken - Dalrymple. LCCN2012648714.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人物が向かい合っている動物は？",
+        "choices": [
+          "牛",
+          "熊",
+          "タコ",
+          "ワシ"
+        ],
+        "answer": "牛",
+        "explanation": "角と背中の布に注目。",
+        "id": "hist-v125-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "米国を表す人物の衣装に使われる国旗の特徴は？",
+        "choices": [
+          "白い十字だけ",
+          "赤い丸",
+          "星としま模様",
+          "三日月"
+        ],
+        "answer": "星としま模様",
+        "explanation": "国を人物に置き換えた表現を擬人化という。",
+        "id": "hist-v125-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米西戦争後、スペインから米国に渡ったアジアの地域は？",
+        "choices": [
+          "フィリピン",
+          "ベトナム",
+          "インド",
+          "台湾"
+        ],
+        "answer": "フィリピン",
+        "explanation": "米国は太平洋にも支配を広げた。",
+        "id": "hist-v125-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v138",
+    "title": "門の下の群衆",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Puck112188c.jpg/250px-Puck112188c.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puck112188c.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Puck112188c.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "背景に大きく描かれた建物の一部は？",
+        "choices": [
+          "教会の尖塔",
+          "アーチ形の入口",
+          "灯台の先端",
+          "工場の煙突"
+        ],
+        "answer": "アーチ形の入口",
+        "explanation": "画面を囲む曲線をたどろう。",
+        "id": "hist-v138-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "群衆の人数をこの絵だけで統計にできない理由は？",
+        "choices": [
+          "人物が正面を向くから",
+          "紙に印刷したから",
+          "作者が数や姿を誇張できるから",
+          "色が付いているから"
+        ],
+        "answer": "作者が数や姿を誇張できるから",
+        "explanation": "実際の人数には別の記録が要る。",
+        "id": "hist-v138-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "当時の世論の広がりを調べるには何と比べる？",
+        "choices": [
+          "立場の異なる複数の新聞",
+          "同じ絵の拡大版",
+          "この絵の額縁",
+          "同じ絵の白黒版"
+        ],
+        "answer": "立場の異なる複数の新聞",
+        "explanation": "異なる立場の記事を照合する。",
+        "id": "hist-v138-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v039",
+    "title": "向き合う人物",
+    "year": "近代",
+    "era": "近代",
+    "kind": "風刺画",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Puck_cover2.jpg/960px-Puck_cover2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puck_cover2.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Puck cover2.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人物が向き合うものは？",
+        "choices": [
+          "鏡",
+          "地図",
+          "黒板",
+          "投票箱"
+        ],
+        "answer": "鏡",
+        "explanation": "左側に顔が映る。",
+        "id": "hist-v039-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "服の星やしま模様が連想させる国は？",
+        "choices": [
+          "日本",
+          "英国",
+          "清",
+          "米国"
+        ],
+        "answer": "米国",
+        "explanation": "国旗の模様は国を示す手がかり。",
+        "id": "hist-v039-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国の象徴として描かれる、星条旗柄の服を着た男性の通称は？",
+        "choices": [
+          "ゲルマニア",
+          "アンクル・サム",
+          "ジョン・ブル",
+          "マリアンヌ"
+        ],
+        "answer": "アンクル・サム",
+        "explanation": "米国を一人の人物で表した呼び名。",
+        "id": "hist-v039-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v071",
+    "title": "こちらを見る男",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/I_Want_You_for_U.S._Army_by_James_Montgomery_Flagg.jpg/250px-I_Want_You_for_U.S._Army_by_James_Montgomery_Flagg.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:I_Want_You_for_U.S._Army_by_James_Montgomery_Flagg.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "I Want You for U.S. Army by James Montgomery Flagg.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "指先はどちらを向く？",
+        "choices": [
+          "背後",
+          "足元",
+          "見る人",
+          "空"
+        ],
+        "answer": "見る人",
+        "explanation": "自分が呼ばれたように感じさせる。",
+        "id": "hist-v071-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "米国陸軍が求めた行動は？",
+        "choices": [
+          "節電",
+          "入隊",
+          "献金",
+          "投票"
+        ],
+        "answer": "入隊",
+        "explanation": "YOUを強調して志願を促した。",
+        "id": "hist-v071-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "兵士に加え、国民や産業も動員する戦争を何という？",
+        "choices": [
+          "三国同盟",
+          "三国協商",
+          "総力戦",
+          "サライェヴォ事件"
+        ],
+        "answer": "総力戦",
+        "explanation": "兵士だけでなく、工場や市民も戦争に動員",
+        "id": "hist-v071-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v072",
+    "title": "帽子の人物",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_%281882%E2%80%931933%29_Britons_%28Kitchener%29_wants_you_%28Briten_Kitchener_braucht_Euch%29._1914_%28Nachdruck%29%2C_74_x_50_cm._%28Slg.Nr._552%29.jpg/330px-thumbnail.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_%281882%E2%80%931933%29_Britons_%28Kitchener%29_wants_you_%28Briten_Kitchener_braucht_Euch%29._1914_%28Nachdruck%29%2C_74_x_50_cm._%28Slg.Nr._552%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "30a Sammlung Eybl Großbritannien. Alfred Leete (1882–1933) Britons (Kitchener) wants you (Briten Kitchener braucht Euch). 1914 (Nachdruck), 74 x 50 cm. (Slg.Nr. 552).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "視線と指先の向きは？",
+        "choices": [
+          "ともに正面",
+          "ともに上",
+          "ともに左",
+          "互いに逆"
+        ],
+        "answer": "ともに正面",
+        "explanation": "正面の人に直接語りかける。",
+        "id": "hist-v072-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "BRITONSと呼びかけられたのは？",
+        "choices": [
+          "米国人",
+          "英国人",
+          "ロシア人",
+          "フランス人"
+        ],
+        "answer": "英国人",
+        "explanation": "第一次大戦期の英国の募集広告。",
+        "id": "hist-v072-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "第一次世界大戦前、イギリス・フランス・ロシアが結んだ協力関係は？",
+        "choices": [
+          "総力戦",
+          "三国同盟",
+          "三国協商",
+          "サライェヴォ事件"
+        ],
+        "answer": "三国協商",
+        "explanation": "イギリス・フランス・ロシア",
+        "id": "hist-v072-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v073",
+    "title": "水玉のスカーフ",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/We_Can_Do_It%21_NARA_535413_-_Restoration_2.jpg/960px-We_Can_Do_It%21_NARA_535413_-_Restoration_2.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:We_Can_Do_It%21_NARA_535413_-_Restoration_2.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "We Can Do It! NARA 535413 - Restoration 2.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "女性が強さを示す動作は？",
+        "choices": [
+          "重りを持つ",
+          "飛び上がる",
+          "腕を曲げる",
+          "走る"
+        ],
+        "answer": "腕を曲げる",
+        "explanation": "片手で袖をまくっている。",
+        "id": "hist-v073-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "戦時中、米国の工場でこの絵を掲げた目的は？",
+        "choices": [
+          "輸入を自由化する",
+          "働く人の士気を高める",
+          "工場を閉じる",
+          "退職を促す"
+        ],
+        "answer": "働く人の士気を高める",
+        "explanation": "「私たちならできる」と呼びかける。",
+        "id": "hist-v073-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "「総力戦」とは？",
+        "choices": [
+          "ドイツが指定海域で中立国の商船も警告なしに攻撃する作戦",
+          "ドイツ・オーストリア＝ハンガリー・イタリアの同盟",
+          "軍だけでなく国民や経済全体を動員する戦争",
+          "イギリス・フランス・ロシアの協力関係"
+        ],
+        "answer": "軍だけでなく国民や経済全体を動員する戦争",
+        "explanation": "兵士だけでなく、工場や市民も戦争に動員",
+        "id": "hist-v073-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v075",
+    "title": "赤い背景",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%22Loose_lips_might_sink_ships%22_-_NARA_-_513543.jpg/250px-%22Loose_lips_might_sink_ships%22_-_NARA_-_513543.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%22Loose_lips_might_sink_ships%22_-_NARA_-_513543.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "\"Loose lips might sink ships\" - NARA - 513543.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "危険にさらされている乗り物は？",
+        "choices": [
+          "戦車",
+          "飛行機",
+          "船",
+          "列車"
+        ],
+        "answer": "船",
+        "explanation": "船体が大きく傾いている。",
+        "id": "hist-v075-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "出航予定をうっかり話すと何が起こりうる？",
+        "choices": [
+          "燃料が増える",
+          "船の重さが変わる",
+          "敵に航路を知られる",
+          "輸送時間が縮む"
+        ],
+        "answer": "敵に航路を知られる",
+        "explanation": "情報漏れが輸送を危険にする。",
+        "id": "hist-v075-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "水中に潜って進む軍艦は？",
+        "choices": [
+          "塹壕",
+          "配給制",
+          "戦時公債",
+          "潜水艦"
+        ],
+        "answer": "潜水艦",
+        "explanation": "水中を進める軍艦",
+        "id": "hist-v075-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v076",
+    "title": "短い呼びかけ",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Keep-calm-and-carry-on-scan.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keep-calm-and-carry-on-scan.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Keep-calm-and-carry-on-scan.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "文字の上の印は？",
+        "choices": [
+          "十字",
+          "矢印",
+          "太陽",
+          "王冠"
+        ],
+        "answer": "王冠",
+        "explanation": "上部中央に王の権威を示す印がある。",
+        "id": "hist-v076-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "英国のこの標語が市民に促したことは？",
+        "choices": [
+          "国外に移住する",
+          "職場を離れる",
+          "買いだめする",
+          "落ち着いて生活を続ける"
+        ],
+        "answer": "落ち着いて生活を続ける",
+        "explanation": "開戦期に準備されたが当時は広く掲示されなかった。",
+        "id": "hist-v076-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ヨーロッパで第二次世界大戦が始まるきっかけとなったドイツの軍事行動は？",
+        "choices": [
+          "ポーランド侵攻",
+          "真珠湾攻撃",
+          "日独伊三国同盟",
+          "ミュンヘン会談"
+        ],
+        "answer": "ポーランド侵攻",
+        "explanation": "ドイツの侵攻で第二次世界大戦が始まった",
+        "id": "hist-v076-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v105",
+    "title": "旗と空",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/UNCLE_SAM_-_BUY_WAR_BONDS_%28window_card%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNCLE_SAM_-_BUY_WAR_BONDS_%28window_card%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "UNCLE SAM - BUY WAR BONDS (window card).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "大きな人物が掲げているのは？",
+        "choices": [
+          "国旗",
+          "白紙",
+          "工具",
+          "食料袋"
+        ],
+        "answer": "国旗",
+        "explanation": "星と線の模様が見える。",
+        "id": "hist-v105-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "国が戦費を借りるため、国民に買うよう求めたものは？",
+        "choices": [
+          "株式",
+          "配給券",
+          "公債",
+          "土地"
+        ],
+        "answer": "公債",
+        "explanation": "国が返済を約束して資金を集めた。",
+        "id": "hist-v105-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "国が公債の購入者に将来負う義務は？",
+        "choices": [
+          "工場の譲渡",
+          "兵役の免除",
+          "借りた資金の返済",
+          "選挙権の付与"
+        ],
+        "answer": "借りた資金の返済",
+        "explanation": "公債で集めたお金は国の借金。",
+        "id": "hist-v105-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v126",
+    "title": "燃える街",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Liberty-shall-not-perish-Pennell.jpeg/250px-Liberty-shall-not-perish-Pennell.jpeg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Liberty-shall-not-perish-Pennell.jpeg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Liberty-shall-not-perish-Pennell.jpeg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "背景の街の様子は？",
+        "choices": [
+          "炎が上がる",
+          "雪に覆われる",
+          "洪水に沈む",
+          "花火で祝う"
+        ],
+        "answer": "炎が上がる",
+        "explanation": "炎と煙で危機を描いた。",
+        "id": "hist-v126-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この絵から実際の被害を断定できない理由は？",
+        "choices": [
+          "危機感を訴えるための想像図だから",
+          "文字が英語だから",
+          "街に建物があるから",
+          "人物が小さいから"
+        ],
+        "answer": "危機感を訴えるための想像図だから",
+        "explanation": "資金集めの宣伝と被害記録を区別しよう。",
+        "id": "hist-v126-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "戦費を集めるために国が発行する債券は？",
+        "choices": [
+          "戦車",
+          "潜水艦",
+          "配給制",
+          "戦時公債"
+        ],
+        "answer": "戦時公債",
+        "explanation": "国が戦費を借りるために発行した債券",
+        "id": "hist-v126-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v127",
+    "title": "炎の前の影",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Remember_Belgium.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Remember_Belgium.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Remember Belgium.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "手前の人物を目立たせる工夫は？",
+        "choices": [
+          "明るい背景に暗い人影",
+          "全員を点で示す",
+          "人物だけ白く塗る",
+          "顔だけ拡大する"
+        ],
+        "answer": "明るい背景に暗い人影",
+        "explanation": "明暗の差で視線を集める。",
+        "id": "hist-v127-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "第一次大戦でベルギーへ侵攻した国は？",
+        "choices": [
+          "ドイツ",
+          "米国",
+          "日本",
+          "イタリア"
+        ],
+        "answer": "ドイツ",
+        "explanation": "フランスへ進むため中立国を通った。",
+        "id": "hist-v127-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "第一次世界大戦のきっかけになった皇位継承者夫妻の暗殺事件は？",
+        "choices": [
+          "三国協商",
+          "サライェヴォ事件",
+          "総力戦",
+          "三国同盟"
+        ],
+        "answer": "サライェヴォ事件",
+        "explanation": "オーストリア皇位継承者の暗殺が大戦の引き金",
+        "id": "hist-v127-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v129",
+    "title": "親子の姿",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Fourth_Liberty_Loan_Poster_Walter_Hunt_Everett.jpg/250px-Fourth_Liberty_Loan_Poster_Walter_Hunt_Everett.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fourth_Liberty_Loan_Poster_Walter_Hunt_Everett.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Fourth Liberty Loan Poster Walter Hunt Everett.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "子どもを抱く人がもう片方の腕でしていることは？",
+        "choices": [
+          "指さす",
+          "銃を持つ",
+          "文字を書く",
+          "目を覆う"
+        ],
+        "answer": "指さす",
+        "explanation": "視線を画面の先へ誘う。",
+        "id": "hist-v129-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "子どもを描いて購入を促す狙いとして自然なのは？",
+        "choices": [
+          "子どもの人口を示す",
+          "利率を正確に示す",
+          "家族を守りたい気持ちに訴える",
+          "国境を知らせる"
+        ],
+        "answer": "家族を守りたい気持ちに訴える",
+        "explanation": "感情に働きかける宣伝の例。",
+        "id": "hist-v129-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国のウィルソン大統領が1918年に示した和平案は？",
+        "choices": [
+          "ワシントン海軍軍縮条約",
+          "ヴェルサイユ条約",
+          "国際連盟",
+          "十四カ条の平和原則"
+        ],
+        "answer": "十四カ条の平和原則",
+        "explanation": "ウィルソンが大戦後の平和案を提唱",
+        "id": "hist-v129-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v130",
+    "title": "色とりどりの羽根",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "ポスター",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Marshall_Plan_poster.JPG/250px-Marshall_Plan_poster.JPG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marshall_Plan_poster.JPG",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Marshall Plan poster.JPG ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "羽根の模様に使われたものは？",
+        "choices": [
+          "通貨記号",
+          "兵器",
+          "作物",
+          "各国の旗"
+        ],
+        "answer": "各国の旗",
+        "explanation": "異なる色や模様が並んでいる。",
+        "id": "hist-v130-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "羽根が一緒に回る姿は何を訴える？",
+        "choices": [
+          "国境の閉鎖",
+          "各国の協力",
+          "植民地の分割",
+          "一国の孤立"
+        ],
+        "answer": "各国の協力",
+        "explanation": "共同で復興に取り組む姿を示す。",
+        "id": "hist-v130-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国が提案した戦後のヨーロッパ復興支援計画は？",
+        "choices": [
+          "ワルシャワ条約機構",
+          "ベルリン封鎖",
+          "マーシャル・プラン",
+          "トルーマン・ドクトリン"
+        ],
+        "answer": "マーシャル・プラン",
+        "explanation": "アメリカが戦後のヨーロッパ復興を援助",
+        "id": "hist-v130-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v046",
+    "title": "煙と石の壁",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Anonymous_-_Prise_de_la_Bastille.jpg/330px-Anonymous_-_Prise_de_la_Bastille.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Prise_de_la_Bastille.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Anonymous - Prise de la Bastille.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "奥の建物の特徴は？",
+        "choices": [
+          "高い石壁と塔",
+          "ガラスの屋根",
+          "木の鳥居",
+          "工場の煙突"
+        ],
+        "answer": "高い石壁と塔",
+        "explanation": "守りの固い施設の姿。",
+        "id": "hist-v046-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1789年7月、パリの民衆が襲撃した施設は？",
+        "choices": [
+          "バスティーユ牢獄",
+          "ルーヴル美術館",
+          "英国議会",
+          "冬宮"
+        ],
+        "answer": "バスティーユ牢獄",
+        "explanation": "王権を象徴する施設だった。",
+        "id": "hist-v046-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "フランス革命で自由と平等を掲げた宣言は？",
+        "choices": [
+          "独立宣言",
+          "人権宣言",
+          "ウィーン議定書",
+          "権利の章典"
+        ],
+        "answer": "人権宣言",
+        "explanation": "フランス革命で自由と平等を宣言",
+        "id": "hist-v046-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v047",
+    "title": "集まる腕",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Le_Serment_du_Jeu_de_paume.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Serment_du_Jeu_de_paume.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Le Serment du Jeu de paume.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "多くの人が腕を向けている先は？",
+        "choices": [
+          "床",
+          "会場の出口",
+          "中央の人物",
+          "窓の外"
+        ],
+        "answer": "中央の人物",
+        "explanation": "人物の動きで団結を表している。",
+        "id": "hist-v047-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この人々が制定まで解散しないと誓ったものは？",
+        "choices": [
+          "国旗",
+          "憲法",
+          "国歌",
+          "通貨"
+        ],
+        "answer": "憲法",
+        "explanation": "国王の権力に法で枠を設けようとした。",
+        "id": "hist-v047-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1789年、第三身分の代表を中心に結成された議会は？",
+        "choices": [
+          "国民公会",
+          "球戯場の誓い",
+          "三部会",
+          "国民議会"
+        ],
+        "answer": "国民議会",
+        "explanation": "第三身分の代表が中心となった議会",
+        "id": "hist-v047-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v048",
+    "title": "旗を掲げる女性",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg/500px-La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "La Liberté guidant le peuple - Eugène Delacroix - Musée du Louvre Peintures RF 129 - après restauration 2024.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "掲げた旗の配色は？",
+        "choices": [
+          "緑・白・赤",
+          "青・白・赤",
+          "黒・赤・黄",
+          "赤・白だけ"
+        ],
+        "answer": "青・白・赤",
+        "explanation": "フランスの三色旗。",
+        "id": "hist-v048-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この作品が題材にした1830年の革命は？",
+        "choices": [
+          "名誉革命",
+          "十月革命",
+          "七月革命",
+          "二月革命"
+        ],
+        "answer": "七月革命",
+        "explanation": "シャルル10世が退位した。",
+        "id": "hist-v048-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "七月革命の後、フランスで王位に就いたのは？",
+        "choices": [
+          "ルイ・フィリップ",
+          "ルイ16世",
+          "シャルル10世",
+          "ナポレオン3世"
+        ],
+        "answer": "ルイ・フィリップ",
+        "explanation": "七月王政が始まった。",
+        "id": "hist-v048-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v049",
+    "title": "光を通す会場",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Crystal_Palace_in_Hyde_Park_for_Grand_International_Exhibition_of_1851.jpg/330px-The_Crystal_Palace_in_Hyde_Park_for_Grand_International_Exhibition_of_1851.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Crystal_Palace_in_Hyde_Park_for_Grand_International_Exhibition_of_1851.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "The Crystal Palace in Hyde Park for Grand International Exhibition of 1851.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "建物の外観で目立つ特徴は？",
+        "choices": [
+          "わら屋根",
+          "石造の城壁",
+          "巨大な仏塔",
+          "細い骨組みと多数の窓"
+        ],
+        "answer": "細い骨組みと多数の窓",
+        "explanation": "鉄とガラスを大量に使った。",
+        "id": "hist-v049-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1851年のロンドンで各国の製品を集めた催しは？",
+        "choices": [
+          "万国博覧会",
+          "五輪",
+          "講和会議",
+          "軍縮会議"
+        ],
+        "answer": "万国博覧会",
+        "explanation": "工業力を世界へ示す場だった。",
+        "id": "hist-v049-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "工場に機械と労働者を集めて生産する仕組みは？",
+        "choices": [
+          "囲い込み",
+          "工場制機械工業",
+          "紡績機",
+          "力織機"
+        ],
+        "answer": "工場制機械工業",
+        "explanation": "工場に機械と人を集めて大量生産",
+        "id": "hist-v049-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v050",
+    "title": "机の前の代表たち",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg/330px-Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Declaration_of_Independence_%281819%29%2C_by_John_Trumbull.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Declaration of Independence (1819), by John Trumbull.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "中央の人々が机に差し出すものは？",
+        "choices": [
+          "刀",
+          "王冠",
+          "文書",
+          "国旗"
+        ],
+        "answer": "文書",
+        "explanation": "草案を提出する場面を描いた絵。",
+        "id": "hist-v050-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1776年、植民地の代表が離れようとした本国は？",
+        "choices": [
+          "オランダ",
+          "フランス",
+          "英国",
+          "スペイン"
+        ],
+        "answer": "英国",
+        "explanation": "北米の13植民地が独立を決意した。",
+        "id": "hist-v050-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "アメリカがイギリスからの独立を宣言した文書は？",
+        "choices": [
+          "ナポレオン法典",
+          "独立宣言",
+          "ウィーン議定書",
+          "権利の章典"
+        ],
+        "answer": "独立宣言",
+        "explanation": "アメリカがイギリスからの独立を宣言",
+        "id": "hist-v050-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v053",
+    "title": "五人の記念写真",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Iwakura_mission.jpg/250px-Iwakura_mission.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iwakura_mission.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Iwakura mission.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "中央の人の装いは周囲とどう違う？",
+        "choices": [
+          "全員同じ服",
+          "一人だけ軍服",
+          "一人だけ和装",
+          "一人だけ洋装"
+        ],
+        "answer": "一人だけ和装",
+        "explanation": "左右の人は洋装。",
+        "id": "hist-v053-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この一行が欧米で目指したことの一つは？",
+        "choices": [
+          "遣唐使の復活",
+          "条約改正の予備交渉",
+          "鎖国の再開",
+          "江戸幕府の再建"
+        ],
+        "answer": "条約改正の予備交渉",
+        "explanation": "欧米の制度も視察した。",
+        "id": "hist-v053-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "欧米の制度を調べるために1871年に出発した使節団は？",
+        "choices": [
+          "富岡製糸場",
+          "学制",
+          "岩倉使節団",
+          "文明開化"
+        ],
+        "answer": "岩倉使節団",
+        "explanation": "欧米の制度を調べた使節団",
+        "id": "hist-v053-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v054",
+    "title": "工場の内部",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg/330px-%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%AF%8C%E5%B2%A1%E8%A3%BD%E7%B3%B8%E5%A0%B4%E3%83%BB%E7%B9%B0%E7%B3%B8%E5%A0%B4.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "富岡製糸場・繰糸場.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "機械はどう配置されている？",
+        "choices": [
+          "天井から一台つるす",
+          "屋外に点在",
+          "中央に一台だけ",
+          "奥まで列を作る"
+        ],
+        "answer": "奥まで列を作る",
+        "explanation": "保存された工場内部の写真。",
+        "id": "hist-v054-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "この工場が繭から作った輸出品は？",
+        "choices": [
+          "毛糸",
+          "綿糸",
+          "麻糸",
+          "生糸"
+        ],
+        "answer": "生糸",
+        "explanation": "繭の糸を繰り取る。",
+        "id": "hist-v054-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "群馬県に建てられた、生糸を作る官営の模範工場は？",
+        "choices": [
+          "富岡製糸場",
+          "殖産興業",
+          "学制",
+          "岩倉使節団"
+        ],
+        "answer": "富岡製糸場",
+        "explanation": "繭から生糸を作る官営の模範工場",
+        "id": "hist-v054-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v056",
+    "title": "二枚の文書",
+    "year": "近代",
+    "era": "近代",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Japan_Russia_Treaty_of_Peace_5_September_1905.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Japan_Russia_Treaty_of_Peace_5_September_1905.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Japan Russia Treaty of Peace 5 September 1905.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "文書の下部で目を引く赤いものは？",
+        "choices": [
+          "印章",
+          "軍旗",
+          "地図",
+          "棒グラフ"
+        ],
+        "answer": "印章",
+        "explanation": "署名の近くに印がある。",
+        "id": "hist-v056-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1905年、この講和を仲介した国は？",
+        "choices": [
+          "スペイン",
+          "清",
+          "米国",
+          "イタリア"
+        ],
+        "answer": "米国",
+        "explanation": "米大統領が交渉を仲介した。",
+        "id": "hist-v056-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "日露戦争を終わらせた講和条約は？",
+        "choices": [
+          "ポーツマス条約",
+          "韓国併合",
+          "日英同盟",
+          "関税自主権の完全回復"
+        ],
+        "answer": "ポーツマス条約",
+        "explanation": "日露戦争を終わらせた条約",
+        "id": "hist-v056-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v058",
+    "title": "前線の兵士",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Cheshire_Regiment_trench_Somme_1916.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Cheshire Regiment trench Somme 1916.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "兵士の体を左右から囲むものは？",
+        "choices": [
+          "列車の座席",
+          "船の手すり",
+          "掘り下げた土の壁",
+          "街の舗道"
+        ],
+        "answer": "掘り下げた土の壁",
+        "explanation": "地面より低い位置に兵士がいる。",
+        "id": "hist-v058-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "このように地面を掘る目的は？",
+        "choices": [
+          "騎兵を速く走らせる",
+          "銃撃から身を守る",
+          "港を造る",
+          "航空機を飛ばす"
+        ],
+        "answer": "銃撃から身を守る",
+        "explanation": "地上に出る部分を減らせる。",
+        "id": "hist-v058-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "兵士が身を守るために地面に掘った長い溝は？",
+        "choices": [
+          "戦時公債",
+          "配給制",
+          "塹壕",
+          "戦車"
+        ],
+        "answer": "塹壕",
+        "explanation": "兵士が身を守るために掘った溝",
+        "id": "hist-v058-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v060",
+    "title": "崩れた街並み",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/The_Great_Kanto_Earthquake_%283767766524%29_%28cropped%29.jpg/330px-The_Great_Kanto_Earthquake_%283767766524%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Great_Kanto_Earthquake_%283767766524%29_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "The Great Kanto Earthquake (3767766524) (cropped).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "手前に広がっているのは？",
+        "choices": [
+          "軍艦の列",
+          "整然とした田畑",
+          "雪山",
+          "建物の残骸"
+        ],
+        "answer": "建物の残骸",
+        "explanation": "残った建物と周囲の差に注目。",
+        "id": "hist-v060-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1923年、東京や横浜に大きな被害を与えた災害は？",
+        "choices": [
+          "東日本大震災",
+          "関東大震災",
+          "阪神・淡路大震災",
+          "濃尾地震"
+        ],
+        "answer": "関東大震災",
+        "explanation": "地震後の火災でも被害が広がった。",
+        "id": "hist-v060-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1925年、日本で始まった音声による無線放送は？",
+        "choices": [
+          "モダンガール",
+          "職業婦人",
+          "ラジオ放送",
+          "トーキー"
+        ],
+        "answer": "ラジオ放送",
+        "explanation": "電波で音声を届ける",
+        "id": "hist-v060-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v061",
+    "title": "通りの人々",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Crowd_outside_nyse.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crowd_outside_nyse.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Crowd outside nyse.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "写真を撮った位置は？",
+        "choices": [
+          "地面の下",
+          "人々より高い場所",
+          "群衆の足元",
+          "水面の下"
+        ],
+        "answer": "人々より高い場所",
+        "explanation": "大勢の頭を見下ろしている。",
+        "id": "hist-v061-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1929年、ニューヨークで暴落したものは？",
+        "choices": [
+          "出生率",
+          "気温",
+          "株価",
+          "人口"
+        ],
+        "answer": "株価",
+        "explanation": "証券取引所の周辺に人々が集まった。",
+        "id": "hist-v061-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1929年、米国から世界に広がった深刻な不況は？",
+        "choices": [
+          "ファシズム",
+          "ニューディール",
+          "世界恐慌",
+          "ナチ党"
+        ],
+        "answer": "世界恐慌",
+        "explanation": "米国から世界に深刻な不況が広がった",
+        "id": "hist-v061-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v062",
+    "title": "母と子",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/330px-Lange-MigrantMother02.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lange-MigrantMother02.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Lange-MigrantMother02.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "両側の子どもの顔は？",
+        "choices": [
+          "上を見ている",
+          "正面を向いている",
+          "カメラからそむけている",
+          "互いに見つめ合う"
+        ],
+        "answer": "カメラからそむけている",
+        "explanation": "母親の表情が目立つ構図。",
+        "id": "hist-v062-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "恐慌期の生活を写したこの一枚だけでは分からないことは？",
+        "choices": [
+          "母親の手の位置",
+          "服の傷み",
+          "米国全体の失業率",
+          "子どもの向き"
+        ],
+        "answer": "米国全体の失業率",
+        "explanation": "国全体の割合には統計が必要。",
+        "id": "hist-v062-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国が世界恐慌対策で公共事業などを進めた政策は？",
+        "choices": [
+          "ナチ党",
+          "ブロック経済",
+          "世界恐慌",
+          "ニューディール"
+        ],
+        "answer": "ニューディール",
+        "explanation": "公共事業で仕事を増やし、不況に対応",
+        "id": "hist-v062-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v063",
+    "title": "列の先頭",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Marche_sel.jpg/330px-Marche_sel.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marche_sel.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Marche sel.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "手前の人物が歩くときに使うものは？",
+        "choices": [
+          "松葉づえ二本",
+          "馬車",
+          "杖",
+          "自転車"
+        ],
+        "answer": "杖",
+        "explanation": "長い棒を手に歩いている。",
+        "id": "hist-v063-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1930年、この行進が抗議した英国の専売品は？",
+        "choices": [
+          "茶",
+          "砂糖",
+          "塩",
+          "綿花"
+        ],
+        "answer": "塩",
+        "explanation": "海岸で自ら塩を作って抗議した。",
+        "id": "hist-v063-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "非暴力・不服従でインド独立をめざしたのは誰？",
+        "choices": [
+          "ムスタファ・ケマル",
+          "ガンディー",
+          "五・四運動",
+          "三・一独立運動"
+        ],
+        "answer": "ガンディー",
+        "explanation": "非暴力・不服従でインド独立をめざした",
+        "id": "hist-v063-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v064",
+    "title": "上空から見た港",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Attack_on_Pearl_Harbor_Japanese_planes_view.jpg/250px-Attack_on_Pearl_Harbor_Japanese_planes_view.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attack_on_Pearl_Harbor_Japanese_planes_view.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Attack on Pearl Harbor Japanese planes view.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "水面に並ぶ大型のものは？",
+        "choices": [
+          "軍艦",
+          "戦車",
+          "トラック",
+          "列車"
+        ],
+        "answer": "軍艦",
+        "explanation": "艦の近くに水柱が見える。",
+        "id": "hist-v064-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1941年12月、この攻撃で日本と開戦した国は？",
+        "choices": [
+          "ソ連",
+          "イタリア",
+          "米国",
+          "ドイツ"
+        ],
+        "answer": "米国",
+        "explanation": "ハワイの海軍基地が攻撃された。",
+        "id": "hist-v064-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1941年、日本がハワイの米軍基地を攻撃した出来事は？",
+        "choices": [
+          "真珠湾攻撃",
+          "独ソ不可侵条約",
+          "ミュンヘン会談",
+          "日独伊三国同盟"
+        ],
+        "answer": "真珠湾攻撃",
+        "explanation": "日本がハワイの米軍基地を攻撃",
+        "id": "hist-v064-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v065",
+    "title": "並んだ首脳",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yalta_Conference_%28Churchill%2C_Roosevelt%2C_Stalin%29_%28B%26W%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Yalta Conference (Churchill, Roosevelt, Stalin) (B&W).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "最前列で椅子に座る首脳は何人？",
+        "choices": [
+          "5人",
+          "2人",
+          "4人",
+          "3人"
+        ],
+        "answer": "3人",
+        "explanation": "後ろの随行者と区別しよう。",
+        "id": "hist-v065-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1945年2月、ここに首脳が集まった3か国は？",
+        "choices": [
+          "英・仏・独",
+          "日・独・伊",
+          "米・英・中",
+          "英・米・ソ"
+        ],
+        "answer": "英・米・ソ",
+        "explanation": "中央は米国のローズヴェルト。",
+        "id": "hist-v065-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米英ソの首脳がソ連の対日参戦を密約した会談は？",
+        "choices": [
+          "国際連合",
+          "ヤルタ会談",
+          "ポツダム宣言",
+          "カイロ宣言"
+        ],
+        "answer": "ヤルタ会談",
+        "explanation": "米英ソがソ連の対日参戦を密約",
+        "id": "hist-v065-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v066",
+    "title": "甲板の上",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Mamoru_Shigemitsu_signs_the_Instrument_of_Surrender%2C_officially_ending_the_Second_World_War.jpg/500px-Mamoru_Shigemitsu_signs_the_Instrument_of_Surrender%2C_officially_ending_the_Second_World_War.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mamoru_Shigemitsu_signs_the_Instrument_of_Surrender%2C_officially_ending_the_Second_World_War.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Mamoru Shigemitsu signs the Instrument of Surrender, officially ending the Second World War.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "机の前で身をかがめた人物は何をしている？",
+        "choices": [
+          "敬礼",
+          "撮影",
+          "演説",
+          "署名"
+        ],
+        "answer": "署名",
+        "explanation": "机上の文書に注目。",
+        "id": "hist-v066-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1945年9月2日、日本の代表が署名したものは？",
+        "choices": [
+          "日本国憲法",
+          "降伏文書",
+          "国連憲章",
+          "日米修好通商条約"
+        ],
+        "answer": "降伏文書",
+        "explanation": "会場は戦艦ミズーリの甲板。",
+        "id": "hist-v066-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1945年、日本に降伏を求めた宣言は？",
+        "choices": [
+          "ポツダム宣言",
+          "カイロ宣言",
+          "ヤルタ会談",
+          "国際連合"
+        ],
+        "answer": "ポツダム宣言",
+        "explanation": "連合国が日本に降伏を要求",
+        "id": "hist-v066-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v067",
+    "title": "空を見上げる人々",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/C-54_landing_at_Tempelhof.jpg/330px-C-54_landing_at_Tempelhof.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C-54_landing_at_Tempelhof.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "C-54 landing at Tempelhof.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人々の頭上を通るのは？",
+        "choices": [
+          "気球",
+          "飛行船",
+          "ヘリコプター",
+          "輸送機"
+        ],
+        "answer": "輸送機",
+        "explanation": "低空を飛ぶ機体が見える。",
+        "id": "hist-v067-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "陸路が遮断された西ベルリンへ西側が物資を送った方法は？",
+        "choices": [
+          "運河だけで輸送",
+          "高速道路で輸送",
+          "空輸",
+          "鉄道輸送"
+        ],
+        "answer": "空輸",
+        "explanation": "食料や石炭を飛行機で運んだ。",
+        "id": "hist-v067-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ソ連が西ベルリンへの陸路などを遮断した出来事は？",
+        "choices": [
+          "ワルシャワ条約機構",
+          "NATO",
+          "ベルリン封鎖",
+          "トルーマン・ドクトリン"
+        ],
+        "answer": "ベルリン封鎖",
+        "explanation": "ソ連が陸路などを遮断。西側は空輸で対応",
+        "id": "hist-v067-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v069",
+    "title": "白い服と黒い空",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/330px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "A Man on the Moon, AS11-40-5903 (cropped).jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "ヘルメットの前面で起きていることは？",
+        "choices": [
+          "水が流れる",
+          "炎が出る",
+          "植物が育つ",
+          "周囲が映り込む"
+        ],
+        "answer": "周囲が映り込む",
+        "explanation": "撮影者の姿も反射している。",
+        "id": "hist-v069-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1969年、米国のアポロ11号が到達したのは？",
+        "choices": [
+          "木星",
+          "火星",
+          "月面",
+          "金星"
+        ],
+        "answer": "月面",
+        "explanation": "米ソの宇宙開発競争を象徴した。",
+        "id": "hist-v069-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1957年、世界初の人工衛星を打ち上げた国は？",
+        "choices": [
+          "フランス",
+          "英国",
+          "ソ連",
+          "米国"
+        ],
+        "answer": "ソ連",
+        "explanation": "スプートニク1号の打ち上げに成功した。",
+        "id": "hist-v069-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v070",
+    "title": "門の前の人々",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "出来事",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/1/1c/West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "West and East Germans at the Brandenburg Gate in 1989.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "人々が立つ細長い場所は？",
+        "choices": [
+          "船の上",
+          "壁の上",
+          "列車の屋根",
+          "地下道"
+        ],
+        "answer": "壁の上",
+        "explanation": "門の手前に横長の構造物がある。",
+        "id": "hist-v070-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "1989年、この都市で自由に通れるようになった境界は？",
+        "choices": [
+          "東西ベルリンの境界",
+          "米加国境",
+          "南北朝鮮の境界",
+          "英仏海峡"
+        ],
+        "answer": "東西ベルリンの境界",
+        "explanation": "東西の市民が行き来できるようになった。",
+        "id": "hist-v070-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1990年、東西に分かれていたドイツが一つになった出来事は？",
+        "choices": [
+          "ブレグジット",
+          "東西ドイツ統一",
+          "ユーロ",
+          "マーストリヒト条約"
+        ],
+        "answer": "東西ドイツ統一",
+        "explanation": "壁の開放の翌年、東西ドイツが一つに",
+        "id": "hist-v070-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "v074",
+    "title": "工場で働く人",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "出来事",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Rosie_the_Riveter_%28Vultee%29_DS.jpg/330px-Rosie_the_Riveter_%28Vultee%29_DS.jpg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosie_the_Riveter_%28Vultee%29_DS.jpg",
+    "credit": "Wikimedia Commons",
+    "fullCredit": "Rosie the Riveter (Vultee) DS.jpg ／ Wikimedia Commons",
+    "description": "資料の細部に注目。",
+    "questions": [
+      {
+        "question": "作業中の人が髪をまとめるために使うのは？",
+        "choices": [
+          "金属の王冠",
+          "羽根飾り",
+          "麦わら帽子",
+          "スカーフ"
+        ],
+        "answer": "スカーフ",
+        "explanation": "髪を布で覆っている。",
+        "id": "hist-v074-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "戦時中の米国で女性の工場勤務が増えた背景は？",
+        "choices": [
+          "軍需の消滅",
+          "工場の全面閉鎖",
+          "兵士の動員と軍需の拡大",
+          "農業だけへの就業制限"
+        ],
+        "answer": "兵士の動員と軍需の拡大",
+        "explanation": "出征による人手不足を補った。",
+        "id": "hist-v074-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国のこの写真と同じ時期、日本で軍需工場などへ生徒を動員したことは？",
+        "choices": [
+          "徴兵令",
+          "集団就職",
+          "学徒勤労動員",
+          "学制"
+        ],
+        "answer": "学徒勤労動員",
+        "explanation": "戦時下の労働力不足を補った。",
+        "id": "hist-v074-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m01",
+    "title": "地図 01",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "地図",
+    "image": "data/history/m01.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "南京",
+          "上海",
+          "ソウル",
+          "北京"
+        ],
+        "answer": "北京",
+        "explanation": "北京の位置。",
+        "id": "hist-m01-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "東京から見て、Aはどの方角？",
+        "choices": [
+          "北東",
+          "北西",
+          "南東",
+          "南西"
+        ],
+        "answer": "北西",
+        "explanation": "上が北、右が東。Aは北西側。",
+        "id": "hist-m01-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1919年、山東省の権益をめぐって北京から広がった抗議運動は？",
+        "choices": [
+          "三・一独立運動",
+          "ガンディー",
+          "五・四運動",
+          "二十一カ条の要求"
+        ],
+        "answer": "五・四運動",
+        "explanation": "中国で山東省の権益をめぐって抗議",
+        "id": "hist-m01-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m02",
+    "title": "地図 02",
+    "year": "近代",
+    "era": "近代",
+    "kind": "地図",
+    "image": "data/history/m02.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "広州",
+          "南京",
+          "北京",
+          "天津"
+        ],
+        "answer": "南京",
+        "explanation": "南京の位置。",
+        "id": "hist-m02-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "香港から見て、Aはどの方角？",
+        "choices": [
+          "北西",
+          "南東",
+          "南西",
+          "北東"
+        ],
+        "answer": "北東",
+        "explanation": "上が北、右が東。Aは北東側。",
+        "id": "hist-m02-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "アヘン戦争後、清が上海など5港を開くと決めた条約は？",
+        "choices": [
+          "太平天国の乱",
+          "洋務運動",
+          "インド大反乱",
+          "南京条約"
+        ],
+        "answer": "南京条約",
+        "explanation": "アヘン戦争後、清が上海など5港を開いた",
+        "id": "hist-m02-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m03",
+    "title": "地図 03",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "地図",
+    "image": "data/history/m03.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "平壌",
+          "東京",
+          "釜山",
+          "ソウル"
+        ],
+        "answer": "ソウル",
+        "explanation": "ソウルの位置。",
+        "id": "hist-m03-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "大阪から見て、Aはどの方角？",
+        "choices": [
+          "北東",
+          "南西",
+          "南東",
+          "北西"
+        ],
+        "answer": "北西",
+        "explanation": "上が北、右が東。Aは北西側。",
+        "id": "hist-m03-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1919年、朝鮮で日本からの独立を求めて起きた運動は？",
+        "choices": [
+          "ムスタファ・ケマル",
+          "五・四運動",
+          "二十一カ条の要求",
+          "三・一独立運動"
+        ],
+        "answer": "三・一独立運動",
+        "explanation": "朝鮮で日本からの独立を要求",
+        "id": "hist-m03-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m04",
+    "title": "地図 04",
+    "year": "近代",
+    "era": "近代",
+    "kind": "地図",
+    "image": "data/history/m04.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "マドリード",
+          "ロンドン",
+          "ウィーン",
+          "パリ"
+        ],
+        "answer": "ウィーン",
+        "explanation": "ウィーンの位置。",
+        "id": "hist-m04-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "ローマから見て、Aはどの方角？",
+        "choices": [
+          "北東",
+          "南西",
+          "北西",
+          "南東"
+        ],
+        "answer": "北東",
+        "explanation": "上が北、右が東。Aは北東側。",
+        "id": "hist-m04-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ナポレオン戦争後、ウィーン会議の決定をまとめた文書は？",
+        "choices": [
+          "ウィーン議定書",
+          "独立宣言",
+          "権利の章典",
+          "人権宣言"
+        ],
+        "answer": "ウィーン議定書",
+        "explanation": "ナポレオン戦争後のヨーロッパの秩序を決定",
+        "id": "hist-m04-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m05",
+    "title": "地図 05",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m05.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "パリ",
+          "ワルシャワ",
+          "ベルリン",
+          "ミュンヘン"
+        ],
+        "answer": "ベルリン",
+        "explanation": "ベルリンの位置。",
+        "id": "hist-m05-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "ロンドンから見て、Aはどの方角？",
+        "choices": [
+          "南西",
+          "北東",
+          "南東",
+          "北西"
+        ],
+        "answer": "北東",
+        "explanation": "上が北、右が東。Aは北東側。",
+        "id": "hist-m05-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1989年、東西ベルリンを自由に行き来できるようになった出来事は？",
+        "choices": [
+          "ベルリンの壁開放",
+          "ソ連解体",
+          "ペレストロイカ",
+          "マルタ会談"
+        ],
+        "answer": "ベルリンの壁開放",
+        "explanation": "1989年、東西ベルリンの往来が自由に",
+        "id": "hist-m05-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m06",
+    "title": "地図 06",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m06.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "マニラ",
+          "ハノイ",
+          "バンドン",
+          "バンコク"
+        ],
+        "answer": "バンドン",
+        "explanation": "バンドンの位置。",
+        "id": "hist-m06-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "シンガポールから見て、Aはどの方角？",
+        "choices": [
+          "北西",
+          "北東",
+          "南東",
+          "南西"
+        ],
+        "answer": "南東",
+        "explanation": "上が北、右が東。Aは南東側。",
+        "id": "hist-m06-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1955年、バンドンで植民地主義に反対した会議は？",
+        "choices": [
+          "インド・パキスタン分離独立",
+          "スエズ戦争",
+          "非同盟諸国首脳会議",
+          "アジア・アフリカ会議"
+        ],
+        "answer": "アジア・アフリカ会議",
+        "explanation": "バンドンで反植民地主義を掲げた会議",
+        "id": "hist-m06-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m07",
+    "title": "地図 07",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m07.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "イスタンブル",
+          "パリ",
+          "ローマ",
+          "スエズ"
+        ],
+        "answer": "スエズ",
+        "explanation": "スエズの位置。",
+        "id": "hist-m07-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "アテネから見て、Aはどの方角？",
+        "choices": [
+          "南東",
+          "北西",
+          "北東",
+          "南西"
+        ],
+        "answer": "南東",
+        "explanation": "上が北、右が東。Aは南東側。",
+        "id": "hist-m07-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "エジプトのスエズ運河国有化をきっかけに起きた戦争は？",
+        "choices": [
+          "アジア・アフリカ会議",
+          "アフリカの年",
+          "スエズ戦争",
+          "非同盟諸国首脳会議"
+        ],
+        "answer": "スエズ戦争",
+        "explanation": "エジプトの運河国有化を機に英仏などが攻撃",
+        "id": "hist-m07-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m08",
+    "title": "地図 08",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m08.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "サンフランシスコ",
+          "ニューヨーク",
+          "シアトル",
+          "ボストン"
+        ],
+        "answer": "サンフランシスコ",
+        "explanation": "サンフランシスコの位置。",
+        "id": "hist-m08-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "シカゴから見て、Aはどの方角？",
+        "choices": [
+          "南西",
+          "南東",
+          "北東",
+          "北西"
+        ],
+        "answer": "南西",
+        "explanation": "上が北、右が東。Aは南西側。",
+        "id": "hist-m08-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "日本が主権を回復するもとになった1951年の講和条約は？",
+        "choices": [
+          "朝鮮戦争",
+          "旧日米安全保障条約",
+          "警察予備隊",
+          "サンフランシスコ平和条約"
+        ],
+        "answer": "サンフランシスコ平和条約",
+        "explanation": "日本が主権を回復するもとになった講和条約",
+        "id": "hist-m08-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m09",
+    "title": "地図 09",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m09.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "ロンドン",
+          "ワルシャワ",
+          "ローマ",
+          "マドリード"
+        ],
+        "answer": "ワルシャワ",
+        "explanation": "ワルシャワの位置。",
+        "id": "hist-m09-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "パリから見て、Aはどの方角？",
+        "choices": [
+          "南東",
+          "北西",
+          "北東",
+          "南西"
+        ],
+        "answer": "北東",
+        "explanation": "上が北、右が東。Aは北東側。",
+        "id": "hist-m09-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ソ連と東欧諸国が結成した軍事同盟は？",
+        "choices": [
+          "ベルリン封鎖",
+          "NATO",
+          "トルーマン・ドクトリン",
+          "ワルシャワ条約機構"
+        ],
+        "answer": "ワルシャワ条約機構",
+        "explanation": "ソ連と東欧諸国の軍事同盟",
+        "id": "hist-m09-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "m10",
+    "title": "地図 10",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "地図",
+    "image": "data/history/m10.png",
+    "sourceUrl": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+    "credit": "Natural Earth の海岸線をもとに作図",
+    "fullCredit": "Natural Earth の海岸線をもとに作図",
+    "description": "赤い点がA。青い点と比べよう。",
+    "questions": [
+      {
+        "question": "赤い点Aはどの都市？",
+        "choices": [
+          "メキシコ市",
+          "パナマ市",
+          "ハバナ",
+          "マイアミ"
+        ],
+        "answer": "ハバナ",
+        "explanation": "ハバナの位置。",
+        "id": "hist-m10-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "ニューオーリンズから見て、Aはどの方角？",
+        "choices": [
+          "北西",
+          "北東",
+          "南東",
+          "南西"
+        ],
+        "answer": "南東",
+        "explanation": "上が北、右が東。Aは南東側。",
+        "id": "hist-m10-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1962年、キューバのミサイルをめぐって米ソが対立した出来事は？",
+        "choices": [
+          "文化大革命",
+          "ベトナム戦争",
+          "キューバ危機",
+          "プラハの春"
+        ],
+        "answer": "キューバ危機",
+        "explanation": "キューバのミサイルをめぐり米ソが対立",
+        "id": "hist-m10-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t01",
+    "title": "幕末の外交",
+    "year": "近代",
+    "era": "近代",
+    "kind": "年表",
+    "image": "data/history/t01.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "大日本帝国憲法発布",
+          "日米和親条約",
+          "廃藩置県",
+          "日本国憲法施行"
+        ],
+        "answer": "日米和親条約",
+        "explanation": "1854年に日米和親条約。",
+        "id": "hist-t01-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "6年",
+          "4年",
+          "7年",
+          "5年"
+        ],
+        "answer": "5年",
+        "explanation": "1858 − 1853 ＝ 5",
+        "id": "hist-t01-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "米国の初代駐日総領事として通商交渉をしたのは誰？",
+        "choices": [
+          "ペリー",
+          "ハリス",
+          "日米修好通商条約",
+          "日米和親条約"
+        ],
+        "answer": "ハリス",
+        "explanation": "アメリカの総領事として通商を交渉",
+        "id": "hist-t01-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t02",
+    "title": "明治の改革",
+    "year": "近代",
+    "era": "近代",
+    "kind": "年表",
+    "image": "data/history/t02.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "廃藩置県",
+          "全国水平社結成",
+          "日米和親条約",
+          "下関条約"
+        ],
+        "answer": "廃藩置県",
+        "explanation": "1871年に廃藩置県。",
+        "id": "hist-t02-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "5年",
+          "6年",
+          "4年",
+          "3年"
+        ],
+        "answer": "4年",
+        "explanation": "1873 − 1869 ＝ 4",
+        "id": "hist-t02-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1872年、全国の学校制度を定めた法令は？",
+        "choices": [
+          "文明開化",
+          "学制",
+          "富岡製糸場",
+          "岩倉使節団"
+        ],
+        "answer": "学制",
+        "explanation": "全国の学校制度を定めた",
+        "id": "hist-t02-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t03",
+    "title": "憲法と議会",
+    "year": "近代",
+    "era": "近代",
+    "kind": "年表",
+    "image": "data/history/t03.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "日中戦争開始",
+          "日米和親条約",
+          "北大西洋条約調印",
+          "大日本帝国憲法発布"
+        ],
+        "answer": "大日本帝国憲法発布",
+        "explanation": "1889年に大日本帝国憲法発布。",
+        "id": "hist-t03-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "7年",
+          "5年",
+          "4年",
+          "6年"
+        ],
+        "answer": "5年",
+        "explanation": "1890 − 1885 ＝ 5",
+        "id": "hist-t03-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "日本の初代内閣総理大臣は誰？",
+        "choices": [
+          "伊藤博文",
+          "大日本帝国憲法",
+          "帝国議会",
+          "板垣退助"
+        ],
+        "answer": "伊藤博文",
+        "explanation": "日本の初代内閣総理大臣",
+        "id": "hist-t03-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t04",
+    "title": "東アジアの戦争",
+    "year": "近代",
+    "era": "近代",
+    "kind": "年表",
+    "image": "data/history/t04.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "全国水平社結成",
+          "日本国憲法施行",
+          "下関条約",
+          "日米和親条約"
+        ],
+        "answer": "下関条約",
+        "explanation": "1895年に下関条約。",
+        "id": "hist-t04-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "12年",
+          "11年",
+          "10年",
+          "9年"
+        ],
+        "answer": "10年",
+        "explanation": "1904 − 1894 ＝ 10",
+        "id": "hist-t04-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "ロシア・ドイツ・フランスが日本に遼東半島の返還を求めた出来事は？",
+        "choices": [
+          "三国干渉",
+          "義和団事件",
+          "甲午農民戦争",
+          "辛亥革命"
+        ],
+        "answer": "三国干渉",
+        "explanation": "ロシア・ドイツ・フランスが遼東半島の返還を要求",
+        "id": "hist-t04-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t05",
+    "title": "大戦と講和",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "年表",
+    "image": "data/history/t05.png",
+    "sourceUrl": "https://www.un.org/en/about-us/history-of-the-un",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "下関条約",
+          "日本国憲法施行",
+          "休戦",
+          "日米和親条約"
+        ],
+        "answer": "休戦",
+        "explanation": "1918年に休戦。",
+        "id": "hist-t05-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "7年",
+          "4年",
+          "5年",
+          "6年"
+        ],
+        "answer": "5年",
+        "explanation": "1919 − 1914 ＝ 5",
+        "id": "hist-t05-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "第一次世界大戦後に発足し、提唱した米国が参加しなかった国際組織は？",
+        "choices": [
+          "国際連盟",
+          "ワシントン海軍軍縮条約",
+          "九カ国条約",
+          "十四カ条の平和原則"
+        ],
+        "answer": "国際連盟",
+        "explanation": "第一次世界大戦後の平和を守る国際組織",
+        "id": "hist-t05-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t06",
+    "title": "大正期の社会",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "年表",
+    "image": "data/history/t06.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "全国水平社結成",
+          "休戦",
+          "北大西洋条約調印",
+          "日中戦争開始"
+        ],
+        "answer": "全国水平社結成",
+        "explanation": "1922年に全国水平社結成。",
+        "id": "hist-t06-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "9年",
+          "6年",
+          "8年",
+          "7年"
+        ],
+        "answer": "7年",
+        "explanation": "1925 − 1918 ＝ 7",
+        "id": "hist-t06-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1925年、国体の変革などをめざす結社を取り締まるためにできた法律は？",
+        "choices": [
+          "原敬",
+          "米騒動",
+          "普通選挙法",
+          "治安維持法"
+        ],
+        "answer": "治安維持法",
+        "explanation": "国体の変革や私有財産制度の否認をめざす結社を取り締まった",
+        "id": "hist-t06-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t07",
+    "title": "戦線の拡大",
+    "year": "世界大戦期",
+    "era": "世界大戦期",
+    "kind": "年表",
+    "image": "data/history/t07.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "日本国憲法施行",
+          "北大西洋条約調印",
+          "下関条約",
+          "日中戦争開始"
+        ],
+        "answer": "日中戦争開始",
+        "explanation": "1937年に日中戦争開始。",
+        "id": "hist-t07-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "12年",
+          "10年",
+          "9年",
+          "11年"
+        ],
+        "answer": "10年",
+        "explanation": "1941 − 1931 ＝ 10",
+        "id": "hist-t07-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1938年、政府が戦争のために人や物を統制できるようにした法律は？",
+        "choices": [
+          "五・一五事件",
+          "満州事変",
+          "二・二六事件",
+          "国家総動員法"
+        ],
+        "answer": "国家総動員法",
+        "explanation": "政府が戦争に必要な人や物を統制",
+        "id": "hist-t07-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t08",
+    "title": "戦後の日本",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "年表",
+    "image": "data/history/t08.png",
+    "sourceUrl": "https://www.ndl.go.jp/modern/",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "大日本帝国憲法発布",
+          "日米和親条約",
+          "廃藩置県",
+          "日本国憲法施行"
+        ],
+        "answer": "日本国憲法施行",
+        "explanation": "1947年に日本国憲法施行。",
+        "id": "hist-t08-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "7年",
+          "6年",
+          "5年",
+          "4年"
+        ],
+        "answer": "5年",
+        "explanation": "1951 − 1946 ＝ 5",
+        "id": "hist-t08-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1951年、講和後も米軍の日本駐留を認めた条約は？",
+        "choices": [
+          "朝鮮戦争",
+          "中華人民共和国",
+          "警察予備隊",
+          "旧日米安全保障条約"
+        ],
+        "answer": "旧日米安全保障条約",
+        "explanation": "講和後も米軍の日本駐留を認めた",
+        "id": "hist-t08-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t09",
+    "title": "冷戦の始まり",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "年表",
+    "image": "data/history/t09.png",
+    "sourceUrl": "https://www.un.org/en/about-us/history-of-the-un",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "東西ドイツ統一",
+          "北大西洋条約調印",
+          "休戦",
+          "大日本帝国憲法発布"
+        ],
+        "answer": "北大西洋条約調印",
+        "explanation": "1949年に北大西洋条約調印。",
+        "id": "hist-t09-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "2年",
+          "5年",
+          "3年",
+          "4年"
+        ],
+        "answer": "3年",
+        "explanation": "1950 − 1947 ＝ 3",
+        "id": "hist-t09-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "朝鮮戦争を機に日本で発足し、のちの自衛隊につながった組織は？",
+        "choices": [
+          "サンフランシスコ平和条約",
+          "警察予備隊",
+          "朝鮮戦争",
+          "旧日米安全保障条約"
+        ],
+        "answer": "警察予備隊",
+        "explanation": "朝鮮戦争を機に発足。のちの自衛隊へ",
+        "id": "hist-t09-03",
+        "focus": "③ 関連"
+      }
+    ]
+  },
+  {
+    "id": "t10",
+    "title": "冷戦の終わり",
+    "year": "戦後",
+    "era": "戦後",
+    "kind": "年表",
+    "image": "data/history/t10.png",
+    "sourceUrl": "https://www.un.org/en/about-us/history-of-the-un",
+    "credit": "学習用に作成した略年表",
+    "fullCredit": "学習用に作成した略年表",
+    "description": "上から古い順。",
+    "questions": [
+      {
+        "question": "Aに入る出来事は？",
+        "choices": [
+          "東西ドイツ統一",
+          "大日本帝国憲法発布",
+          "休戦",
+          "廃藩置県"
+        ],
+        "answer": "東西ドイツ統一",
+        "explanation": "1990年に東西ドイツ統一。",
+        "id": "hist-t10-01",
+        "focus": "① 観察"
+      },
+      {
+        "question": "最初と最後の年の差は？",
+        "choices": [
+          "2年",
+          "3年",
+          "1年",
+          "4年"
+        ],
+        "answer": "2年",
+        "explanation": "1991 − 1989 ＝ 2",
+        "id": "hist-t10-02",
+        "focus": "② 読み取り"
+      },
+      {
+        "question": "1989年、米ソ首脳が冷戦の終結を確認した会談は？",
+        "choices": [
+          "マルタ会談",
+          "ベルリンの壁開放",
+          "ソ連解体",
+          "改革開放"
+        ],
+        "answer": "マルタ会談",
+        "explanation": "米ソ首脳が冷戦の終結を確認",
+        "id": "hist-t10-03",
+        "focus": "③ 関連"
+      }
+    ]
+  }
 ]
